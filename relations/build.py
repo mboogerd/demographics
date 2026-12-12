@@ -49,11 +49,15 @@ def load_countries():
 def composite(f, d, a, e):
     """Robustness from atomic scores (all 0-1, 0.5 = neutral).
 
-    Warmth and reliability set the direction; embeddedness sets how much of
-    that deviation from neutral counts as robust. A warm but shallow tie is
-    pulled halfway back toward 0.5; a deeply rooted one keeps its full value.
+    Warmth, reliability and alignment set the direction. For positive
+    relationships, embeddedness sets how much of the warmth counts as robust:
+    a warm but shallow tie is pulled halfway back toward 0.5, a deeply rooted
+    one keeps its full value. Hostility is not damped: two adversaries need no
+    ties to be robustly opposed (e.g. Israel and Iran).
     """
     base = 0.4 * f + 0.4 * d + 0.2 * a
+    if base <= 0.5:
+        return base
     return 0.5 + (base - 0.5) * (0.5 + 0.5 * e)
 
 
@@ -205,7 +209,7 @@ def checks(mats, countries, compare=None) -> str:
         lines += ["", f"- Internal consistency: corr(r, mean(f, d)) = {np.corrcoef(R[m], comp[m])[0, 1]:.3f}; "
                       f"{int(np.sum(resid[m] > 0.2))} cells where r differs from mean(f, d) by more than 0.2"]
     lines.append(f"- Score spread on r: mean {np.nanmean(R):.2f}, std {np.nanstd(R):.2f}, "
-                 f"share within 0.45-0.55: {np.nanmean((R >= 0.45) & (R <= 0.55)):.0%}")
+                 f"share within 0.45-0.55: {np.mean((R[~np.isnan(R)] >= 0.45) & (R[~np.isnan(R)] <= 0.55)):.0%}")
 
     lines += ["", "## Sanity pairs", "", "| rater→target | r | expected | ok |", "|---|---|---|---|"]
     for a, b, lo, hi in SANITY:
