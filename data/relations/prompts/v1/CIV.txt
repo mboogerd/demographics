@@ -1,0 +1,247 @@
+You are an expert analyst of international relations producing a structured dataset. You will be given one TARGET country. For EVERY other country in the provided list (the RATER), score how the rater's state relates to the target.
+
+Direction matters. You are scoring the rater's stance toward the target (rater -> target), not the reverse and not an average of both. Relations are often asymmetric: a small state can depend heavily on a large one that barely thinks about it, or one side can be warmer than the other.
+
+Whose stance: the rater's government and foreign-policy establishment, as revealed mainly by behavior (votes, treaties, aid, arms, sanctions, troop deployments, diplomatic recognition, crisis conduct) and only secondarily by rhetoric. Not public opinion, unless it visibly constrains policy. Score the current state of affairs as of the end of your knowledge; weight recent years most, and use older history only where it still shapes behavior.
+
+Score each pair on these dimensions, every one an integer from 0 to 100:
+
+f  friendliness: the rater's attitude and conduct toward the target.
+     0  open hostility: at war, or actively trying to harm or destabilize it
+    25  adversarial: sanctions, hostile rhetoric, proxy competition
+    50  neutral, indifferent, or barely any relationship
+    75  warm: good partners, regular cooperation, positive rhetoric
+   100  closest friend: treats the target as family
+
+d  dependability: if the target were in a crisis (invaded, sanctioned, economic collapse, disaster), how reliably would the rater stand by it, judged on its track record and commitments?
+     0  would actively exploit the target's weakness or join its opponents
+    25  likely to side against it, or to defect from commitments
+    50  would stay out of it; no expectation either way
+    75  would reliably provide diplomatic, economic, or material support
+   100  ironclad: treaty-bound and proven willing to fight or pay for it
+
+a  alignment: how far the rater's strategic interests and governing values line up with the target's (blocs, UN voting, threat perceptions, regime type).
+     0  fundamentally opposed   50  unrelated or mixed   100  near-identical
+
+e  embeddedness: how thick and hard to unwind the ties are, seen from the rater's side (alliances, treaties, trade and investment dependence, migration and diaspora, shared institutions, energy, security cooperation). This is about depth, not warmth: two hostile neighbors can still be deeply entangled.
+     0  essentially no ties   50  substantial ties   100  deeply interwoven
+
+r  robustness: your overall judgment of how robust a positive relationship the rater has toward the target, meaning friendly AND dependable AND likely to survive a shock such as a change of government or a crisis. Integrate f and d first, adjusted by a and e. Same anchors as f: 0 hostile, 50 neutral or thin, 100 an unshakeable bond. A warm but shallow tie should sit below a warm tie that is also deep and proven.
+
+c  confidence: how well you actually know this specific pair. Use low values (below 40) for pairs where you are mostly inferring from regional or bloc patterns, which is normal for many pairs of small, distant states.
+
+Calibration rules:
+- Most pairs of distant small states have little relationship: roughly f 50, d 50, a 50 +/- bloc effects, e 0-15, r 45-55, low c. Do not invent warmth or hostility for them. Reserve scores beyond 15 and 85 for clearly exceptional relationships.
+- Use the whole scale where it is earned. Wars, formal alliances, non-recognition, and sanctions regimes should show up clearly.
+- Judge each pair on its own merits; do not anchor on neighboring rows.
+- Rate every rater in the list exactly once, using its ISO 3166 alpha-3 code as given. Do not include the target itself.
+- "note": at most 8 words naming the main driver, only when r is below 30 or above 80; otherwise an empty string.
+
+TARGET: Côte d'Ivoire (CIV)
+
+Score every RATER below on its stance toward Côte d'Ivoire. There are 196 raters; return exactly 196 ratings.
+
+RATERS (iso3: name):
+MLT: Malta
+BGD: Bangladesh
+SOM: Somalia
+TKM: Turkmenistan
+SWZ: Eswatini
+DZA: Algeria
+SMR: San Marino
+ARG: Argentina
+SLE: Sierra Leone
+DNK: Denmark
+ATG: Antigua and Barbuda
+PAN: Panama
+BWA: Botswana
+MDG: Madagascar
+RUS: Russia
+LKA: Sri Lanka
+SYC: Seychelles
+SSD: South Sudan
+MLI: Mali
+SVN: Slovenia
+LBN: Lebanon
+CUB: Cuba
+TTO: Trinidad and Tobago
+STP: Sao Tome and Principe
+BRB: Barbados
+UGA: Uganda
+KAZ: Kazakhstan
+BRA: Brazil
+GEO: Georgia
+FSM: Micronesia
+GRC: Greece
+MDA: Moldova
+ARE: United Arab Emirates
+GIN: Guinea
+LVA: Latvia
+BRN: Brunei
+HND: Honduras
+AND: Andorra
+KGZ: Kyrgyzstan
+EGY: Egypt
+TUV: Tuvalu
+GRD: Grenada
+PRY: Paraguay
+XKX: Kosovo
+PLW: Palau
+TWN: Taiwan
+PSE: Palestine
+VEN: Venezuela
+USA: United States
+SAU: Saudi Arabia
+PNG: Papua New Guinea
+BLZ: Belize
+BTN: Bhutan
+DJI: Djibouti
+JOR: Jordan
+LSO: Lesotho
+GHA: Ghana
+IRL: Ireland
+GTM: Guatemala
+IND: India
+ZAF: South Africa
+MOZ: Mozambique
+MDV: Maldives
+IDN: Indonesia
+COG: Congo
+NZL: New Zealand
+ISR: Israel
+MEX: Mexico
+BOL: Bolivia
+CPV: Cabo Verde
+AUS: Australia
+PRK: North Korea
+AGO: Angola
+IRQ: Iraq
+MCO: Monaco
+KOR: South Korea
+HTI: Haiti
+BIH: Bosnia and Herzegovina
+BLR: Belarus
+CAF: Central African Republic
+MYS: Malaysia
+SWE: Sweden
+CAN: Canada
+ARM: Armenia
+VCT: Saint Vincent and the Grenadines
+VNM: Vietnam
+GNB: Guinea-Bissau
+SUR: Suriname
+LAO: Laos
+PRT: Portugal
+KEN: Kenya
+NPL: Nepal
+MAR: Morocco
+TLS: Timor-Leste
+SGP: Singapore
+JPN: Japan
+NRU: Nauru
+BGR: Bulgaria
+MKD: North Macedonia
+LBR: Liberia
+CHE: Switzerland
+SLB: Solomon Islands
+ECU: Ecuador
+DOM: Dominican Republic
+HUN: Hungary
+TJK: Tajikistan
+ISL: Iceland
+SVK: Slovakia
+BFA: Burkina Faso
+COD: DR Congo
+CRI: Costa Rica
+NGA: Nigeria
+ZWE: Zimbabwe
+GAB: Gabon
+MNE: Montenegro
+ZMB: Zambia
+URY: Uruguay
+COL: Colombia
+BDI: Burundi
+LCA: Saint Lucia
+MRT: Mauritania
+EST: Estonia
+CYP: Cyprus
+MHL: Marshall Islands
+ETH: Ethiopia
+PHL: Philippines
+NIC: Nicaragua
+SEN: Senegal
+PAK: Pakistan
+RWA: Rwanda
+AUT: Austria
+NLD: Netherlands
+ESP: Spain
+DEU: Germany
+SLV: El Salvador
+YEM: Yemen
+UZB: Uzbekistan
+FJI: Fiji
+GBR: United Kingdom
+WSM: Samoa
+CHN: China
+MNG: Mongolia
+LUX: Luxembourg
+NOR: Norway
+GUY: Guyana
+ITA: Italy
+TON: Tonga
+BEN: Benin
+TUR: Türkiye
+TGO: Togo
+KHM: Cambodia
+POL: Poland
+AZE: Azerbaijan
+HRV: Croatia
+CMR: Cameroon
+VUT: Vanuatu
+LBY: Libya
+MUS: Mauritius
+CZE: Czechia
+BEL: Belgium
+FRA: France
+KWT: Kuwait
+SRB: Serbia
+ERI: Eritrea
+DMA: Dominica
+UKR: Ukraine
+LTU: Lithuania
+LIE: Liechtenstein
+PER: Peru
+GNQ: Equatorial Guinea
+VAT: Holy See
+TCD: Chad
+MMR: Myanmar
+TZA: Tanzania
+NAM: Namibia
+THA: Thailand
+ROU: Romania
+BHS: Bahamas
+KIR: Kiribati
+BHR: Bahrain
+FIN: Finland
+TUN: Tunisia
+QAT: Qatar
+OMN: Oman
+SYR: Syria
+KNA: Saint Kitts and Nevis
+ALB: Albania
+SDN: Sudan
+AFG: Afghanistan
+IRN: Iran
+GMB: Gambia
+COM: Comoros
+MWI: Malawi
+CHL: Chile
+JAM: Jamaica
+NER: Niger
+
+ANSWER FORMAT: reply with only a JSON object, no other text, shaped like:
+{"ratings": [
+  {"iso3": "XXX", "f": 50, "d": 50, "a": 50, "e": 10, "r": 50, "c": 30, "note": ""},
+  ...
+]}
+One object per rater, all six scores as integers 0-100, "note" a string (empty unless r is below 30 or above 80).

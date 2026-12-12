@@ -11,7 +11,8 @@ Examples
 Output: data/relations/raw/<run>/<ISO3>.json, one file per target, plus
 <run>/meta.json. Existing target files are skipped, so a run can be resumed.
 
-Auth: `ant auth login` or ANTHROPIC_API_KEY.
+Optional: only needed to query Claude directly. For any other LLM use
+export_prompts.py and import_answers.py. Auth: `ant auth login` or ANTHROPIC_API_KEY.
 """
 
 from __future__ import annotations
@@ -24,8 +25,6 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-
-import anthropic
 
 sys.path.insert(0, str(Path(__file__).parent))
 from prompt import DIMENSIONS, PROMPT_VERSION, SYSTEM_PROMPT, build_user_prompt, output_schema  # noqa: E402
@@ -153,6 +152,8 @@ def query_target(client, target, countries, args, run_dir: Path) -> str:
 
 
 def cmd_run(args):
+    import anthropic
+
     countries = load_countries()
     run_dir = RAW / args.run
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -172,6 +173,7 @@ def cmd_run(args):
 # ---------------------------------------------------------------- batch mode
 
 def cmd_batch_submit(args):
+    import anthropic
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
 
@@ -193,6 +195,8 @@ def cmd_batch_submit(args):
 
 
 def cmd_batch_collect(args):
+    import anthropic
+
     countries = load_countries()
     by = {c["iso3"]: c for c in countries}
     run_dir = RAW / args.run
