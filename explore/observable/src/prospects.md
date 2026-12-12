@@ -86,14 +86,13 @@ const pillarRows = Object.entries(meta.pillars).map(([k, v]) => ({
 const medians = Object.fromEntries(Object.keys(meta.pillars).map(k => [k, d3.median(scores, d => d[k])]));
 ```
 
-<div class="grid grid-cols-2">
 <div class="card">
 
 ```js
 resize(w => Plot.plot({
   title: `${c.name}: the 14 pillars`,
   subtitle: "Bar = this country, tick = median of all scored countries",
-  width: w, height: 420, marginLeft: 230, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
+  width: w, height: 420, marginLeft: 220, marginRight: 30, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
   y: {domain: pillarRows.map(d => d.label), label: null},
   marks: [
     Plot.barX(pillarRows, {y: "label", x: "value", fill: d => d.group === "Survivability" ? BLUES[3] : BLUES[2], rx: 2,
@@ -112,7 +111,7 @@ resize(w => Plot.plot({
 resize(w => Plot.plot({
   title: "Survivability against Flourishing",
   subtitle: `Each dot is a country; ${c.name} is outlined. Top right = good prospects on both.`,
-  width: w, height: 420, grid: true,
+  width: w, height: Math.min(560, w * 0.6), grid: true,
   x: {domain: [0, 100], label: "Survivability →"}, y: {domain: [0, 100], label: "↑ Flourishing"},
   marks: [
     Plot.dot(scores, {x: "S", y: "F", r: 4, fill: BLUES[2], fillOpacity: 0.55,
@@ -123,7 +122,6 @@ resize(w => Plot.plot({
 }))
 ```
 
-</div>
 </div>
 
 What lies behind each pillar for ${c.name}. Scores are 0–100 against fixed goalposts (2.5th to 97.5th percentile
