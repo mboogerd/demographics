@@ -27,7 +27,7 @@ pillars:
   S2: {score: S, label: Political stability}
   S3: {score: S, label: State capacity}
   S4: {score: S, label: Macro-fiscal resilience}
-  S5: {score: S, label: Food, water and energy security}
+  S5: {score: S, label: "Food, water and energy security"}
   S6: {score: S, label: Climate and hazard exposure}
   S7: {score: S, label: Demographic sustainability}
   F1: {score: F, label: Health and longevity}

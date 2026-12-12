@@ -134,7 +134,7 @@ and it was estimated from the country's other indicators.
 const indTable = indRows.filter(d => d.iso3 === focus).map(d => ({
   pillar: meta.indicators[d.indicator]?.pillar, indicator: meta.indicators[d.indicator]?.label,
   score: d.score, year: d.raw_year, imputed: d.imputed ? "yes" : "", source: meta.indicators[d.indicator]?.source
-})).sort((a, b) => d3.ascending(a.pillar, b.pillar));
+})).sort((a, b) => d3.descending(a.pillar[0], b.pillar[0]) || d3.ascending(a.pillar, b.pillar));
 ```
 
 ```js
