@@ -26,6 +26,15 @@ cols = (["iso3", "name", "continent", "region", "FP", "S", "F", "FP_rank", "S_ra
 out = s[cols].copy()
 num = out.select_dtypes("number").columns
 out[num] = out[num].round(1)
+# S9: who backs and who pressures each country most (share of its ally / rival total), from index/network.py
+net = score.OUT / "network_detail.parquet"
+if net.exists():
+    names = dict(zip(score.UNIVERSE.iso3, score.UNIVERSE.name))
+    nd = pd.read_parquet(net).set_index("iso3")
+    def named(x):
+        return "; ".join(f"{names.get(t.split()[0], t.split()[0])} {t.split()[1]}" for t in x.split(", ") if t and not t.endswith(" 0%")) if x else ""
+    out["top_allies"] = out.iso3.map(nd.top_allies.map(named))
+    out["top_rivals"] = out.iso3.map(nd.top_rivals.map(named))
 for c in ["FP_rank", "S_rank", "F_rank"]:
     out[c] = out[c].astype("int32")  # int64 would arrive as BigInt in the browser
 out.to_parquet(SITE / "prospects.parquet", index=False)

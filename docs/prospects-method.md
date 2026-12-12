@@ -1,10 +1,10 @@
 # Future prospects index: method
 
-_December 2026. Code: `index/` (extract → score → backtest → export). Site page: "Future prospects" on the Observable site._
+_December 2026. Code: `index/` (extract → network → backtest → score → export). Site page: "Future prospects" on the Observable site._
 
 Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an overall score:
 
-- **Survivability (S):** how likely the country is to avoid a catastrophic setback (war, state collapse, coup spiral, default or hyperinflation, famine, unlivable heat or water stress, demographic decline, AI disruption). Eight pillars, combined with a soft minimum so the weakest pillar dominates.
+- **Survivability (S):** how likely the country is to avoid a catastrophic setback (war, state collapse, coup spiral, default or hyperinflation, famine, unlivable heat or water stress, demographic decline, AI disruption, hostile neighbours without backing). Nine pillars, combined with a soft minimum so the weakest pillar dominates.
 - **Flourishing (F):** how well people there will live (health, knowledge, income, freedom, wellbeing, innovation, environment, capacity to gain from AI). Eight pillars, combined with a geometric mean (as the HDI does), so strength in one cannot fully hide weakness in another.
 - **Future Prospects (FP) = √(S × F).** A country needs both.
 
@@ -12,7 +12,7 @@ Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an
 
 ## Pillars and indicators
 
-68 indicators from 38 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
+70 indicators from about 44 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
 
 | Pillar | Indicators |
 |---|---|
@@ -31,6 +31,7 @@ Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an
 | F6 Innovation | Global Innovation Index (WIPO); ICT Development Index (ITU); R&D % GDP; scientific papers per capita (OpenAlex) |
 | F7 Environment | Environmental Performance Index (Yale); PM2.5 exposure; low-carbon share of electricity |
 | S8 AI disruption exposure | Jobs in highly generative-AI-exposed occupations (see below); remotely deliverable service exports (ICT, business, finance), % of GDP (WDI); human capital and labour-market policies to absorb shocks (IMF AI Preparedness Index) |
+| S9 External security and alliances | Backing from allies; pressure from rivals; security balance (see below). Relations from ATOP alliances, UN General Assembly voting (Bailey, Strezhnev & Voeten), interstate wars (UCDP/PRIO) and, for today, the Jev relations survey; weighted by power (WDI GDP PPP, SIPRI military spending), closeness (Natural Earth borders, IMF IMTS trade) and each partner's own prospects |
 | F8 AI readiness and capacity | IMF AI Preparedness Index sub-indices for digital infrastructure, innovation and economic integration, and regulation and ethics; electricity generation per person (energy for compute) |
 
 Composite indices (HDI, Legatum, SDG Index, Fragile States Index, INFORM Risk) are benchmarks only, never inputs.
@@ -41,9 +42,36 @@ AI enters both scores, because it cuts both ways. **S8** asks how hard a country
 
 - **Job exposure** combines the ILO's refined generative-AI exposure index ([Gmyrek et al. 2025, ILO Working Paper 140](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure); scores on [GitHub](https://github.com/pgmyrek/2025_GenAI_scores_ISCO08), CC BY 4.0) with each country's employment by ISCO-08 major group (ILOSTAT, latest year since 2015). For each major group, the share of its 4-digit occupations in exposure gradients 3 and 4 is: clerical support 69%, professionals 22%, technicians 12%, service and sales 3%, all others 0%. A country's exposure is its employment-weighted average. Global 4-digit scores are applied without country-specific 4-digit employment, so within-group differences between countries are not captured.
 - **Not included, for lack of data:** dependence on foreign AI models and chips (no country-level dataset with wide coverage), and AI talent flows.
-- **Not backtested:** the AI data start in 2023, so S8 and F8 keep their theory weight of 1 and the backtest results below are for the other 14 pillars.
+- **Not backtested:** the AI data start in 2023, so S8 and F8 keep their theory weight of 1 and the backtest results below are for the other 15 pillars.
 
 **Effect on the ranking.** The rank correlation with the index without AI is 0.997, but it moves some countries. Small, open service economies fall most: Luxembourg (9th to 25th), Cyprus (34th to 48th), the Netherlands (14th to 24th), Ireland (7th to 16th) and Malta (32nd to 39th), because many of their jobs and much of their export income sit in exposed services. Large, diversified economies with strong AI readiness rise: the United States (38th to 28th), Australia (18th to 9th), New Zealand (12th to 4th), China (48th to 40th) and Canada (21st to 14th). Low-income, mostly agricultural countries have low exposure (high S8) but also low readiness (low F8), so they barely move. Because S8 is often the weakest Survivability pillar of rich countries, their absolute scores dropped by about 5 to 7 points (Denmark 88 to 82).
+
+## Allies and rivals (S9)
+
+A country's own indicators miss who stands with it and who stands against it. S9 adds that, weighting every other country by how much it could matter and by how well it will itself do (code: [`index/network.py`](../index/network.py)).
+
+For each pair, **relation** R from −1 (hostile) to +1 (committed ally):
+
+- 0.6 × formal pact (ATOP 5.1: defence pact 1, other pact 0.5). ATOP ends in 2018; 2018 is carried forward and NATO's later members (North Macedonia 2020, Finland 2023, Sweden 2024) are added.
+- \+ 0.4 × UN General Assembly voting affinity (ideal-point distance, tanh of the distance below that year's median in standard deviations). Voting apart counts only a quarter, since it is weak evidence of rivalry (otherwise the US, which votes against most of the world on some issues, looks like a rival of Switzerland or Bhutan).
+- − recent interstate war (UCDP/PRIO armed conflict type 2, both primary and secondary parties): −1 in the year of fighting, fading to 0 over 10 years.
+- For the latest year (2025), this history is blended 50/50 with the Jev country-relations survey (robustness of how j sees i). Jev is directed; the other parts are symmetric.
+
+**Weight** of country j for country i = power of j × closeness. Power is the mean of j's share of world GDP (PPP) and of world military spending. Closeness is the larger of geography, exp(−border distance / reach), where reach is 1,500 km and grows up to tenfold with power, so great powers count everywhere, and trade, j's share of i's goods trade (full weight at 15%).
+
+**Partner quality** Q is j's Future Prospects score (FP / 100) from the index *without* S9 (to avoid circularity): as of 2000, 2005, 2010, 2015 and 2020 in backtest mode, and 2025 with all data. Unscored countries (Taiwan, North Korea, microstates) get 0.5.
+
+Three indicators, then scored like any other:
+
+- **Backing from allies** A = Σ weight × max(R, 0) × Q
+- **Pressure from rivals** T = Σ weight × max(−R, 0) × Q
+- **Security balance** = (own power × own Q + A) / (own power × own Q + A + T)
+
+So a strong ally that will itself do well raises the score most, and a strong rival with good prospects lowers it most. The site lists each country's top five backers and rivals with their share of the total.
+
+**Effect on the ranking.** Rank correlation with the index without S9: 0.997 for FP, 0.98 for S. Median FP rank change is 1 place; five countries move 10 or more. Countries facing a strong, hostile great power with little backing fall: Cuba (119th to 157th), Russia (79th to 95th), Belarus (52nd to 66th), China (40th to 54th; its rival total is dominated by the US) and Bhutan (59th to 68th). Remote US allies with China as the main rival lose a little (New Zealand 4th to 11th, Australia 9th to 14th, United States 28th to 32nd). Small countries in friendly neighbourhoods gain a few places (Switzerland 7th to 4th, Austria 11th to 8th, the Netherlands 24th to 22nd; much of Latin America and the Caribbean).
+
+**Backtest.** On its own, S9 predicts setbacks moderately (AUC 0.69 for any setback, 0.62 for conflict; S1 alone: 0.69 and 0.84). The logistic fit gives it a weight similar to the other pillars, but adding it lowers the AUC of S slightly (0.78 to 0.77; conflict 0.79 to 0.75; out-of-sample with GDP and past events 0.84 to 0.82): its information overlaps with what S already has, and backing from strong allies did not save Syria or Yemen from collapse. Its nudged weight is 0.90. The 10-year backtest is a weak test of what S9 is for: external threats to 2050.
 
 ## Scoring
 
@@ -57,7 +85,7 @@ AI enters both scores, because it cuts both ways. **S8** asks how hard a country
 
 ## Missing data and uncertainty
 
-- A country is scored if at least 60% of indicators are observed and at most two of the 16 pillars are entirely missing (Cuba has no IMF macro or AI data; its S4 and S8 are fully imputed and flagged).
+- A country is scored if at least 60% of indicators are observed and at most two of the 17 pillars are entirely missing (Cuba has no IMF macro or AI data; its S4 and S8 are fully imputed and flagged).
 - Gaps are filled by chained-equation imputation (Bayesian ridge, 20 posterior draws) from the country's other indicators and its continent. In the risk pillars S1–S5, imputed values use the 25th percentile of the draws instead of the mean: missing data on violence or food insecurity is weak evidence of a problem.
 - "Not applicable" is not imputed: external debt service is only reported for low and middle-income countries, and reserves are not scored for issuers of the main reserve currencies (USD, EUR, JPY, GBP, CHF).
 - **Bands:** 1,000 Monte Carlo draws vary the imputation draw, pillar weights (±50%), the level/projection split (0.4–0.8) and p (−1 to −4). The site shows the 90% band of each country's rank.
@@ -70,19 +98,19 @@ The index was rebuilt as of 2000, 2005, 2010 and 2015 with only data observed by
 
 | Predictor | AUC (in sample) | AUC (leave-one-origin-out) |
 |---|---|---|
-| Survivability alone | 0.78 | 0.78 |
+| Survivability alone | 0.77 | 0.76 |
 | Had an event in the previous 10 years | 0.76 | 0.74 |
 | GDP per capita | 0.70 | |
 | GDP per capita + past events | | 0.78 |
-| GDP per capita + past events + S | | **0.84** |
+| GDP per capita + past events + S | | **0.82** |
 
-By event type, S has AUC 0.79 for conflict, 0.76 for coups, 0.74 for income collapse, 0.71 for high inflation, 0.66 for life-expectancy drops. It does **not** predict banking and currency crises (AUC 0.34: rich, financially deep countries have more of them; Reinhart–Rogoff data) and only weakly predicts autocratisation onsets (0.59). Those two were reported separately rather than in the main target.
+By event type, S has AUC 0.75 for conflict, 0.76 for coups, 0.71 for income collapse, 0.67 for high inflation, 0.74 for life-expectancy drops. It does **not** predict banking and currency crises (AUC 0.32: rich, financially deep countries have more of them; Reinhart–Rogoff data) and only weakly predicts autocratisation onsets (0.56). Those two were reported separately rather than in the main target.
 
-Spot checks, S percentile among scored countries as of 2005 / 2010 (lower = flagged as riskier): Afghanistan 1/1, Myanmar 6/4, Syria 13/30, Yemen 14/14, Venezuela 16/21, Ethiopia 22/23, Mali 27/18, Libya 33/18, Sri Lanka 50/33, Ukraine 67/52. Ukraine's 2022 invasion was not foreseeable from its own indicators.
+Spot checks, S percentile among scored countries as of 2005 / 2010 (lower = flagged as riskier): Afghanistan 1/2, Myanmar 7/4, Yemen 23/19, Ethiopia 24/29, Libya 27/28, Venezuela 31/34, Sri Lanka 33/35, Syria 42/30, Mali 22/17, Ukraine 72/57. Ukraine's 2022 invasion was not foreseeable from its own indicators.
 
 **Flourishing target:** a composite of life expectancy, log GDP per capita, schooling and liberal democracy 10 years later. F ranks that future level with ρ = 0.93 (today's level alone: 0.98, as levels persist), and adds a modest signal about which countries improve faster than their current level suggests (partial ρ = 0.11 with the 10-year change, controlling for today's level).
 
-**Weights.** Both scores start from equal pillar weights. For S, a non-negative logistic fit on the backtest is blended 50/50 with equal weights; S5–S7 (resources, climate, demography) work over decades, which a 10-year backtest cannot judge, so they keep at least their theory weight. Result (mean 1): S1 1.16, S2 1.09, S3 1.12, **S4 0.50**, S5 1.03, S6 1.18, S7 0.94. For F, the fitted weights added little skill (partial ρ 0.11 → 0.14) and were unstable, so F keeps equal weights. The level/projection split (0.6) and p (−2) were kept: the backtest was flat across 0.4–1.0 and p from 0 to −4.
+**Weights.** Both scores start from equal pillar weights. For S, a non-negative logistic fit on the backtest is blended 50/50 with equal weights; S5–S7 (resources, climate, demography) work over decades, which a 10-year backtest cannot judge, so they keep at least their theory weight. Result: S1 1.21, S2 1.19, S3 0.98, **S4 0.59**, S5 1.08, S6 1.11, S7 0.94, S9 0.90 (S8 not backtested, 1). For F, the fitted weights added little skill (partial ρ 0.11 → 0.14) and were unstable, so F keeps equal weights. The level/projection split (0.6) and p (−2) were kept: the backtest was flat across 0.4–1.0 and p from 0 to −4.
 
 An independent review with extra checks (onsets, leakage probes, benchmarks, sensitivity) and prioritised recommendations is in [prospects-evaluation.md](prospects-evaluation.md).
 
@@ -92,7 +120,8 @@ An independent review with extra checks (onsets, leakage probes, benchmarks, sen
 - **Look-ahead in the backtest:** goalposts and imputation models use the full panel, and sources like WGI and WEO revise history. Backtest skill is an upper bound.
 - **Late-starting sources** (Aqueduct, WJP, GII, ITU IDI, HCI, EPI, SPI, INFORM, ViEWS) are missing in early backtest years, so the backtest checks a reduced index.
 - **Stale data:** learning outcomes and the Human Capital Index end in 2020; EPR in 2023; fossil rents in 2021.
-- **The country-relations survey (Jev)** is deliberately left out: it is a model's opinion and dated (e.g. Assad-era Syria).
+- **The country-relations survey (Jev)** enters only S9, for the latest year, at half weight next to alliances, UN votes and wars. It is a model's opinion and somewhat dated (e.g. Assad-era Syria).
+- **S9 simplifications:** ATOP ends in 2018 (only NATO enlargement is added since); one step of the network only (allies of allies do not count); overseas territories count as borders (France borders Brazil; the Netherlands is close to the US via the Caribbean); non-state threats and nuclear deterrence are not modelled.
 - Dropped from the design for data reasons: Hanson–Sigman capacity (ends 2015), FEWS NET (42 countries only; FAO severe food insecurity used instead), BIS credit gap (about 44 countries), GPI militarisation (ambiguous for survival), neighbour conflict from borders (GPI neighbour relations used instead), Ember (empty download; Our World in Data electricity mix used).
 
 ## Licence and sources
@@ -103,6 +132,9 @@ Only derived 0–100 scores are published (`explore/site-data/prospects*.parquet
 |---|---|
 | ILO generative-AI exposure scores (WP 140); ILOSTAT employment by occupation | CC BY 4.0 |
 | IMF AI Preparedness Index (2023) | free (IMF terms of use) |
+| ATOP 5.1 alliances; UN General Assembly ideal points (Bailey, Strezhnev & Voeten, Harvard Dataverse); SIPRI military expenditure; IMF IMTS bilateral trade | free with citation (publisher terms) |
+| UCDP/PRIO armed conflict | CC BY 4.0 |
+| Natural Earth borders (country distances in `index/country_distances.csv.gz`) | public domain |
 | World Bank WDI, WGI, IDS, SPI, HCI, WBL; UN WPP, IGME; UNDP HDR; ND-GAIN; INFORM; Aqueduct; CCKP; ViEWS; UCDP; OpenAlex; OWID / Energy Institute; Yale EPI; WIPO GII; Harvard Growth Lab; SWIID; FAOSTAT | CC BY / CC BY-IGO / CC0 (cite) |
 | V-Dem v16 and ERT | CC BY-SA 4.0 |
 | WHO GHO | CC BY-NC-SA 3.0 IGO |
@@ -115,9 +147,10 @@ Only derived 0–100 scores are published (`explore/site-data/prospects*.parquet
 python scripts/download/fetch.py          # raw data into data/raw/ (gitignored)
 explore/.venv/bin/python explore/build/to_parquet.py   # WDI and V-Dem as Parquet
 pip install -r index/requirements.txt
-python index/extract.py && python index/score.py && python index/backtest.py && python index/score.py && python index/export.py
+python index/distances.py /tmp/ne.geojson   # once; output committed (see the docstring for the download)
+python index/extract.py && python index/network.py && python index/backtest.py && python index/score.py && python index/export.py
 ```
 
-`score.py` runs twice because it reads the backtest's nudged weights.
+`network.py` computes partners' prospects with the index itself (without S9) and appends the S9 indicators; `score.py` reads the backtest's nudged weights.
 
 The AI inputs are not yet in `scripts/download/sources.yaml`. They were fetched by hand on 2026-12-12 into `data/raw/imf_aipi/` (DataMapper API codes AI_PI, DI, HCLMP, IEI, RE, condensed to `aipi_2023.csv`), `data/raw/ilostat/` (EMP_TEMP_SEX_OCU_NB_A, condensed to `occupation_shares_latest.csv`: latest year since 2015, shares of ISCO-08 groups 0–9) and `data/raw/ilo_genai_exposure/` (the ILO GitHub repo).

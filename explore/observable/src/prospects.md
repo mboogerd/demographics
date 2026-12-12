@@ -10,7 +10,11 @@ economic or fiscal crisis, famine, unlivable climate, demographic decline); its 
 **Flourishing (F)** measures how well people will live (health, knowledge, income, freedom, wellbeing,
 innovation, environment), combined like the HDI. Both include AI: **S8** measures exposure to AI disruption
 (jobs in highly generative-AI-exposed occupations, dependence on remotely deliverable service exports, minus labour-market cushions)
-and **F8** the capacity to gain from it (IMF AI Preparedness sub-indices, electricity for compute). **Future Prospects = √(S × F).**
+and **F8** the capacity to gain from it (IMF AI Preparedness sub-indices, electricity for compute).
+**S9** looks outward: backing from allies and pressure from rivals, each weighted by that country's power, how close it is
+(borders, reach, trade) and its *own* future prospects, so a strong ally that will itself do well counts most, and so does a strong rival.
+Relations come from alliances (ATOP), UN voting, recent interstate wars (UCDP) and, for today, the Jev relations survey.
+**Future Prospects = √(S × F).**
 Each pillar blends today's level (60%) with a projection to 2050 (40%), using official projections where they exist.
 Method, sources and backtest: [docs/prospects-method.md](https://github.com/mboogerd/demographics/blob/main/docs/prospects-method.md).
 
@@ -94,7 +98,7 @@ const medians = Object.fromEntries(Object.keys(meta.pillars).map(k => [k, d3.med
 resize(w => Plot.plot({
   title: `${c.name}: the ${pillarRows.length} pillars`,
   subtitle: "Bar = this country, tick = median of all scored countries",
-  width: w, height: 460, marginLeft: 220, marginRight: 30, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
+  width: w, height: 490, marginLeft: 220, marginRight: 30, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
   y: {domain: pillarRows.map(d => d.label), label: null},
   marks: [
     Plot.barX(pillarRows, {y: "label", x: "value", fill: d => d.group === "Survivability" ? BLUES[3] : BLUES[2], rx: 2,
@@ -107,6 +111,20 @@ resize(w => Plot.plot({
 ```
 
 </div>
+<div class="grid grid-cols-2">
+  <div class="card"><h2>S9 · Who backs ${c.name}</h2>${allyList(c.top_allies)}</div>
+  <div class="card"><h2>S9 · Who pressures ${c.name}</h2>${allyList(c.top_rivals)}</div>
+</div>
+
+```js
+function allyList(s) {
+  if (!s) return html`<small>none of note</small>`;
+  return html`<ol>${s.split("; ").map(t => { const i = t.lastIndexOf(" "); return html`<li>${t.slice(0, i)} <small>(${t.slice(i + 1)} of the total)</small></li>`; })}</ol>`;
+}
+```
+
+<small>Share of the country's ally or rival total in S9, which weights each partner by its power, closeness and own prospects.</small>
+
 <div class="card">
 
 ```js

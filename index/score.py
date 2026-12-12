@@ -71,6 +71,8 @@ def goalposts(long: pd.DataFrame) -> dict[str, tuple[float, float]]:
     for ind, spec in IND.items():
         d = long[(long.indicator == ind) & (long.year >= 2000)]
         x = prep_raw(d.value, spec).dropna()
+        if x.empty:  # e.g. network indicators while index/network.py computes partners' prospects
+            continue
         lo, hi = np.nanpercentile(x, [2.5, 97.5])
         if hi - lo < 1e-9:
             hi = lo + 1

@@ -1,7 +1,7 @@
 # Future prospects index: indicator definitions.
 #
 # Each indicator has
-#   pillar     one of the 14 pillars below
+#   pillar     one of the 17 pillars below
 #   label      plain-language name shown on the site
 #   source     publisher (licence in the sources table of docs/prospects-method.md)
 #   dir        +1 if higher is better, -1 if lower is better
@@ -34,6 +34,7 @@ pillars:
   S6: {score: S, label: Climate and hazard exposure}
   S7: {score: S, label: Demographic sustainability}
   S8: {score: S, label: AI disruption exposure, backtest: false}
+  S9: {score: S, label: External security and alliances}
   F1: {score: F, label: Health and longevity}
   F2: {score: F, label: Knowledge and skills}
   F3: {score: F, label: Prosperity and growth potential}
@@ -122,6 +123,10 @@ indicators:
   genai_high_exposure_jobs: {pillar: S8, dir: -1, transform: none, proj: none, source: ILO WP140 (Gmyrek et al. 2025) x ILOSTAT, label: "Jobs in highly GenAI-exposed occupations (ILO gradients 3-4), % of employment"}
   digital_service_exports: {pillar: S8, dir: -1, transform: log1p, proj: none, source: World Bank WDI, label: "Remotely deliverable service exports (ICT, business, finance), % of GDP"}
   aipi_labour_cushions:   {pillar: S8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Human capital and labour-market policies to absorb AI shocks (IMF AIPI)"}
+  # --- S9 External security and alliances (index/network.py; partners' prospects from the index without S9)
+  net_allies:             {pillar: S9, dir: 1, transform: log1p, proj: none, source: "ATOP, UN votes (Bailey et al.), Jev survey, IMF IMTS, SIPRI, WDI", label: "Backing from allies: their power x closeness x their own prospects"}
+  net_rivals:             {pillar: S9, dir: -1, transform: log1p, proj: none, source: "UCDP/PRIO, UN votes (Bailey et al.), Jev survey, IMF IMTS, SIPRI, WDI", label: "Pressure from rivals: their power x closeness x their own prospects"}
+  net_balance:            {pillar: S9, dir: 1, transform: none, proj: none, source: derived, label: "Security balance: own strength plus allies vs. rivals"}
   # --- F8 AI readiness and capacity
   aipi_digital_infrastructure: {pillar: F8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Digital infrastructure (IMF AIPI)"}
   aipi_innovation:        {pillar: F8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Innovation and economic integration (IMF AIPI)"}

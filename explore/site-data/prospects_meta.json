@@ -37,6 +37,10 @@
    "label": "AI disruption exposure",
    "backtest": false
   },
+  "S9": {
+   "score": "S",
+   "label": "External security and alliances"
+  },
   "F1": {
    "score": "F",
    "label": "Health and longevity"
@@ -513,6 +517,27 @@
    "dir": 1,
    "proj": "none"
   },
+  "net_allies": {
+   "pillar": "S9",
+   "label": "Backing from allies: their power x closeness x their own prospects",
+   "source": "ATOP, UN votes (Bailey et al.), Jev survey, IMF IMTS, SIPRI, WDI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "net_rivals": {
+   "pillar": "S9",
+   "label": "Pressure from rivals: their power x closeness x their own prospects",
+   "source": "UCDP/PRIO, UN votes (Bailey et al.), Jev survey, IMF IMTS, SIPRI, WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "net_balance": {
+   "pillar": "S9",
+   "label": "Security balance: own strength plus allies vs. rivals",
+   "source": "derived",
+   "dir": 1,
+   "proj": "none"
+  },
   "aipi_digital_infrastructure": {
    "pillar": "F8",
    "label": "Digital infrastructure (IMF AIPI)",
@@ -543,14 +568,15 @@
   }
  },
  "weights": {
-  "S1": 1.1578622618846903,
-  "S2": 1.0872135489868462,
-  "S3": 1.1189007850879644,
-  "S4": 0.49529741398665156,
-  "S5": 1.026419446046305,
-  "S6": 1.176557086315543,
-  "S7": 0.9377494576919998,
+  "S1": 1.2130179758696142,
+  "S2": 1.1857473999691184,
+  "S3": 0.9848695503263772,
+  "S4": 0.5902516432700307,
+  "S5": 1.0764526442955087,
+  "S6": 1.1064329939886173,
+  "S7": 0.9411764705882353,
   "S8": 1.0,
+  "S9": 0.9020513216924985,
   "F1": 1.0,
   "F2": 1.0,
   "F3": 1.0,
@@ -574,48 +600,48 @@
    2015
   ],
   "window_years": 10,
-  "n_country_origins": 714,
-  "event_rate": 0.4173669467787115,
+  "n_country_origins": 725,
+  "event_rate": 0.4220689655172414,
   "auc": {
-   "S": 0.7805078729994838,
-   "past_events": 0.7582279297883325,
-   "log_gdp_pc": 0.700829152277318,
-   "FP": 0.7826697212183789
+   "S": 0.768254636779135,
+   "past_events": 0.7578813546102608,
+   "log_gdp_pc": 0.7040633120718168,
+   "FP": 0.7780585583477624
   },
   "auc_by_event": {
-   "conflict": 0.7857961978905883,
-   "coup": 0.7623812754409769,
-   "autocratisation": 0.590095756133492,
-   "banking_or_currency_crisis": 0.3428486997635934,
-   "high_inflation": 0.7129625933170984,
-   "life_exp_drop": 0.6649758200168209,
-   "income_collapse": 0.7437265917602995
+   "conflict": 0.7502477393781742,
+   "coup": 0.757483660130719,
+   "autocratisation": 0.5601659292035398,
+   "banking_or_currency_crisis": 0.32100869565217394,
+   "high_inflation": 0.6747490998237953,
+   "life_exp_drop": 0.7424451905984594,
+   "income_collapse": 0.7076476476476476
   },
   "flourishing": {
-   "rho_F_vs_future_level": 0.9293391040936622,
-   "rho_persistence_vs_future_level": 0.9755144286453582,
-   "partial_rho_F_vs_change": 0.11418504768888399
+   "rho_F_vs_future_level": 0.9294541423868221,
+   "rho_persistence_vs_future_level": 0.9756560950610033,
+   "partial_rho_F_vs_change": 0.11855865501339097
   },
   "out_of_sample": {
    "past_events": {
-    "auc": 0.7361859512132163,
-    "brier": 0.18142702390950052
+    "auc": 0.7361793563885379,
+    "brier": 0.181923993226751
    },
    "S": {
-    "auc": 0.7788784202374806,
-    "brier": 0.1893073082297799
+    "auc": 0.7640585271499213,
+    "brier": 0.19548953532112898
    },
    "past_events+S": {
-    "auc": 0.8257292204439856,
-    "brier": 0.1688083817550521
+    "auc": 0.8198714648946293,
+    "brier": 0.1709690674858489
    },
    "log_gdp+past_events": {
-    "auc": 0.7831823809213527,
-    "brier": 0.1808491665857232
+    "auc": 0.7848570753602644,
+    "brier": 0.18115921544263222
    },
    "log_gdp+past_events+S": {
-    "auc": 0.8356682087704437,
-    "brier": 0.1651488647501382
+    "auc": 0.8216473738089614,
+    "brier": 0.1699030685109128
    }
   }
  },
