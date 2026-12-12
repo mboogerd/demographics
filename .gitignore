@@ -5,3 +5,5 @@ data/tmp/
 __pycache__/
 *.pyc
 .DS_Store
+# Synthetic demo ratings for the relations map; regenerate with relations/demo.py
+data/relations/raw/demo/

@@ -1,0 +1,198 @@
+iso3,iso_numeric,name,status
+AFG,004,Afghanistan,UN member
+ALB,008,Albania,UN member
+DZA,012,Algeria,UN member
+AND,020,Andorra,UN member
+AGO,024,Angola,UN member
+ATG,028,Antigua and Barbuda,UN member
+ARG,032,Argentina,UN member
+ARM,051,Armenia,UN member
+AUS,036,Australia,UN member
+AUT,040,Austria,UN member
+AZE,031,Azerbaijan,UN member
+BHS,044,Bahamas,UN member
+BHR,048,Bahrain,UN member
+BGD,050,Bangladesh,UN member
+BRB,052,Barbados,UN member
+BLR,112,Belarus,UN member
+BEL,056,Belgium,UN member
+BLZ,084,Belize,UN member
+BEN,204,Benin,UN member
+BTN,064,Bhutan,UN member
+BOL,068,Bolivia,UN member
+BIH,070,Bosnia and Herzegovina,UN member
+BWA,072,Botswana,UN member
+BRA,076,Brazil,UN member
+BRN,096,Brunei,UN member
+BGR,100,Bulgaria,UN member
+BFA,854,Burkina Faso,UN member
+BDI,108,Burundi,UN member
+CPV,132,Cabo Verde,UN member
+KHM,116,Cambodia,UN member
+CMR,120,Cameroon,UN member
+CAN,124,Canada,UN member
+CAF,140,Central African Republic,UN member
+TCD,148,Chad,UN member
+CHL,152,Chile,UN member
+CHN,156,China,UN member
+COL,170,Colombia,UN member
+COM,174,Comoros,UN member
+COG,178,Congo,UN member
+CRI,188,Costa Rica,UN member
+HRV,191,Croatia,UN member
+CUB,192,Cuba,UN member
+CYP,196,Cyprus,UN member
+CZE,203,Czechia,UN member
+CIV,384,Côte d'Ivoire,UN member
+COD,180,DR Congo,UN member
+DNK,208,Denmark,UN member
+DJI,262,Djibouti,UN member
+DMA,212,Dominica,UN member
+DOM,214,Dominican Republic,UN member
+ECU,218,Ecuador,UN member
+EGY,818,Egypt,UN member
+SLV,222,El Salvador,UN member
+GNQ,226,Equatorial Guinea,UN member
+ERI,232,Eritrea,UN member
+EST,233,Estonia,UN member
+SWZ,748,Eswatini,UN member
+ETH,231,Ethiopia,UN member
+FJI,242,Fiji,UN member
+FIN,246,Finland,UN member
+FRA,250,France,UN member
+GAB,266,Gabon,UN member
+GMB,270,Gambia,UN member
+GEO,268,Georgia,UN member
+DEU,276,Germany,UN member
+GHA,288,Ghana,UN member
+GRC,300,Greece,UN member
+GRD,308,Grenada,UN member
+GTM,320,Guatemala,UN member
+GIN,324,Guinea,UN member
+GNB,624,Guinea-Bissau,UN member
+GUY,328,Guyana,UN member
+HTI,332,Haiti,UN member
+VAT,336,Holy See,UN observer
+HND,340,Honduras,UN member
+HUN,348,Hungary,UN member
+ISL,352,Iceland,UN member
+IND,356,India,UN member
+IDN,360,Indonesia,UN member
+IRN,364,Iran,UN member
+IRQ,368,Iraq,UN member
+IRL,372,Ireland,UN member
+ISR,376,Israel,UN member
+ITA,380,Italy,UN member
+JAM,388,Jamaica,UN member
+JPN,392,Japan,UN member
+JOR,400,Jordan,UN member
+KAZ,398,Kazakhstan,UN member
+KEN,404,Kenya,UN member
+KIR,296,Kiribati,UN member
+XKX,,Kosovo,non-member
+KWT,414,Kuwait,UN member
+KGZ,417,Kyrgyzstan,UN member
+LAO,418,Laos,UN member
+LVA,428,Latvia,UN member
+LBN,422,Lebanon,UN member
+LSO,426,Lesotho,UN member
+LBR,430,Liberia,UN member
+LBY,434,Libya,UN member
+LIE,438,Liechtenstein,UN member
+LTU,440,Lithuania,UN member
+LUX,442,Luxembourg,UN member
+MDG,450,Madagascar,UN member
+MWI,454,Malawi,UN member
+MYS,458,Malaysia,UN member
+MDV,462,Maldives,UN member
+MLI,466,Mali,UN member
+MLT,470,Malta,UN member
+MHL,584,Marshall Islands,UN member
+MRT,478,Mauritania,UN member
+MUS,480,Mauritius,UN member
+MEX,484,Mexico,UN member
+FSM,583,Micronesia,UN member
+MDA,498,Moldova,UN member
+MCO,492,Monaco,UN member
+MNG,496,Mongolia,UN member
+MNE,499,Montenegro,UN member
+MAR,504,Morocco,UN member
+MOZ,508,Mozambique,UN member
+MMR,104,Myanmar,UN member
+NAM,516,Namibia,UN member
+NRU,520,Nauru,UN member
+NPL,524,Nepal,UN member
+NLD,528,Netherlands,UN member
+NZL,554,New Zealand,UN member
+NIC,558,Nicaragua,UN member
+NER,562,Niger,UN member
+NGA,566,Nigeria,UN member
+PRK,408,North Korea,UN member
+MKD,807,North Macedonia,UN member
+NOR,578,Norway,UN member
+OMN,512,Oman,UN member
+PAK,586,Pakistan,UN member
+PLW,585,Palau,UN member
+PSE,275,Palestine,UN observer
+PAN,591,Panama,UN member
+PNG,598,Papua New Guinea,UN member
+PRY,600,Paraguay,UN member
+PER,604,Peru,UN member
+PHL,608,Philippines,UN member
+POL,616,Poland,UN member
+PRT,620,Portugal,UN member
+QAT,634,Qatar,UN member
+ROU,642,Romania,UN member
+RUS,643,Russia,UN member
+RWA,646,Rwanda,UN member
+KNA,659,Saint Kitts and Nevis,UN member
+LCA,662,Saint Lucia,UN member
+VCT,670,Saint Vincent and the Grenadines,UN member
+WSM,882,Samoa,UN member
+SMR,674,San Marino,UN member
+STP,678,Sao Tome and Principe,UN member
+SAU,682,Saudi Arabia,UN member
+SEN,686,Senegal,UN member
+SRB,688,Serbia,UN member
+SYC,690,Seychelles,UN member
+SLE,694,Sierra Leone,UN member
+SGP,702,Singapore,UN member
+SVK,703,Slovakia,UN member
+SVN,705,Slovenia,UN member
+SLB,090,Solomon Islands,UN member
+SOM,706,Somalia,UN member
+ZAF,710,South Africa,UN member
+KOR,410,South Korea,UN member
+SSD,728,South Sudan,UN member
+ESP,724,Spain,UN member
+LKA,144,Sri Lanka,UN member
+SDN,729,Sudan,UN member
+SUR,740,Suriname,UN member
+SWE,752,Sweden,UN member
+CHE,756,Switzerland,UN member
+SYR,760,Syria,UN member
+TWN,158,Taiwan,non-member
+TJK,762,Tajikistan,UN member
+TZA,834,Tanzania,UN member
+THA,764,Thailand,UN member
+TLS,626,Timor-Leste,UN member
+TGO,768,Togo,UN member
+TON,776,Tonga,UN member
+TTO,780,Trinidad and Tobago,UN member
+TUN,788,Tunisia,UN member
+TKM,795,Turkmenistan,UN member
+TUV,798,Tuvalu,UN member
+TUR,792,Türkiye,UN member
+UGA,800,Uganda,UN member
+UKR,804,Ukraine,UN member
+ARE,784,United Arab Emirates,UN member
+GBR,826,United Kingdom,UN member
+USA,840,United States,UN member
+URY,858,Uruguay,UN member
+UZB,860,Uzbekistan,UN member
+VUT,548,Vanuatu,UN member
+VEN,862,Venezuela,UN member
+VNM,704,Vietnam,UN member
+YEM,887,Yemen,UN member
+ZMB,894,Zambia,UN member
+ZWE,716,Zimbabwe,UN member
