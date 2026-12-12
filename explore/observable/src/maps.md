@@ -57,7 +57,7 @@ const setFocus = iso => focus.value = iso;
     color: {...colorScale(spec), legend: true},
     marks: [
       Plot.geo(countries, {fill: d => byIso.get(d.properties.iso3)?.[metric] ?? null, stroke: "white", strokeWidth: 0.5}),
-      Plot.geo(countries, Plot.pointer(Plot.centroid({stroke: "#191919", strokeWidth: 1.5}))),
+      Plot.geo(countries, Plot.pointer(Plot.centroid({stroke: "currentColor", strokeWidth: 1.5}))),
       Plot.tip(countries, Plot.pointer(Plot.centroid({
         title: d => `${nameOf(d.properties.iso3)}\n${spec.label}: ${byIso.get(d.properties.iso3)?.[metric]?.toFixed(2) ?? "no data"}`
       })))
@@ -83,8 +83,9 @@ function relationMap(rows, title, w) {
   return Plot.plot({
     title, width: w, height: w * 0.5, projection: "equal-earth", color: RELATION,
     marks: [
-      Plot.geo(countries, {fill: d => d.properties.iso3 === focus ? "#191919" : by.get(d.properties.iso3)?.robustness ?? null,
-                           stroke: "white", strokeWidth: 0.5}),
+      Plot.geo(countries, {fill: d => by.get(d.properties.iso3)?.robustness ?? null, stroke: "white", strokeWidth: 0.5}),
+      // The focus country itself: solid in the text colour, so it shows in light and dark themes.
+      Plot.geo(countries.features.filter(d => d.properties.iso3 === focus), {fill: "currentColor"}),
       Plot.tip(countries, Plot.pointer(Plot.centroid({
         title: d => { const r = by.get(d.properties.iso3);
           return r ? `${r.name}\nrobustness ${r.robustness.toFixed(2)}\nfriendliness ${r.friendliness.toFixed(2)}\ndependability ${r.dependability.toFixed(2)}` : nameOf(d.properties.iso3); }
@@ -112,7 +113,8 @@ const both = sql`SELECT s.name AS country, s.robustness AS it_gives, o.robustnes
 Biggest gaps between how ${nameOf(focus)} rates a country and how that country rates it back:
 
 ```js
-Inputs.table(both, {rows: 12, sort: "gap"})
+// Keep the SQL order (largest |gap| first); click a column header to re-sort.
+Inputs.table(both, {rows: 12})
 ```
 
 ## Liberal democracy over time
