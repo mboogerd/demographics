@@ -100,7 +100,12 @@ def views(src, dest, args, download, session, root):
     run_names = runs.get("runs") if isinstance(runs, dict) else runs
     if not run_names:
         raise FetchError("no runs listed at api.viewsforecasting.org")
-    latest = sorted(run_names)[-1]
+    # Forecast runs are named like fatalities003_2026_10_t01; pick the newest by (year, month, model).
+    import re
+    fat = [r for r in run_names if re.fullmatch(r"fatalities\d+_\d{4}_\d{2}_t\d+", r)]
+    if not fat:
+        raise FetchError("no fatalities*_YYYY_MM_t* runs listed at api.viewsforecasting.org")
+    latest = max(fat, key=lambda r: (r.split("_")[1], r.split("_")[2], r))
     url = f"{base}/{latest}/cm"
     rows, next_url = [], url
     while next_url:
@@ -140,3 +145,70 @@ def climatewatch(src, dest, args, download, session, root):
     if not rows:
         raise FetchError(f"{base}: no rows")
     return [_save_json(rows, dest / "historical_emissions.json", root, base)]
+
+
+def unido_cip(src, dest, args, download, session, root):
+    """UNIDO Competitive Industrial Performance via the stat.unido.org portal API (one POST per year)."""
+    base = "https://stat.unido.org/portal/dataset"
+    meta = _get_json(session, f"{base}/getDataset/CIP")
+    files = [_save_json(meta, dest / "cip_dataset_meta.json", root, f"{base}/getDataset/CIP")]
+    periods = meta.get("periods") or list(range(src.get("year_from", 1990), src.get("year_to", 2024) + 1))
+    years = sorted({int(str(p)[:4]) for p in periods})
+    out, errors = {}, []
+    for y in years:
+        url = f"{base}/getCipData"
+        try:
+            r = session.post(url, json={"year": str(y), "fullPrecision": True}, timeout=120,
+                             headers={"Accept": "application/json"})
+            if r.status_code != 200:
+                raise FetchError(f"{url} year {y}: HTTP {r.status_code}")
+            out[y] = r.json()
+        except (FetchError, ValueError) as e:
+            errors.append(str(e))
+        time.sleep(0.3)
+    if not out:
+        raise FetchError(" | ".join(errors) or "no CIP data")
+    files.append(_save_json(out, dest / "cip_by_year.json", root, f"{base}/getCipData"))
+    files.append({"version": f"CIP release {meta.get('production_year')}, years {min(out)}-{max(out)}"})
+    if errors:
+        files.append({"partial_errors": errors})
+    return files
+
+
+def aquastat(src, dest, args, download, session, root):
+    """FAO AQUASTAT via the FAO data-catalog BigQuery CSV export, one request per year (server caps at 50k rows)."""
+    base = "https://api.data.apps.fao.org/api/v2/bigquery"
+    sql = ("https://data.apps.fao.org/catalog/dataset/945666e6-7803-4621-b8ef-cfd885a84596/resource/"
+           "4a000a1b-24f0-4328-aab6-b9b525892090/download/query_en.sql")
+    out = dest / "aquastat_all_years.csv"
+    dest.mkdir(parents=True, exist_ok=True)
+    header, rows_total, years_ok, errors = None, 0, [], []
+    with open(out, "w", encoding="utf-8", newline="") as fh:
+        for y in range(src.get("year_from", 1958), src.get("year_to", 2026) + 1):
+            params = {"sql_url": sql, "area": "World", "type": "all", "variable": "100,101,102,103,104", "year": y}
+            try:
+                r = session.get(base, params=params, timeout=300)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{y}: {e}")
+                continue
+            if r.status_code != 200:
+                errors.append(f"{y}: HTTP {r.status_code}")
+                continue
+            lines = r.content.decode("utf-8-sig").splitlines()
+            if len(lines) <= 1:
+                continue
+            if len(lines) - 1 >= 50000:
+                raise FetchError(f"year {y} hit the 50,000-row cap; split the request further")
+            if header is None:
+                header = lines[0]
+                fh.write(header + "\n")
+            fh.write("\n".join(lines[1:]) + "\n")
+            rows_total += len(lines) - 1
+            years_ok.append(y)
+    if not years_ok:
+        raise FetchError("no AQUASTAT rows: " + " | ".join(errors[:5]))
+    files = [{"url": base, "file": str(out.relative_to(root)), "bytes": out.stat().st_size, "sha256": sha256(out),
+              "rows": rows_total}, {"version": f"years {min(years_ok)}-{max(years_ok)}"}]
+    if errors:
+        files.append({"partial_errors": errors})
+    return files
