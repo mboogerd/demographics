@@ -84,6 +84,8 @@ Spot checks, S percentile among scored countries as of 2005 / 2010 (lower = flag
 
 **Weights.** Both scores start from equal pillar weights. For S, a non-negative logistic fit on the backtest is blended 50/50 with equal weights; S5–S7 (resources, climate, demography) work over decades, which a 10-year backtest cannot judge, so they keep at least their theory weight. Result (mean 1): S1 1.16, S2 1.09, S3 1.12, **S4 0.50**, S5 1.03, S6 1.18, S7 0.94. For F, the fitted weights added little skill (partial ρ 0.11 → 0.14) and were unstable, so F keeps equal weights. The level/projection split (0.6) and p (−2) were kept: the backtest was flat across 0.4–1.0 and p from 0 to −4.
 
+An independent review with extra checks (onsets, leakage probes, benchmarks, sensitivity) and prioritised recommendations is in [prospects-evaluation.md](prospects-evaluation.md).
+
 ## Known limitations
 
 - **UCDP attributes deaths by location.** Deaths in the Gaza war are counted under Israel, which drives Israel's S1 to the floor.
