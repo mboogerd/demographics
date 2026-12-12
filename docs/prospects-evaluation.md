@@ -14,6 +14,36 @@ The index is carefully built and its headline backtest holds up: rebuilding it f
 
 None of this makes the index wrong. It means the claims should be narrowed (S is a strong general fragility ranking, not a set of distinct survival risks to 2050), and the recommendations at the end show how to make S and F separate and the projection meaningful.
 
+## Update, 12 December (evening): missing dimensions added
+
+Most of the dimensions in section 5 are now in the index. See "Dimensions added after the review" in [prospects-method.md](prospects-method.md#validation) for details.
+
+| Dimension from section 5 | Now covered by | Pillar |
+|---|---|---|
+| External threat and alliances | S9 external security (allies, rivals, balance), built separately | S9 |
+| Leader and succession risk | Personalist rule (V-Dem `v2x_neopat`). Leader age and tenure have no current data (Archigos ends 2015, REIGN 2021) | S2 |
+| Repression and mass-atrocity risk | Freedom from political killings and torture (V-Dem `v2x_clphy`). The Early Warning Project is not yet downloaded | S2 |
+| Social unrest | Mass mobilisation (V-Dem `v2cagenmob`), since ACLED needs an API key | S2 |
+| Financial-cycle risk | 5-year rise in private credit to GDP (WDI). The current account was tried and dropped because it showed no signal | S4 |
+| Export concentration | Fuels, ores and metals share of merchandise exports (WDI) | S4 |
+| Pandemic preparedness | Global Health Security Index 2021 | S3 |
+| Coastal exposure | Population below 5 m elevation (WDI, 2015 estimate) | S6 |
+| Crime and lethal violence | Homicide rate (WDI/UNODC), as personal safety | F5 |
+| Poverty and labour market | Extreme poverty at $3.00/day (PIP via WDI) and unemployment (ILO via WDI) | F5, F3 |
+| Social cohesion and trust | **Still missing.** WVS/EVS need registration | |
+
+**Effect on the backtest:** S AUC rose from 0.768 to 0.777, onsets from 0.696 to 0.716, and leave-one-origin-out with income and past events from 0.821 to 0.826. Each indicator was also checked against the event it is meant to anticipate:
+- Repression predicts conflict (AUC 0.80 alone).
+- Mass mobilisation is the index's best single predictor of autocratisation onsets (0.65).
+- Credit booms predict banking crises (0.62).
+
+At the level of S, banking crises (0.32) and autocratisation (0.54) are still poorly predicted, because averaging inside a pillar dilutes them. A separate financial-crisis flag would be the next step.
+
+**Effect on the findings above:**
+- China's S2 falls from 91 to 66 now that personalism and repression count. This addresses the "rewards consolidated autocracy" point.
+- The United States' S4 rises from 29 to 53 because it has no credit boom and little commodity dependence, and its S rank improves to 45.
+- The Survivability–Flourishing correlation falls only a little, from 0.89 to 0.82 (the AI and alliance pillars contribute too). The structural findings in sections 1 to 4 stand, and the priority-1 fixes (Israel S1, reserve-currency debt, heat band, wider bands) are still open.
+
 ## 1. Is the backtest valid?
 
 ### What holds up

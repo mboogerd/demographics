@@ -132,6 +132,27 @@
    "dir": 1,
    "proj": "none"
   },
+  "personalism": {
+   "pillar": "S2",
+   "label": "Personalist (neopatrimonial) rule, a succession risk",
+   "source": "V-Dem v16",
+   "dir": -1,
+   "proj": "none"
+  },
+  "freedom_from_repression": {
+   "pillar": "S2",
+   "label": "Freedom from political killings and torture",
+   "source": "V-Dem v16",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "mass_mobilisation": {
+   "pillar": "S2",
+   "label": "Mass mobilisation (protests, strikes)",
+   "source": "V-Dem v16",
+   "dir": -1,
+   "proj": "none"
+  },
   "wgi_gov_effectiveness": {
    "pillar": "S3",
    "label": "Government effectiveness",
@@ -158,6 +179,13 @@
    "label": "Lack of coping capacity",
    "source": "INFORM (EU JRC)",
    "dir": -1,
+   "proj": "none"
+  },
+  "health_security": {
+   "pillar": "S3",
+   "label": "Pandemic and health security preparedness",
+   "source": "GHS Index (NTI / Johns Hopkins)",
+   "dir": 1,
    "proj": "none"
   },
   "gov_debt": {
@@ -192,6 +220,20 @@
    "pillar": "S4",
    "label": "Inflation, 5-year median",
    "source": "IMF WEO",
+   "dir": -1,
+   "proj": "none"
+  },
+  "credit_boom": {
+   "pillar": "S4",
+   "label": "Private credit boom (5-year rise in credit, % of GDP)",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "commodity_exports": {
+   "pillar": "S4",
+   "label": "Fuels, ores and metals, % of merchandise exports",
+   "source": "World Bank WDI",
    "dir": -1,
    "proj": "none"
   },
@@ -264,6 +306,13 @@
    "source": "World Bank CCKP",
    "dir": -1,
    "proj": "official"
+  },
+  "coastal_exposure": {
+   "pillar": "S6",
+   "label": "Population below 5 m elevation, %",
+   "source": "CIESIN via WDI",
+   "dir": -1,
+   "proj": "none"
   },
   "old_age_dependency": {
    "pillar": "S7",
@@ -370,6 +419,13 @@
    "dir": 1,
    "proj": "none"
   },
+  "unemployment": {
+   "pillar": "F3",
+   "label": "Unemployment rate",
+   "source": "ILO via WDI",
+   "dir": -1,
+   "proj": "trend"
+  },
   "industrial_competitiveness": {
    "pillar": "F3",
    "label": "Competitive industrial performance",
@@ -446,6 +502,20 @@
    "source": "World Bank WBL",
    "dir": 1,
    "proj": "none"
+  },
+  "homicide_rate": {
+   "pillar": "F5",
+   "label": "Intentional homicides per 100k (personal safety)",
+   "source": "UNODC via WDI",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "poverty_rate": {
+   "pillar": "F5",
+   "label": "Extreme poverty ($3.00 a day, 2021 PPP)",
+   "source": "World Bank PIP via WDI",
+   "dir": -1,
+   "proj": "trend"
   },
   "innovation_index": {
    "pillar": "F6",
@@ -568,15 +638,15 @@
   }
  },
  "weights": {
-  "S1": 1.2130179758696142,
-  "S2": 1.1857473999691184,
-  "S3": 0.9848695503263772,
-  "S4": 0.5902516432700307,
-  "S5": 1.0764526442955087,
-  "S6": 1.1064329939886173,
-  "S7": 0.9411764705882353,
+  "S1": 1.123995133085433,
+  "S2": 1.3157197275118213,
+  "S3": 1.0755110832614874,
+  "S4": 0.7483623089276786,
+  "S5": 0.9705124097406754,
+  "S6": 0.9409458498442124,
+  "S7": 0.9409458498442124,
   "S8": 1.0,
-  "S9": 0.9020513216924985,
+  "S9": 0.8840076377844802,
   "F1": 1.0,
   "F2": 1.0,
   "F3": 1.0,
@@ -600,48 +670,48 @@
    2015
   ],
   "window_years": 10,
-  "n_country_origins": 725,
-  "event_rate": 0.4220689655172414,
+  "n_country_origins": 721,
+  "event_rate": 0.420249653259362,
   "auc": {
-   "S": 0.768254636779135,
-   "past_events": 0.7578813546102608,
-   "log_gdp_pc": 0.7040633120718168,
-   "FP": 0.7780585583477624
+   "S": 0.777140871981935,
+   "past_events": 0.7565414436180459,
+   "log_gdp_pc": 0.7056488257521403,
+   "FP": 0.783299382569836
   },
   "auc_by_event": {
-   "conflict": 0.7502477393781742,
-   "coup": 0.757483660130719,
-   "autocratisation": 0.5601659292035398,
-   "banking_or_currency_crisis": 0.32100869565217394,
-   "high_inflation": 0.6747490998237953,
-   "life_exp_drop": 0.7424451905984594,
-   "income_collapse": 0.7076476476476476
+   "conflict": 0.7328419149731954,
+   "coup": 0.7422090729783037,
+   "autocratisation": 0.5432231588287488,
+   "banking_or_currency_crisis": 0.3160653823701109,
+   "high_inflation": 0.6794328427217385,
+   "life_exp_drop": 0.7339046199701937,
+   "income_collapse": 0.7293115048217089
   },
   "flourishing": {
-   "rho_F_vs_future_level": 0.9294541423868221,
-   "rho_persistence_vs_future_level": 0.9756560950610033,
-   "partial_rho_F_vs_change": 0.11855865501339097
+   "rho_F_vs_future_level": 0.9319924747996715,
+   "rho_persistence_vs_future_level": 0.9753664308958394,
+   "partial_rho_F_vs_change": 0.10579626762358119
   },
   "out_of_sample": {
    "past_events": {
-    "auc": 0.7361793563885379,
-    "brier": 0.181923993226751
+    "auc": 0.7360249182813019,
+    "brier": 0.1823970098012112
    },
    "S": {
-    "auc": 0.7640585271499213,
-    "brier": 0.19548953532112898
+    "auc": 0.7726798995689044,
+    "brier": 0.1925113560951085
    },
    "past_events+S": {
-    "auc": 0.8198714648946293,
-    "brier": 0.1709690674858489
+    "auc": 0.8250351350924566,
+    "brier": 0.1682367981548549
    },
    "log_gdp+past_events": {
-    "auc": 0.7848570753602644,
-    "brier": 0.18115921544263222
+    "auc": 0.7854546324197638,
+    "brier": 0.1814722959665706
    },
    "log_gdp+past_events+S": {
-    "auc": 0.8216473738089614,
-    "brier": 0.1699030685109128
+    "auc": 0.8256485068796735,
+    "brier": 0.16793792572580316
    }
   }
  },

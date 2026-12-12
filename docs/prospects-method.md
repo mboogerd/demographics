@@ -12,22 +12,22 @@ Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an
 
 ## Pillars and indicators
 
-70 indicators from about 44 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
+79 indicators from about 45 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
 
 | Pillar | Indicators |
 |---|---|
 | S1 Peace and security | Deaths in organised violence per 100k, 5-year mean (UCDP); ViEWS forecast deaths, next 3 years; relations with neighbours (GPI) |
-| S2 Political stability | WGI political stability; coup attempts in last 15 years (Powell & Thyne); ongoing autocratisation episode (V-Dem ERT); share in excluded ethnic groups (EPR); regime consolidation, i.e. distance of V-Dem polyarchy from the unstable middle (PITF) |
-| S3 State capacity | WGI government effectiveness; tax revenue % GDP; statistical performance (SPI); INFORM lack of coping capacity |
-| S4 Macro-fiscal resilience | Government debt % GDP, 2031 forecast as projection (IMF WEO); interest % revenue; external debt service % exports; reserves in months of imports; inflation, 5-year median |
+| S2 Political stability | WGI political stability; coup attempts in last 15 years (Powell & Thyne); ongoing autocratisation episode (V-Dem ERT); share in excluded ethnic groups (EPR); personalist rule, freedom from political killings and torture, mass mobilisation (V-Dem); regime consolidation, i.e. distance of V-Dem polyarchy from the unstable middle (PITF) |
+| S3 State capacity | WGI government effectiveness; tax revenue % GDP; statistical performance (SPI); INFORM lack of coping capacity; pandemic and health security preparedness (GHS Index 2021) |
+| S4 Macro-fiscal resilience | Government debt % GDP, 2031 forecast as projection (IMF WEO); interest % revenue; external debt service % exports; reserves in months of imports; inflation, 5-year median; private credit boom, 5-year rise in credit to GDP (WDI); fuels, ores and metals share of merchandise exports (WDI) |
 | S5 Food, water and energy | Undernourishment; severe food insecurity; cereal import dependency (FAO); water stress, 2050 business-as-usual as projection (Aqueduct); net energy imports; fossil-fuel rents (transition risk) |
-| S6 Climate and hazards | ND-GAIN vulnerability and readiness; INFORM natural hazard; mean temperature 2040–59 above 13 °C (CCKP, SSP2-4.5) |
+| S6 Climate and hazards | ND-GAIN vulnerability and readiness; INFORM natural hazard; mean temperature 2040–59 above 13 °C (CCKP, SSP2-4.5); population below 5 m elevation (CIESIN via WDI) |
 | S7 Demography | Old-age dependency in 2050; population growth 2025–50 outside −0.3 to 1.2 %/yr; youth bulge in 2035; net emigration (UN WPP 2024) |
 | F1 Health | Life expectancy, 2050 as projection (WPP); healthy life expectancy, UHC coverage (WHO); under-5 mortality (UN IGME) |
 | F2 Knowledge | Harmonised learning outcomes, Human Capital Index (World Bank); mean years of schooling, 2050 SSP2 as projection (UNDP / Wittgenstein Centre) |
-| F3 Prosperity | GDP per capita PPP; real growth, IMF 2026–31 forecast as projection; Economic Complexity and Growth Lab projection (Harvard); UNIDO industrial competitiveness |
+| F3 Prosperity | GDP per capita PPP; real growth, IMF 2026–31 forecast as projection; Economic Complexity and Growth Lab projection (Harvard); UNIDO industrial competitiveness; unemployment rate (ILO) |
 | F4 Freedom and rule of law | V-Dem liberal democracy; rule of law (WGI and WJP, averaged); corruption (WGI and V-Dem, averaged); Fraser economic freedom |
-| F5 Wellbeing and fairness | Life evaluation (World Happiness Report); Gini of disposable income (SWIID); Gender Inequality Index (UNDP); Women, Business and the Law |
+| F5 Wellbeing and fairness | Life evaluation (World Happiness Report); Gini of disposable income (SWIID); Gender Inequality Index (UNDP); Women, Business and the Law; extreme poverty at $3.00 a day (World Bank PIP); intentional homicides per 100k (UNODC) |
 | F6 Innovation | Global Innovation Index (WIPO); ICT Development Index (ITU); R&D % GDP; scientific papers per capita (OpenAlex) |
 | F7 Environment | Environmental Performance Index (Yale); PM2.5 exposure; low-carbon share of electricity |
 | S8 AI disruption exposure | Jobs in highly generative-AI-exposed occupations (see below); remotely deliverable service exports (ICT, business, finance), % of GDP (WDI); human capital and labour-market policies to absorb shocks (IMF AI Preparedness Index) |
@@ -92,25 +92,27 @@ So a strong ally that will itself do well raises the score most, and a strong ri
 
 ## Validation
 
-The index was rebuilt as of 2000, 2005, 2010 and 2015 with only data observed by then (no published projections; trends instead) and compared with the next 10 years: 714 country-origins.
+The index was rebuilt as of 2000, 2005, 2010 and 2015 with only data observed by then (no published projections; trends instead) and compared with the next 10 years: 721 country-origins.
 
 **Survivability target:** a catastrophic setback within 10 years: armed violence ≥ 1,000 deaths in a year, a successful coup, inflation > 40%, life expectancy 2+ years below its previous peak (2020–22 excluded, as the pandemic hit everyone at once), or GDP per capita 20%+ below its previous peak. 42% of country-origins had one.
 
 | Predictor | AUC (in sample) | AUC (leave-one-origin-out) |
 |---|---|---|
-| Survivability alone | 0.77 | 0.76 |
+| Survivability alone | 0.78 | 0.77 |
 | Had an event in the previous 10 years | 0.76 | 0.74 |
 | GDP per capita | 0.70 | |
-| GDP per capita + past events | | 0.78 |
-| GDP per capita + past events + S | | **0.82** |
+| GDP per capita + past events | | 0.79 |
+| GDP per capita + past events + S | | **0.83** |
 
-By event type, S has AUC 0.75 for conflict, 0.76 for coups, 0.71 for income collapse, 0.67 for high inflation, 0.74 for life-expectancy drops. It does **not** predict banking and currency crises (AUC 0.32: rich, financially deep countries have more of them; Reinhart–Rogoff data) and only weakly predicts autocratisation onsets (0.56). Those two were reported separately rather than in the main target.
+By event type, S has AUC 0.73 for conflict, 0.74 for coups, 0.73 for income collapse, 0.68 for high inflation, 0.73 for life-expectancy drops. It does **not** predict banking and currency crises (AUC 0.32: rich, financially deep countries have more of them; Reinhart–Rogoff data) and only weakly predicts autocratisation onsets (0.54). Those two were reported separately rather than in the main target. The credit-boom indicator does predict banking crises on its own (AUC 0.62), but averaged into S4 it cannot overturn the development gradient. Those two were reported separately rather than in the main target.
 
-Spot checks, S percentile among scored countries as of 2005 / 2010 (lower = flagged as riskier): Afghanistan 1/2, Myanmar 7/4, Yemen 23/19, Ethiopia 24/29, Libya 27/28, Venezuela 31/34, Sri Lanka 33/35, Syria 42/30, Mali 22/17, Ukraine 72/57. Ukraine's 2022 invasion was not foreseeable from its own indicators.
+Spot checks, S percentile among scored countries as of 2005 / 2010 (lower = flagged as riskier): Afghanistan 3/8, Myanmar 6/1, Syria 21/25, Ethiopia 24/37, Yemen 25/26, Mali 26/24, Sri Lanka 30/35, Libya 33/21, Venezuela 34/31, Ukraine 68/62. Ukraine's 2022 invasion was not foreseeable from its own indicators.
 
 **Flourishing target:** a composite of life expectancy, log GDP per capita, schooling and liberal democracy 10 years later. F ranks that future level with ρ = 0.93 (today's level alone: 0.98, as levels persist), and adds a modest signal about which countries improve faster than their current level suggests (partial ρ = 0.11 with the 10-year change, controlling for today's level).
 
-**Weights.** Both scores start from equal pillar weights. For S, a non-negative logistic fit on the backtest is blended 50/50 with equal weights; S5–S7 (resources, climate, demography) work over decades, which a 10-year backtest cannot judge, so they keep at least their theory weight. Result: S1 1.21, S2 1.19, S3 0.98, **S4 0.59**, S5 1.08, S6 1.11, S7 0.94, S9 0.90 (S8 not backtested, 1). For F, the fitted weights added little skill (partial ρ 0.11 → 0.14) and were unstable, so F keeps equal weights. The level/projection split (0.6) and p (−2) were kept: the backtest was flat across 0.4–1.0 and p from 0 to −4.
+**Weights.** Both scores start from equal pillar weights. For S, a non-negative logistic fit on the backtest is blended 50/50 with equal weights; S5–S7 (resources, climate, demography) work over decades, which a 10-year backtest cannot judge, so they keep at least their theory weight. Result: S1 1.12, S2 1.32, S3 1.08, **S4 0.75**, S5 0.97, S6 0.94, S7 0.94, S9 0.88 (S8 not backtested, 1). For F, the fitted weights added little skill (partial ρ 0.11 → 0.14) and were unstable, so F keeps equal weights. The level/projection split (0.6) and p (−2) were kept: the backtest was flat across 0.4–1.0 and p from 0 to −4.
+
+**Dimensions added after the review (12 December).** Ten indicators cover gaps the [evaluation](prospects-evaluation.md) found: personalism, repression and mass mobilisation (S2); pandemic preparedness (S3); credit booms and commodity export dependence (S4); coastal low-elevation population (S6); unemployment (F3); extreme poverty and homicide (F5). A current-account indicator was tried and dropped (no signal for any event type). Homicide was first put in S1, but averaging it with war deaths lifted countries at war (Ukraine, Israel) off the floor and lowered the backtest, so it sits in wellbeing as personal safety. With the additions, S predicts setbacks slightly better (AUC 0.768 → 0.777) and setbacks in countries without a recent one clearly better (onsets: 0.696 → 0.716). Several work for the event they target: repression predicts conflict (0.80 alone), mass mobilisation is the best single predictor of autocratisation onsets in the index (0.65), and credit booms predict banking crises (0.62). Coastal exposure and pandemic preparedness act over decades or lack early data and are kept on theory, as for S5–S7.
 
 An independent review with extra checks (onsets, leakage probes, benchmarks, sensitivity) and prioritised recommendations is in [prospects-evaluation.md](prospects-evaluation.md).
 
@@ -119,10 +121,10 @@ An independent review with extra checks (onsets, leakage probes, benchmarks, sen
 - **UCDP attributes deaths by location.** Deaths in the Gaza war are counted under Israel, which drives Israel's S1 to the floor.
 - **Look-ahead in the backtest:** goalposts and imputation models use the full panel, and sources like WGI and WEO revise history. Backtest skill is an upper bound.
 - **Late-starting sources** (Aqueduct, WJP, GII, ITU IDI, HCI, EPI, SPI, INFORM, ViEWS) are missing in early backtest years, so the backtest checks a reduced index.
-- **Stale data:** learning outcomes and the Human Capital Index end in 2020; EPR in 2023; fossil rents in 2021.
+- **Stale data:** learning outcomes and the Human Capital Index end in 2020; EPR in 2023; fossil rents in 2021; the GHS Index in 2021; low-elevation coastal population is a 2015 estimate (elevation is static, so it is carried forward).
 - **The country-relations survey (Jev)** enters only S9, for the latest year, at half weight next to alliances, UN votes and wars. It is a model's opinion and somewhat dated (e.g. Assad-era Syria).
 - **S9 simplifications:** ATOP ends in 2018 (only NATO enlargement is added since); one step of the network only (allies of allies do not count); overseas territories count as borders (France borders Brazil; the Netherlands is close to the US via the Caribbean); non-state threats and nuclear deterrence are not modelled.
-- Dropped from the design for data reasons: Hanson–Sigman capacity (ends 2015), FEWS NET (42 countries only; FAO severe food insecurity used instead), BIS credit gap (about 44 countries), GPI militarisation (ambiguous for survival), neighbour conflict from borders (GPI neighbour relations used instead), Ember (empty download; Our World in Data electricity mix used).
+- Dropped from the design for data reasons: Hanson–Sigman capacity (ends 2015), FEWS NET (42 countries only; FAO severe food insecurity used instead), BIS credit gap (about 44 countries; WDI private-credit growth used instead), GPI militarisation (ambiguous for survival), neighbour conflict from borders (GPI neighbour relations used instead), Ember (empty download; Our World in Data electricity mix used).
 
 ## Licence and sources
 

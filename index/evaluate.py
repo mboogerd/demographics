@@ -78,6 +78,9 @@ def fsi_panel():
 
 
 def run_origins(long, gp_mode="full", drop=()):
+    # mirror backtest.py: pillars marked backtest: false (no early data) stay out
+    skip = {i for i, v in score.IND.items() if score.PILLARS[v["pillar"]].get("backtest") is False}
+    long = long[~long.indicator.isin(skip)]
     gp_full = score.goalposts(long)
     out = []
     keep_ind = {k: v for k, v in score.IND.items() if k not in drop}

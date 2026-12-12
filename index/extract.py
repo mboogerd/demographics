@@ -77,6 +77,9 @@ WDI = {
     "_oil_rents": "NY.GDP.PETR.RT.ZS", "_gas_rents": "NY.GDP.NGAS.RT.ZS", "_coal_rents": "NY.GDP.COAL.RT.ZS",
     "_pop": "SP.POP.TOTL", "_inflation_wdi": "FP.CPI.TOTL.ZG", "_gdp_pc_const": "NY.GDP.PCAP.KD",
     "_life_exp_wdi": "SP.DYN.LE00.IN",
+    "homicide_rate": "VC.IHR.PSRC.P5", "coastal_exposure": "EN.POP.EL5M.ZS", "unemployment": "SL.UEM.TOTL.ZS",
+    "poverty_rate": "SI.POV.DDAY", "_private_credit": "FS.AST.PRVT.GD.ZS",
+    "_fuel_exports": "TX.VAL.FUEL.ZS.UN", "_ores_exports": "TX.VAL.MMTL.ZS.UN",
     "_svc_exports": "BX.GSR.NFSV.CD", "_cmcp_share": "BX.GSR.CMCP.ZS", "_gdp_usd": "NY.GDP.MKTP.CD",
 }
 wdi = pd.read_parquet(PQ / "wdi.parquet", filters=[("indicator", "in", list(WDI.values()))])
@@ -85,6 +88,11 @@ wdi["ind"] = wdi.indicator.map(inv)
 for ind, d in wdi.groupby("ind"):
     if ind.startswith("_"):
         continue
+    if ind == "coastal_exposure":
+        # Low-elevation population is only estimated for 1990, 2000 and 2015; elevation is static,
+        # so carry each estimate forward year by year until the next one (and from 2015 to the present)
+        src = d.sort_values("year")
+        d = pd.concat([src[src.year <= y].groupby("iso3").tail(1).assign(year=y) for y in range(1990, 2026)])
     add(ind, d)
 rents = wdi[wdi.ind.isin(["_oil_rents", "_gas_rents", "_coal_rents"])].groupby(["iso3", "year"], as_index=False)["value"].sum()
 add("fossil_rents", rents)
@@ -92,6 +100,13 @@ add("fossil_rents", rents)
 # the export model most exposed to AI substituting for offshored white-collar work
 _w = wdi[wdi.ind.isin(["_svc_exports", "_cmcp_share", "_gdp_usd"])].pivot_table(index=["iso3", "year"], columns="ind", values="value").reset_index()
 add("digital_service_exports", _w.assign(value=_w._cmcp_share / 100 * _w._svc_exports / _w._gdp_usd * 100))
+# Credit boom: change in private credit to GDP over 5 years (percentage points; booms precede banking crises)
+_c = wdi[wdi.ind == "_private_credit"].sort_values(["iso3", "year"])
+_c = _c.assign(value=_c.groupby("iso3")["value"].transform(lambda s: s - s.shift(5)))
+add("credit_boom", _c)
+# Commodity export dependence: fuels plus ores and metals, % of merchandise exports
+_x = wdi[wdi.ind.isin(["_fuel_exports", "_ores_exports"])].pivot_table(index=["iso3", "year"], columns="ind", values="value").reset_index()
+add("commodity_exports", _x.assign(value=_x._fuel_exports.fillna(0) + _x._ores_exports.fillna(0)).dropna(subset=["_fuel_exports", "_ores_exports"], how="all"))
 POP = wdi[wdi.ind == "_pop"][["iso3", "year", "value"]].rename(columns={"value": "pop"})
 # Kept for the backtest targets (not index inputs)
 for ind in ["_inflation_wdi", "_gdp_pc_const", "_life_exp_wdi"]:
@@ -106,13 +121,18 @@ for sheet, ind in [("pv", "wgi_political_stability"), ("ge", "wgi_gov_effectiven
 
 # ---------------------------------------------------------------- V-Dem
 print("V-Dem")
-vd = pd.read_parquet(PQ / "vdem.parquet", columns=["country_text_id", "year", "v2x_libdem", "v2x_corr", "v2x_polyarchy"])
+vd = pd.read_parquet(PQ / "vdem.parquet", columns=["country_text_id", "year", "v2x_libdem", "v2x_corr", "v2x_polyarchy",
+                                                   "v2x_neopat", "v2x_clphy", "v2cagenmob"])
 vd = vd.rename(columns={"country_text_id": "iso3"})
 vd["iso3"] = vd.iso3.replace({"PSG": "PSE", "PSE": "PSE", "SML": None, "ZZB": None})
 add("vdem_libdem", vd.rename(columns={"v2x_libdem": "value"}))
 add("vdem_corruption", vd.rename(columns={"v2x_corr": "value"}))
 # Distance of electoral democracy from the risky middle: 0 = most "anocratic", 1 = fully consolidated either way
 add("regime_consolidation", vd.assign(value=(vd.v2x_polyarchy - 0.5).abs() * 2))
+# Personalist rule (succession risk), repression and mass mobilisation
+add("personalism", vd.rename(columns={"v2x_neopat": "value"}))
+add("freedom_from_repression", vd.rename(columns={"v2x_clphy": "value"}))
+add("mass_mobilisation", vd.rename(columns={"v2cagenmob": "value"}))
 
 ert = pd.read_csv(RAW / "vdem_ert/ert.csv", usecols=["country_text_id", "year", "aut_ep"])
 add("autocratisation_episode", ert.rename(columns={"country_text_id": "iso3", "aut_ep": "value"}))
@@ -203,6 +223,11 @@ add("imf_growth_forecast", gf, kind="proj")
 gr = growth[growth.year < FIRST_FORECAST].sort_values(["iso3", "year"])
 gr["value"] = gr.groupby("iso3")["value"].transform(lambda s: s.rolling(5, min_periods=3).mean())
 add("imf_growth_forecast", gr)
+
+# Pandemic preparedness: Global Health Security Index (2019 and 2021 editions)
+ghs = pd.read_csv(RAW / "ghs_index/2021-GHS-Index-April-2022.csv", encoding="utf-8-sig")
+ghs["iso3"] = to_iso(ghs.Country)
+add("health_security", ghs.rename(columns={"Year": "year", "OVERALL SCORE": "value"}))
 
 # ---------------------------------------------------------------- Food, water
 print("Food and water")
@@ -396,13 +421,28 @@ ilo = pd.read_excel(RAW / "ilo_genai_exposure/Final_Scores_ISCO08_Gmyrek_et_al_2
 ilo["g"] = "g" + ilo.ISCO_08.astype(str).str.zfill(4).str[0]
 ilo["high"] = ilo.potential25.str.contains("Gradient 3|Gradient 4")
 high = ilo.groupby("g")["high"].mean().reindex([f"g{i}" for i in range(10)]).fillna(0.0)  # g0 armed forces: not scored, 0
-occ = pd.read_csv(RAW / "ilostat/occupation_shares_latest.csv")
+_occ_csv = RAW / "ilostat/occupation_shares_latest.csv"
+if _occ_csv.exists():  # the published scores use this snapshot (made on the Mac, Dec 2026)
+    occ = pd.read_csv(_occ_csv)
+else:  # rebuild from the raw ILOSTAT file: latest year since 2015 with ISCO-08 groups 1-9 (a newer
+    # download picks later years for some countries, so scores can differ from the published ones)
+    print("  occupation_shares_latest.csv missing: rebuilding from EMP_TEMP_SEX_OCU_NB_A")
+    _o = pd.read_csv(RAW / "ilostat/EMP_TEMP_SEX_OCU_NB_A.csv.gz")
+    _o = _o[(_o.sex == "SEX_T") & _o.classif1.str.match(r"OCU_ISCO08_\d$") & (_o.time >= 2015)]
+    _o = _o.assign(g="g" + _o.classif1.str[-1]).pivot_table(index=["ref_area", "time"], columns="g", values="obs_value", aggfunc="sum")
+    _o = _o.dropna(subset=[f"g{i}" for i in range(1, 10)]).fillna(0).reset_index()
+    occ = _o.sort_values("time").groupby("ref_area").tail(1).rename(columns={"ref_area": "iso3", "time": "year"})
 occ["iso3"] = occ.iso3.replace({"KOS": "XKX"})
 g = occ[[f"g{i}" for i in range(10)]]
 occ["value"] = (g * high.values).sum(axis=1) / g.sum(axis=1) * 100  # shares over reported groups
 add("genai_high_exposure_jobs", occ)
 # IMF AI Preparedness Index 2023 (Cazzaniga et al. 2024): sub-indices, each 0-0.25
-aipi = pd.read_csv(RAW / "imf_aipi/aipi_2023.csv").assign(year=2023)
+_aipi_csv = RAW / "imf_aipi/aipi_2023.csv"
+if _aipi_csv.exists():
+    aipi = pd.read_csv(_aipi_csv).assign(year=2023)
+else:  # rebuild from the DataMapper JSON files
+    aipi = pd.DataFrame({c: pd.Series({k: v.get("2023") for k, v in json.load(open(RAW / f"imf_aipi/{c}.json"))["values"][c].items()})
+                         for c in ["HCLMP", "DI", "IEI", "RE"]}).rename_axis("iso3").reset_index().assign(year=2023)
 for code, ind in [("HCLMP", "aipi_labour_cushions"), ("DI", "aipi_digital_infrastructure"),
                   ("IEI", "aipi_innovation"), ("RE", "aipi_regulation")]:
     add(ind, aipi.rename(columns={code: "value"}))

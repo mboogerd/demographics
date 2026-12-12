@@ -55,17 +55,23 @@ indicators:
   autocratisation_episode: {pillar: S2, dir: -1, transform: none, proj: none, source: V-Dem ERT, label: "Ongoing autocratisation episode"}
   excluded_population:    {pillar: S2, dir: -1, transform: none, proj: none, source: ETH EPR, label: "Population share in politically excluded ethnic groups"}
   regime_consolidation:   {pillar: S2, dir: 1, transform: none, proj: none, source: V-Dem, label: "Regime consolidation (distance from the unstable middle)"}
+  personalism:            {pillar: S2, dir: -1, transform: none, proj: none, source: V-Dem v16, label: "Personalist (neopatrimonial) rule, a succession risk"}
+  freedom_from_repression: {pillar: S2, dir: 1, transform: none, proj: trend, source: V-Dem v16, label: "Freedom from political killings and torture"}
+  mass_mobilisation:      {pillar: S2, dir: -1, transform: none, proj: none, source: V-Dem v16, label: "Mass mobilisation (protests, strikes)"}
   # --- S3 State capacity
   wgi_gov_effectiveness:  {pillar: S3, dir: 1, transform: none, proj: trend, source: World Bank WGI, label: "Government effectiveness"}
   tax_revenue:            {pillar: S3, dir: 1, transform: none, proj: none, cap: [0, 40], source: World Bank WDI, label: "Tax revenue, % of GDP"}
   statistical_performance: {pillar: S3, dir: 1, transform: none, proj: none, source: World Bank SPI, label: "Statistical performance"}
   inform_lack_coping:     {pillar: S3, dir: -1, transform: none, proj: none, source: INFORM (EU JRC), label: "Lack of coping capacity"}
+  health_security:        {pillar: S3, dir: 1, transform: none, proj: none, source: GHS Index (NTI / Johns Hopkins), label: "Pandemic and health security preparedness"}
   # --- S4 Macro-fiscal resilience
   gov_debt:               {pillar: S4, dir: -1, transform: none, proj: official, source: IMF WEO, label: "Government debt, % of GDP (2031 forecast as projection)"}
   interest_pct_revenue:   {pillar: S4, dir: -1, transform: log1p, proj: none, source: World Bank WDI, label: "Interest payments, % of revenue"}
   ext_debt_service:       {pillar: S4, dir: -1, transform: log1p, proj: none, no_impute: true, source: World Bank IDS/WDI, label: "External debt service, % of exports"}
   reserves_months:        {pillar: S4, dir: 1, transform: log1p, proj: none, exempt: reserve_currency, source: World Bank WDI, label: "Reserves in months of imports"}
   inflation_5y:           {pillar: S4, dir: -1, transform: log1p, proj: none, source: IMF WEO, label: "Inflation, 5-year median"}
+  credit_boom:            {pillar: S4, dir: -1, transform: none, proj: none, cap: [0, 40], source: World Bank WDI, label: "Private credit boom (5-year rise in credit, % of GDP)"}
+  commodity_exports:      {pillar: S4, dir: -1, transform: none, proj: none, cap: [0, 100], source: World Bank WDI, label: "Fuels, ores and metals, % of merchandise exports"}
   # --- S5 Food, water and energy security
   undernourishment:       {pillar: S5, dir: -1, transform: log, proj: trend, source: FAO via WDI, label: "Prevalence of undernourishment"}
   severe_food_insecurity: {pillar: S5, dir: -1, transform: log1p, proj: none, source: FAOSTAT, label: "Severe food insecurity"}
@@ -78,6 +84,7 @@ indicators:
   ndgain_readiness:       {pillar: S6, dir: 1, transform: none, proj: trend, source: ND-GAIN, label: "Adaptation readiness"}
   inform_natural_hazard:  {pillar: S6, dir: -1, transform: none, proj: none, source: INFORM (EU JRC), label: "Natural hazard exposure"}
   heat_2050:              {pillar: S6, dir: -1, transform: none, proj: official, band: [-50, 13], source: World Bank CCKP, label: "Mean temperature 2040-59 above 13 °C (SSP2-4.5)"}
+  coastal_exposure:       {pillar: S6, dir: -1, transform: log1p, proj: none, source: CIESIN via WDI, label: "Population below 5 m elevation, %"}
   # --- S7 Demographic sustainability
   old_age_dependency:     {pillar: S7, dir: -1, transform: none, proj: official, source: UN WPP 2024, label: "Old-age dependency (65+ per 100 aged 15-64; 2050 as projection)"}
   pop_change:             {pillar: S7, dir: -1, transform: none, proj: official, band: [-0.3, 1.2], source: UN WPP 2024, label: "Population growth outside -0.3 to 1.2 %/yr (2025-2050 as projection)"}
@@ -97,6 +104,7 @@ indicators:
   imf_growth_forecast:    {pillar: F3, dir: 1, transform: none, proj: official, cap: [-5, 10], source: IMF WEO, label: "Real GDP growth (trailing 5 years; 2026-31 forecast as projection)"}
   economic_complexity:    {pillar: F3, dir: 1, transform: none, proj: none, source: Harvard Growth Lab, label: "Economic Complexity Index"}
   atlas_growth_projection: {pillar: F3, dir: 1, transform: none, proj: none, source: Harvard Growth Lab, label: "Growth Lab 10-year growth projection"}
+  unemployment:           {pillar: F3, dir: -1, transform: none, proj: trend, source: ILO via WDI, label: "Unemployment rate"}
   industrial_competitiveness: {pillar: F3, dir: 1, transform: log, proj: none, source: UNIDO CIP, label: "Competitive industrial performance"}
   # --- F4 Freedom and rule of law
   vdem_libdem:            {pillar: F4, dir: 1, transform: none, proj: trend, source: V-Dem v16, label: "Liberal democracy"}
@@ -110,6 +118,8 @@ indicators:
   income_inequality:      {pillar: F5, dir: -1, transform: none, proj: none, source: SWIID, label: "Income inequality (Gini, disposable income)"}
   gender_inequality:      {pillar: F5, dir: -1, transform: none, proj: trend, source: UNDP HDR, label: "Gender Inequality Index"}
   women_legal_rights:     {pillar: F5, dir: 1, transform: none, proj: none, source: World Bank WBL, label: "Women, Business and the Law index"}
+  homicide_rate:          {pillar: F5, dir: -1, transform: log1p, proj: trend, source: UNODC via WDI, label: "Intentional homicides per 100k (personal safety)"}
+  poverty_rate:           {pillar: F5, dir: -1, transform: log1p, proj: trend, source: World Bank PIP via WDI, label: "Extreme poverty ($3.00 a day, 2021 PPP)"}
   # --- F6 Innovation and connectivity
   innovation_index:       {pillar: F6, dir: 1, transform: none, proj: none, source: WIPO GII, label: "Global Innovation Index"}
   ict_development:        {pillar: F6, dir: 1, transform: none, proj: none, source: ITU, label: "ICT Development Index"}
