@@ -10,6 +10,8 @@ Atomic dimensions (Jev scores each on 5 described levels, 0-4, rescaled to 0-1):
   f friendliness, d dependability, a alignment, e embeddedness
 Combined in code (build.py, per TypeSafe's composite-scoring guidance):
   r robustness = composite of f, d, a, e;  c = mean Jev confidence.
+Every HTTP exchange (request body and response body and headers; never the
+request headers, which carry the key) is saved in <run>/http/<ISO3>-<chunk>.json.
 Jev's limit is 64k tokens per request (state + all questions), so each target
 is split into a few requests of --max-questions questions sharing one state.
 
@@ -25,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -113,6 +116,54 @@ def sentence_name(c: dict) -> str:
     return f"the {c['name']}" if c["iso3"] in THE else c["name"]
 
 
+class RecordingTransport:
+    """httpx2 transport wrapper that keeps the exact request and response bodies.
+
+    Request headers are never recorded (they carry the API key). Each thread
+    collects its own exchanges, so concurrent targets don't mix.
+    """
+
+    def __init__(self):
+        import httpx2
+
+        self._httpx = httpx2
+        self._inner = httpx2.HTTPTransport(retries=0)
+        self._local = threading.local()
+
+    def take(self) -> list[dict]:
+        out, self._local.log = getattr(self._local, "log", []), []
+        return out
+
+    def handle_request(self, request):
+        sent = request.read()
+        resp = self._inner.handle_request(request)
+        body = resp.read()  # decoded bytes
+        if not hasattr(self._local, "log"):
+            self._local.log = []
+        self._local.log.append({
+            "request": {"method": request.method, "url": str(request.url), "body": _maybe_json(sent)},
+            "response": {"status": resp.status_code,
+                         "headers": {k: v for k, v in resp.headers.items()
+                                     if k.lower() not in ("set-cookie",)},
+                         "body": _maybe_json(body)},
+            "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        })
+        headers = [(k, v) for k, v in resp.headers.items()
+                   if k.lower() not in ("content-encoding", "content-length", "transfer-encoding")]
+        return self._httpx.Response(resp.status_code, headers=headers, content=body,
+                                    request=request, extensions=resp.extensions)
+
+    def close(self):
+        self._inner.close()
+
+
+def _maybe_json(b: bytes):
+    try:
+        return json.loads(b)
+    except Exception:
+        return b.decode("utf-8", "replace")
+
+
 def build_questions(target: dict, raters: list[dict]):
     from typesafe_sdk import Score
 
@@ -126,7 +177,7 @@ def build_questions(target: dict, raters: list[dict]):
     return qs
 
 
-def run_target(client, target, countries, args, run_dir: Path) -> str:
+def run_target(client, target, countries, args, run_dir: Path, recorder=None) -> str:
     raters = [c for c in countries if c["iso3"] != target["iso3"]]
     state = make_state(target)
     per_chunk = max(1, args.max_questions // len(QUESTIONS))
@@ -134,7 +185,14 @@ def run_target(client, target, countries, args, run_dir: Path) -> str:
     usage, model = [], None
     for i in range(0, len(raters), per_chunk):
         chunk = raters[i:i + per_chunk]
-        res = client.system_one(state, build_questions(target, chunk), timeout=args.timeout)
+        try:
+            res = client.system_one(state, build_questions(target, chunk), timeout=args.timeout)
+        finally:
+            if recorder is not None:  # every HTTP attempt, including retries and errors
+                http_dir = run_dir / "http"
+                http_dir.mkdir(exist_ok=True)
+                (http_dir / f"{target['iso3']}-{i // per_chunk:02d}.json").write_text(
+                    json.dumps(recorder.take(), indent=1, ensure_ascii=False))
         model = res.model
         usage.append({"input_tokens": res.usage.input_tokens, "output_tokens": res.usage.output_tokens})
         for name, ans in res.answers.items():
@@ -142,7 +200,7 @@ def run_target(client, target, countries, args, run_dir: Path) -> str:
             top = len(QUESTIONS[dim][1]) - 1
             rows[iso][dim] = round(ans.score / top, 4)
             rows[iso][f"{dim}_conf"] = round(ans.confidence, 4)
-            rows[iso][f"{dim}_p"] = [round(ans.probabilities[str(k)], 4) for k in range(top + 1)]
+            rows[iso][f"{dim}_p"] = [round(ans.probabilities[k], 4) for k in range(top + 1)]
     ratings = [r for r in rows.values() if all(d in r for d in QUESTIONS)]
     out = {
         "target": target["iso3"], "target_name": target["name"], "model": model or "jev",
@@ -183,15 +241,20 @@ def main():
         print(f"\n{len(QUESTIONS) * (len(countries) - 1)} questions per target, {len(targets)} targets")
         return
 
+    import httpx2
     from typesafe_sdk import TypeSafeClient  # reads TYPESAFE_API_KEY from the environment
 
-    client = TypeSafeClient(model=args.model) if args.model else TypeSafeClient()
+    recorder = RecordingTransport()
+    kw = dict(http_client=httpx2.Client(transport=recorder, timeout=args.timeout), compression=False)
+    if args.model:
+        kw["model"] = args.model
+    client = TypeSafeClient(**kw)
     run_dir = RAW / args.run
     run_dir.mkdir(parents=True, exist_ok=True)
     todo = [t for t in targets if not (run_dir / f"{t['iso3']}.json").exists()]
     print(f"{len(todo)} targets to query")
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(run_target, client, t, countries, args, run_dir): t for t in todo}
+        futs = {pool.submit(run_target, client, t, countries, args, run_dir, recorder): t for t in todo}
         for fut in as_completed(futs):
             try:
                 print(fut.result(), flush=True)
