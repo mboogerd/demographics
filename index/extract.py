@@ -77,6 +77,7 @@ WDI = {
     "_oil_rents": "NY.GDP.PETR.RT.ZS", "_gas_rents": "NY.GDP.NGAS.RT.ZS", "_coal_rents": "NY.GDP.COAL.RT.ZS",
     "_pop": "SP.POP.TOTL", "_inflation_wdi": "FP.CPI.TOTL.ZG", "_gdp_pc_const": "NY.GDP.PCAP.KD",
     "_life_exp_wdi": "SP.DYN.LE00.IN",
+    "_svc_exports": "BX.GSR.NFSV.CD", "_cmcp_share": "BX.GSR.CMCP.ZS", "_gdp_usd": "NY.GDP.MKTP.CD",
 }
 wdi = pd.read_parquet(PQ / "wdi.parquet", filters=[("indicator", "in", list(WDI.values()))])
 inv = {v: k for k, v in WDI.items()}
@@ -87,6 +88,10 @@ for ind, d in wdi.groupby("ind"):
     add(ind, d)
 rents = wdi[wdi.ind.isin(["_oil_rents", "_gas_rents", "_coal_rents"])].groupby(["iso3", "year"], as_index=False)["value"].sum()
 add("fossil_rents", rents)
+# Remotely deliverable service exports (ICT, finance, insurance, business services), % of GDP:
+# the export model most exposed to AI substituting for offshored white-collar work
+_w = wdi[wdi.ind.isin(["_svc_exports", "_cmcp_share", "_gdp_usd"])].pivot_table(index=["iso3", "year"], columns="ind", values="value").reset_index()
+add("digital_service_exports", _w.assign(value=_w._cmcp_share / 100 * _w._svc_exports / _w._gdp_usd * 100))
 POP = wdi[wdi.ind == "_pop"][["iso3", "year", "value"]].rename(columns={"value": "pop"})
 # Kept for the backtest targets (not index inputs)
 for ind in ["_inflation_wdi", "_gdp_pc_const", "_life_exp_wdi"]:
@@ -377,8 +382,30 @@ add("papers_per_capita", oa.assign(value=oa.n / oa["pop"] * 1e6).dropna())
 print("Environment")
 epi = pd.read_excel(RAW / "yale_epi/epi2026results2026-07-07.xlsx", sheet_name="data")
 add("environmental_performance", epi.rename(columns={"iso": "iso3", "EPI.new": "value"}).assign(year=2026))
-ow = pd.read_csv(RAW / "owid_core/owid-energy-data.csv", usecols=["iso_code", "year", "low_carbon_share_elec"])
+ow = pd.read_csv(RAW / "owid_core/owid-energy-data.csv", usecols=["iso_code", "year", "low_carbon_share_elec", "per_capita_electricity"])
 add("low_carbon_electricity", ow.rename(columns={"iso_code": "iso3", "low_carbon_share_elec": "value"}))
+add("electricity_per_capita", ow.rename(columns={"iso_code": "iso3", "per_capita_electricity": "value"}))
+
+# ---------------------------------------------------------------- AI exposure and readiness
+print("AI")
+# ILO generative-AI exposure (Gmyrek et al. 2025, WP 140): share of each ISCO-08 major group's
+# 4-digit occupations in the two highest exposure gradients (3 and 4), applied to each country's
+# employment mix by major group (ILOSTAT EMP_TEMP_SEX_OCU_NB_A, latest year since 2015).
+ilo = pd.read_excel(RAW / "ilo_genai_exposure/Final_Scores_ISCO08_Gmyrek_et_al_2025.xlsx",
+                    usecols=["ISCO_08", "potential25"]).drop_duplicates("ISCO_08")
+ilo["g"] = "g" + ilo.ISCO_08.astype(str).str.zfill(4).str[0]
+ilo["high"] = ilo.potential25.str.contains("Gradient 3|Gradient 4")
+high = ilo.groupby("g")["high"].mean().reindex([f"g{i}" for i in range(10)]).fillna(0.0)  # g0 armed forces: not scored, 0
+occ = pd.read_csv(RAW / "ilostat/occupation_shares_latest.csv")
+occ["iso3"] = occ.iso3.replace({"KOS": "XKX"})
+g = occ[[f"g{i}" for i in range(10)]]
+occ["value"] = (g * high.values).sum(axis=1) / g.sum(axis=1) * 100  # shares over reported groups
+add("genai_high_exposure_jobs", occ)
+# IMF AI Preparedness Index 2023 (Cazzaniga et al. 2024): sub-indices, each 0-0.25
+aipi = pd.read_csv(RAW / "imf_aipi/aipi_2023.csv").assign(year=2023)
+for code, ind in [("HCLMP", "aipi_labour_cushions"), ("DI", "aipi_digital_infrastructure"),
+                  ("IEI", "aipi_innovation"), ("RE", "aipi_regulation")]:
+    add(ind, aipi.rename(columns={code: "value"}))
 
 # ---------------------------------------------------------------- Backtest targets / benchmarks only
 print("Targets")

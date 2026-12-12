@@ -32,6 +32,11 @@
    "score": "S",
    "label": "Demographic sustainability"
   },
+  "S8": {
+   "score": "S",
+   "label": "AI disruption exposure",
+   "backtest": false
+  },
   "F1": {
    "score": "F",
    "label": "Health and longevity"
@@ -59,6 +64,11 @@
   "F7": {
    "score": "F",
    "label": "Environment and liveability"
+  },
+  "F8": {
+   "score": "F",
+   "label": "AI readiness and capacity",
+   "backtest": false
   }
  },
  "indicators": {
@@ -481,6 +491,55 @@
    "source": "Our World in Data / Energy Institute",
    "dir": 1,
    "proj": "trend"
+  },
+  "genai_high_exposure_jobs": {
+   "pillar": "S8",
+   "label": "Jobs in highly GenAI-exposed occupations (ILO gradients 3-4), % of employment",
+   "source": "ILO WP140 (Gmyrek et al. 2025) x ILOSTAT",
+   "dir": -1,
+   "proj": "none"
+  },
+  "digital_service_exports": {
+   "pillar": "S8",
+   "label": "Remotely deliverable service exports (ICT, business, finance), % of GDP",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "aipi_labour_cushions": {
+   "pillar": "S8",
+   "label": "Human capital and labour-market policies to absorb AI shocks (IMF AIPI)",
+   "source": "IMF AI Preparedness Index",
+   "dir": 1,
+   "proj": "none"
+  },
+  "aipi_digital_infrastructure": {
+   "pillar": "F8",
+   "label": "Digital infrastructure (IMF AIPI)",
+   "source": "IMF AI Preparedness Index",
+   "dir": 1,
+   "proj": "none"
+  },
+  "aipi_innovation": {
+   "pillar": "F8",
+   "label": "Innovation and economic integration (IMF AIPI)",
+   "source": "IMF AI Preparedness Index",
+   "dir": 1,
+   "proj": "none"
+  },
+  "aipi_regulation": {
+   "pillar": "F8",
+   "label": "Regulation and ethics (IMF AIPI)",
+   "source": "IMF AI Preparedness Index",
+   "dir": 1,
+   "proj": "none"
+  },
+  "electricity_per_capita": {
+   "pillar": "F8",
+   "label": "Electricity generation per person (energy for compute)",
+   "source": "Our World in Data / Energy Institute",
+   "dir": 1,
+   "proj": "trend"
   }
  },
  "weights": {
@@ -491,13 +550,15 @@
   "S5": 1.026419446046305,
   "S6": 1.176557086315543,
   "S7": 0.9377494576919998,
+  "S8": 1.0,
   "F1": 1.0,
   "F2": 1.0,
   "F3": 1.0,
   "F4": 1.0,
   "F5": 1.0,
   "F6": 1.0,
-  "F7": 1.0
+  "F7": 1.0,
+  "F8": 1.0
  },
  "params": {
   "level_share": 0.6,

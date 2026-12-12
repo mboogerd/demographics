@@ -38,7 +38,7 @@ HALF_LIFE = 10        # trend momentum halves every 10 years
 H_EFF = HALF_LIFE / np.log(2) * (1 - 0.5 ** (HORIZON / HALF_LIFE))  # ~11.9 "full-trend years"
 STALE = 5             # carry a value forward at most this many years
 MIN_COVERAGE = 0.6    # share of indicators a country needs to be scored
-MAX_EMPTY_PILLARS = 1
+MAX_EMPTY_PILLARS = 2  # of 16; e.g. Cuba has no IMF macro data and no AI data
 N_IMPUTE = 20
 RISK_QUANTILE = 0.25  # imputed values in S1-S5 lean pessimistic
 RISK_PILLARS = {"S1", "S2", "S3", "S4", "S5"}
@@ -163,8 +163,9 @@ def impute(C: pd.DataFrame, P: pd.DataFrame, meta: pd.DataFrame, seed: int = 0) 
     observed = C.notna()
     coverage = observed.mean(axis=1)
     pill = pd.Series({i: IND[i]["pillar"] for i in C.columns})
-    has_pillar = pd.DataFrame({p: observed[pill.index[pill == p]].any(axis=1) for p in PILLARS})
-    # At least 60% of indicators observed, and at most one pillar with no data at all (fully imputed)
+    active = [p for p in PILLARS if (pill == p).any()]  # pillars with data at this as-of year
+    has_pillar = pd.DataFrame({p: observed[pill.index[pill == p]].any(axis=1) for p in active})
+    # At least 60% of indicators observed, and at most two pillars with no data at all (fully imputed)
     scored = C.index[(coverage >= MIN_COVERAGE) & ((~has_pillar).sum(axis=1) <= MAX_EMPTY_PILLARS)]
     # Impute among scored countries only, with continent dummies as auxiliary columns
     X = C.loc[scored]
@@ -202,6 +203,8 @@ def pillar_scores(cur: pd.DataFrame, prj: pd.DataFrame, level_share: float) -> p
     out = {}
     for p in PILLARS:
         cols = [i for i in cur.columns if IND[i]["pillar"] == p]
+        if not cols:
+            continue
         groups = pd.Series({i: IND[i].get("group", i) for i in cols})
         g = blend[cols].T.groupby(groups.values).mean().T  # average within concept groups first
         out[p] = g.mean(axis=1)
@@ -222,11 +225,15 @@ def power_mean(X: np.ndarray, w: np.ndarray, p: float) -> np.ndarray:
     return ((X ** p) * w).sum(-1) ** (1 / p)
 
 
-def combine(pil: pd.DataFrame, wS=None, wF=None, p: float = DEFAULTS["p"]) -> pd.DataFrame:
-    wS = np.ones(len(S_PILLARS)) if wS is None else np.asarray(wS, float)
-    wF = np.ones(len(F_PILLARS)) if wF is None else np.asarray(wF, float)
-    S = power_mean(floored(pil[S_PILLARS]).values, wS, p)
-    F = power_mean(floored(pil[F_PILLARS]).values, wF, 0.0)
+def combine(pil: pd.DataFrame, wS: dict | None = None, wF: dict | None = None, p: float = DEFAULTS["p"]) -> pd.DataFrame:
+    """wS/wF map pillar -> weight (missing pillars weigh 1). Pillars absent from `pil`
+    (e.g. AI pillars in early backtest years, before any data existed) are left out."""
+    sc = [k for k in S_PILLARS if k in pil]
+    fc = [k for k in F_PILLARS if k in pil]
+    ws = np.array([(wS or {}).get(k, 1.0) for k in sc])
+    wf = np.array([(wF or {}).get(k, 1.0) for k in fc])
+    S = power_mean(floored(pil[sc]).values, ws, p)
+    F = power_mean(floored(pil[fc]).values, wf, 0.0)
     return pd.DataFrame({"S": S, "F": F, "FP": np.sqrt(S * F)}, index=pil.index)
 
 
@@ -238,8 +245,6 @@ def point_estimate(imp: Imputed, level_share=DEFAULTS["level_share"], wS=None, w
 
 def monte_carlo(imp: Imputed, n: int = 1000, seed: int = 42, wS=None, wF=None) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    wS0 = np.ones(len(S_PILLARS)) if wS is None else np.asarray(wS, float)
-    wF0 = np.ones(len(F_PILLARS)) if wF is None else np.asarray(wF, float)
     # Precompute pillar scores per imputation draw for a grid of level shares
     shares = np.round(np.arange(0.4, 0.81, 0.05), 2)
     cache = {(k, s): pillar_scores(imp.current[k], imp.projected[k], s) for k in range(N_IMPUTE) for s in shares}
@@ -247,9 +252,9 @@ def monte_carlo(imp: Imputed, n: int = 1000, seed: int = 42, wS=None, wF=None) -
     for _ in range(n):
         k, s = rng.integers(N_IMPUTE), rng.choice(shares)
         p = rng.uniform(-4, -1)
-        wS = wS0 * rng.uniform(0.5, 1.5, len(wS0))
-        wF = wF0 * rng.uniform(0.5, 1.5, len(wF0))
-        c = combine(cache[(k, s)], wS, wF, p)
+        ws = {q: (wS or {}).get(q, 1.0) * rng.uniform(0.5, 1.5) for q in S_PILLARS}
+        wf = {q: (wF or {}).get(q, 1.0) * rng.uniform(0.5, 1.5) for q in F_PILLARS}
+        c = combine(cache[(k, s)], ws, wf, p)
         for m in res:
             res[m].append(c[m].values)
     idx = imp.scored
@@ -280,8 +285,8 @@ def main() -> None:
     wS = wF = None
     if bt.exists():
         w = json.load(open(bt))["weights"]
-        wS, wF = [w["S"][p] for p in S_PILLARS], [w["F"][p] for p in F_PILLARS]
-        print("using backtest-nudged weights:", dict(zip(S_PILLARS, np.round(wS, 2))), dict(zip(F_PILLARS, np.round(wF, 2))))
+        wS, wF = w["S"], w["F"]
+        print("using backtest-nudged weights:", {k: round(v, 2) for k, v in (wS | wF).items()})
     pil, comb = point_estimate(imp, wS=wS, wF=wF)
     mc = monte_carlo(imp, wS=wS, wF=wF)
     scores = meta.loc[imp.scored, ["name", "continent", "region"]].join(comb).join(pil).join(mc)

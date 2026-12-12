@@ -85,6 +85,9 @@ def auc(y, s):
 def main():
     long = score.load_long()
     gp = score.goalposts(long)
+    # Pillars marked backtest: false (AI: no data before 2023) stay out of the backtest
+    skip = {i for i, v in score.IND.items() if score.PILLARS[v["pillar"]].get("backtest") is False}
+    long = long[~long.indicator.isin(skip)]
     comp = flourish_composite(long)
     gdp = series(long, "_gdp_pc_const")
     rows, pillars_all = [], []
@@ -157,15 +160,19 @@ def main():
     res["out_of_sample"] = {"past_events": loo(["past_any"]), "S": loo(["S"]), "past_events+S": loo(["past_any", "S"]),
                             "log_gdp+past_events": loo(["log_gdp", "past_any"]), "log_gdp+past_events+S": loo(["log_gdp", "past_any", "S"])}
 
-    # Data-nudged pillar weights: non-negative fits, then a 50/50 blend with equal weights
+    # Data-nudged pillar weights: non-negative fits, then a 50/50 blend with equal weights.
+    # Pillars without data at the backtest origins (the AI pillars) keep their theory weight of 1.
     P = PIL[PIL.level_share == 0.6].drop(columns="level_share").reset_index().set_index(["iso3", "T"])
-    J = X.join(P[score.S_PILLARS + score.F_PILLARS], rsuffix="_p")
-    Sx = J[[f"{p}_p" if f"{p}_p" in J else p for p in score.S_PILLARS]].dropna()
+    SP = [q for q in score.S_PILLARS if q in P and P[q].notna().any()]
+    FP_ = [q for q in score.F_PILLARS if q in P and P[q].notna().any()]
+    J = X.join(P[SP + FP_], rsuffix="_p")
+    col = lambda q: f"{q}_p" if f"{q}_p" in J else q
+    Sx = J[[col(q) for q in SP]].dropna()
     y = J.loc[Sx.index, "y_any"]
     lr = LogisticRegression(C=0.5).fit((100 - Sx) / 100, y)
     wS_fit = np.clip(lr.coef_[0], 0, None)
-    Fx = J[[f"{p}_p" if f"{p}_p" in J else p for p in score.F_PILLARS] + ["comp_T", "dcomp"]].dropna()
-    A = Fx[[c for c in Fx.columns if c not in ("comp_T", "dcomp")]].values / 100
+    Fx = J[[col(q) for q in FP_] + ["comp_T", "dcomp"]].dropna()
+    A = Fx[[col(q) for q in FP_]].values / 100
     resid = Fx.dcomp - np.poly1d(np.polyfit(Fx.comp_T, Fx.dcomp, 1))(Fx.comp_T)
     wF_fit, _ = nnls(np.column_stack([A - A.mean(0)]), resid.values - resid.values.mean())
 
@@ -174,21 +181,24 @@ def main():
         w = w / w.mean() if w.sum() > 0 else np.ones(n)
         return 0.5 * np.ones(n) + 0.5 * w
 
-    wS, wF = blend(wS_fit, len(score.S_PILLARS)), blend(wF_fit, len(score.F_PILLARS))
+    wS, wF = blend(wS_fit, len(SP)), blend(wF_fit, len(FP_))
     # S5-S7 (food/water/energy, climate, demography) work over decades; a 10-year event backtest
     # cannot judge them, so they keep at least their theory weight.
-    for i, p in enumerate(score.S_PILLARS):
-        if p in ("S5", "S6", "S7"):
+    for i, q in enumerate(SP):
+        if q in ("S5", "S6", "S7"):
             wS[i] = max(wS[i], 1.0)
-    wS_final = wS / wS.mean()
+    wS = wS / wS.mean()
+    wS_final = {q: 1.0 for q in score.S_PILLARS} | dict(zip(SP, map(float, wS)))
     # F: only nudge if the fit clearly adds skill beyond persistence
     _, _, rF_eq = evaluate(0.6, -2.0)
-    _, _, rF_try = evaluate(0.6, -2.0, None, wF)
-    wF_final = wF / wF.mean() if rF_try - rF_eq > 0.05 else np.ones(len(score.F_PILLARS))
+    wF_try = dict(zip(FP_, map(float, wF / wF.mean())))
+    _, _, rF_try = evaluate(0.6, -2.0, None, wF_try)
+    wF_final = {q: 1.0 for q in score.F_PILLARS} | (wF_try if rF_try - rF_eq > 0.05 else {})
     _, aS2, rF2 = evaluate(0.6, -2.0, wS_final, wF_final)
-    res["weights"] = {"S": dict(zip(score.S_PILLARS, map(float, wS_final))), "F": dict(zip(score.F_PILLARS, map(float, wF_final))),
-                      "F_blend_candidate": dict(zip(score.F_PILLARS, map(float, wF))), "partial_rho_F_candidate": rF_try,
-                      "S_fit_raw": dict(zip(score.S_PILLARS, map(float, wS_fit))), "F_fit_raw": dict(zip(score.F_PILLARS, map(float, wF_fit))),
+    res["weights"] = {"S": wS_final, "F": wF_final,
+                      "F_blend_candidate": wF_try, "partial_rho_F_candidate": rF_try,
+                      "S_fit_raw": dict(zip(SP, map(float, wS_fit))), "F_fit_raw": dict(zip(FP_, map(float, wF_fit))),
+                      "not_backtested": [q for q in score.PILLARS if q not in SP + FP_],
                       "auc_S_tuned": aS2, "partial_rho_F_tuned": rF2}
     # Spot checks: S rank percentile of hard cases as of 2005 and 2010
     spot = {}

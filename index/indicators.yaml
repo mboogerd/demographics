@@ -16,6 +16,9 @@
 #              reported for low and middle-income countries); the pillar averages the other indicators
 #   exempt     optional: a country list (below) for which the indicator does not apply
 #
+# Pillars marked backtest: false have no data before 2023 and are left out of the backtest
+# (they keep their theory weight of 1).
+#
 # Pillar weights start equal within Survivability and within Flourishing.
 
 exempt_lists:
@@ -30,6 +33,7 @@ pillars:
   S5: {score: S, label: "Food, water and energy security"}
   S6: {score: S, label: Climate and hazard exposure}
   S7: {score: S, label: Demographic sustainability}
+  S8: {score: S, label: AI disruption exposure, backtest: false}
   F1: {score: F, label: Health and longevity}
   F2: {score: F, label: Knowledge and skills}
   F3: {score: F, label: Prosperity and growth potential}
@@ -37,6 +41,7 @@ pillars:
   F5: {score: F, label: Wellbeing and fairness}
   F6: {score: F, label: Innovation and connectivity}
   F7: {score: F, label: Environment and liveability}
+  F8: {score: F, label: AI readiness and capacity, backtest: false}
 
 indicators:
   # --- S1 Peace and security
@@ -113,3 +118,12 @@ indicators:
   environmental_performance: {pillar: F7, dir: 1, transform: none, proj: none, source: Yale EPI, label: "Environmental Performance Index"}
   pm25:                   {pillar: F7, dir: -1, transform: log, proj: trend, source: World Bank WDI, label: "PM2.5 air pollution exposure"}
   low_carbon_electricity: {pillar: F7, dir: 1, transform: none, proj: trend, source: Our World in Data / Energy Institute, label: "Low-carbon share of electricity"}
+  # --- S8 AI disruption exposure (data from 2023 on; not backtested)
+  genai_high_exposure_jobs: {pillar: S8, dir: -1, transform: none, proj: none, source: ILO WP140 (Gmyrek et al. 2025) x ILOSTAT, label: "Jobs in highly GenAI-exposed occupations (ILO gradients 3-4), % of employment"}
+  digital_service_exports: {pillar: S8, dir: -1, transform: log1p, proj: none, source: World Bank WDI, label: "Remotely deliverable service exports (ICT, business, finance), % of GDP"}
+  aipi_labour_cushions:   {pillar: S8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Human capital and labour-market policies to absorb AI shocks (IMF AIPI)"}
+  # --- F8 AI readiness and capacity
+  aipi_digital_infrastructure: {pillar: F8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Digital infrastructure (IMF AIPI)"}
+  aipi_innovation:        {pillar: F8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Innovation and economic integration (IMF AIPI)"}
+  aipi_regulation:        {pillar: F8, dir: 1, transform: none, proj: none, source: IMF AI Preparedness Index, label: "Regulation and ethics (IMF AIPI)"}
+  electricity_per_capita: {pillar: F8, dir: 1, transform: log, proj: trend, source: Our World in Data / Energy Institute, label: "Electricity generation per person (energy for compute)"}

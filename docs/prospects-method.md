@@ -4,15 +4,15 @@ _December 2026. Code: `index/` (extract → score → backtest → export). Site
 
 Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an overall score:
 
-- **Survivability (S):** how likely the country is to avoid a catastrophic setback (war, state collapse, coup spiral, default or hyperinflation, famine, unlivable heat or water stress, demographic decline). Seven pillars, combined with a soft minimum so the weakest pillar dominates.
-- **Flourishing (F):** how well people there will live (health, knowledge, income, freedom, wellbeing, innovation, environment). Seven pillars, combined with a geometric mean (as the HDI does), so strength in one cannot fully hide weakness in another.
+- **Survivability (S):** how likely the country is to avoid a catastrophic setback (war, state collapse, coup spiral, default or hyperinflation, famine, unlivable heat or water stress, demographic decline, AI disruption). Eight pillars, combined with a soft minimum so the weakest pillar dominates.
+- **Flourishing (F):** how well people there will live (health, knowledge, income, freedom, wellbeing, innovation, environment, capacity to gain from AI). Eight pillars, combined with a geometric mean (as the HDI does), so strength in one cannot fully hide weakness in another.
 - **Future Prospects (FP) = √(S × F).** A country needs both.
 
 183 of 197 states are scored. Not scored for lack of data: Andorra, Eritrea, Micronesia, Liechtenstein, Monaco, Marshall Islands, Nauru, Palau, North Korea, San Marino, Tuvalu, Taiwan, Holy See, Kosovo (Taiwan and Kosovo are missing from most UN and World Bank series).
 
 ## Pillars and indicators
 
-61 indicators from 35 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
+68 indicators from 38 sources. The full list with direction, transform and projection rule is in [`index/indicators.yaml`](../index/indicators.yaml).
 
 | Pillar | Indicators |
 |---|---|
@@ -30,8 +30,20 @@ Every country gets two scores from 0 to 100 that look ahead to **2050**, plus an
 | F5 Wellbeing and fairness | Life evaluation (World Happiness Report); Gini of disposable income (SWIID); Gender Inequality Index (UNDP); Women, Business and the Law |
 | F6 Innovation | Global Innovation Index (WIPO); ICT Development Index (ITU); R&D % GDP; scientific papers per capita (OpenAlex) |
 | F7 Environment | Environmental Performance Index (Yale); PM2.5 exposure; low-carbon share of electricity |
+| S8 AI disruption exposure | Jobs in highly generative-AI-exposed occupations (see below); remotely deliverable service exports (ICT, business, finance), % of GDP (WDI); human capital and labour-market policies to absorb shocks (IMF AI Preparedness Index) |
+| F8 AI readiness and capacity | IMF AI Preparedness Index sub-indices for digital infrastructure, innovation and economic integration, and regulation and ethics; electricity generation per person (energy for compute) |
 
 Composite indices (HDI, Legatum, SDG Index, Fragile States Index, INFORM Risk) are benchmarks only, never inputs.
+
+## AI pillars
+
+AI enters both scores, because it cuts both ways. **S8** asks how hard a country could be hit: how many of its jobs are in occupations where generative AI can do most tasks, how much of its foreign income comes from services that can be delivered remotely (the offshoring and business-process model), and how well its labour market can absorb a shock. **F8** asks how well placed it is to gain: digital infrastructure, innovation, regulation (all from the IMF AI Preparedness Index, 2023) and electricity per person as a proxy for capacity to run compute.
+
+- **Job exposure** combines the ILO's refined generative-AI exposure index ([Gmyrek et al. 2025, ILO Working Paper 140](https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure); scores on [GitHub](https://github.com/pgmyrek/2025_GenAI_scores_ISCO08), CC BY 4.0) with each country's employment by ISCO-08 major group (ILOSTAT, latest year since 2015). For each major group, the share of its 4-digit occupations in exposure gradients 3 and 4 is: clerical support 69%, professionals 22%, technicians 12%, service and sales 3%, all others 0%. A country's exposure is its employment-weighted average. Global 4-digit scores are applied without country-specific 4-digit employment, so within-group differences between countries are not captured.
+- **Not included, for lack of data:** dependence on foreign AI models and chips (no country-level dataset with wide coverage), and AI talent flows.
+- **Not backtested:** the AI data start in 2023, so S8 and F8 keep their theory weight of 1 and the backtest results below are for the other 14 pillars.
+
+**Effect on the ranking.** The rank correlation with the index without AI is 0.997, but it moves some countries. Small, open service economies fall most: Luxembourg (9th to 25th), Cyprus (34th to 48th), the Netherlands (14th to 24th), Ireland (7th to 16th) and Malta (32nd to 39th), because many of their jobs and much of their export income sit in exposed services. Large, diversified economies with strong AI readiness rise: the United States (38th to 28th), Australia (18th to 9th), New Zealand (12th to 4th), China (48th to 40th) and Canada (21st to 14th). Low-income, mostly agricultural countries have low exposure (high S8) but also low readiness (low F8), so they barely move. Because S8 is often the weakest Survivability pillar of rich countries, their absolute scores dropped by about 5 to 7 points (Denmark 88 to 82).
 
 ## Scoring
 
@@ -40,12 +52,12 @@ Composite indices (HDI, Legatum, SDG Index, Fragile States Index, INFORM Risk) a
 3. **Goalposts:** 0–100 against the 2.5th and 97.5th percentile of all countries 2000–2026, oriented so 100 is always better. Fixed goalposts keep scores comparable over time.
 4. **Projection to 2050:** an official projection where one exists (WPP, Wittgenstein, IMF, Aqueduct, CCKP, ViEWS); otherwise the last 10 years' trend, damped so momentum halves every 10 years (≈ 11.9 years of full trend); otherwise today's value.
 5. **Pillar score** = 0.6 × level + 0.4 × projection, averaging indicators within the pillar (indicators measuring the same concept are averaged first).
-6. **S** = weighted power mean of the 7 S pillars with p = −2; **F** = geometric mean of the 7 F pillars. Pillars below 10 count as 10 in this step, so a single pillar near zero (an active war) pulls S down hard without zeroing it.
+6. **S** = weighted power mean of the 8 S pillars with p = −2; **F** = geometric mean of the 8 F pillars. Pillars below 10 count as 10 in this step, so a single pillar near zero (an active war) pulls S down hard without zeroing it.
 7. **FP** = √(S × F).
 
 ## Missing data and uncertainty
 
-- A country is scored if at least 60% of indicators are observed and at most one pillar is entirely missing (Cuba and Syria have no IMF macro data; their S4 is fully imputed and flagged).
+- A country is scored if at least 60% of indicators are observed and at most two of the 16 pillars are entirely missing (Cuba has no IMF macro or AI data; its S4 and S8 are fully imputed and flagged).
 - Gaps are filled by chained-equation imputation (Bayesian ridge, 20 posterior draws) from the country's other indicators and its continent. In the risk pillars S1–S5, imputed values use the 25th percentile of the draws instead of the mean: missing data on violence or food insecurity is weak evidence of a problem.
 - "Not applicable" is not imputed: external debt service is only reported for low and middle-income countries, and reserves are not scored for issuers of the main reserve currencies (USD, EUR, JPY, GBP, CHF).
 - **Bands:** 1,000 Monte Carlo draws vary the imputation draw, pillar weights (±50%), the level/projection split (0.4–0.8) and p (−1 to −4). The site shows the 90% band of each country's rank.
@@ -87,6 +99,8 @@ Only derived 0–100 scores are published (`explore/site-data/prospects*.parquet
 
 | Source | Licence |
 |---|---|
+| ILO generative-AI exposure scores (WP 140); ILOSTAT employment by occupation | CC BY 4.0 |
+| IMF AI Preparedness Index (2023) | free (IMF terms of use) |
 | World Bank WDI, WGI, IDS, SPI, HCI, WBL; UN WPP, IGME; UNDP HDR; ND-GAIN; INFORM; Aqueduct; CCKP; ViEWS; UCDP; OpenAlex; OWID / Energy Institute; Yale EPI; WIPO GII; Harvard Growth Lab; SWIID; FAOSTAT | CC BY / CC BY-IGO / CC0 (cite) |
 | V-Dem v16 and ERT | CC BY-SA 4.0 |
 | WHO GHO | CC BY-NC-SA 3.0 IGO |
@@ -103,3 +117,5 @@ python index/extract.py && python index/score.py && python index/backtest.py && 
 ```
 
 `score.py` runs twice because it reads the backtest's nudged weights.
+
+The AI inputs are not yet in `scripts/download/sources.yaml`. They were fetched by hand on 2026-12-12 into `data/raw/imf_aipi/` (DataMapper API codes AI_PI, DI, HCLMP, IEI, RE, condensed to `aipi_2023.csv`), `data/raw/ilostat/` (EMP_TEMP_SEX_OCU_NB_A, condensed to `occupation_shares_latest.csv`: latest year since 2015, shares of ISCO-08 groups 0–9) and `data/raw/ilo_genai_exposure/` (the ILO GitHub repo).

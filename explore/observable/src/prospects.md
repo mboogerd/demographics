@@ -8,7 +8,9 @@ Every country gets two scores from 0 to 100, looking ahead to **2050**.
 **Survivability (S)** measures the chance of avoiding a catastrophic setback (war, state collapse,
 economic or fiscal crisis, famine, unlivable climate, demographic decline); its weakest pillar counts most.
 **Flourishing (F)** measures how well people will live (health, knowledge, income, freedom, wellbeing,
-innovation, environment), combined like the HDI. **Future Prospects = √(S × F).**
+innovation, environment), combined like the HDI. Both include AI: **S8** measures exposure to AI disruption
+(jobs in highly generative-AI-exposed occupations, dependence on remotely deliverable service exports, minus labour-market cushions)
+and **F8** the capacity to gain from it (IMF AI Preparedness sub-indices, electricity for compute). **Future Prospects = √(S × F).**
 Each pillar blends today's level (60%) with a projection to 2050 (40%), using official projections where they exist.
 Method, sources and backtest: [docs/prospects-method.md](https://github.com/mboogerd/demographics/blob/main/docs/prospects-method.md).
 
@@ -90,9 +92,9 @@ const medians = Object.fromEntries(Object.keys(meta.pillars).map(k => [k, d3.med
 
 ```js
 resize(w => Plot.plot({
-  title: `${c.name}: the 14 pillars`,
+  title: `${c.name}: the ${pillarRows.length} pillars`,
   subtitle: "Bar = this country, tick = median of all scored countries",
-  width: w, height: 420, marginLeft: 220, marginRight: 30, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
+  width: w, height: 460, marginLeft: 220, marginRight: 30, x: {domain: [0, 100], grid: true, label: "Score (0–100)"},
   y: {domain: pillarRows.map(d => d.label), label: null},
   marks: [
     Plot.barX(pillarRows, {y: "label", x: "value", fill: d => d.group === "Survivability" ? BLUES[3] : BLUES[2], rx: 2,
