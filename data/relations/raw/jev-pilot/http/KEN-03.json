@@ -1,0 +1,1965 @@
+[
+ {
+  "request": {
+   "method": "POST",
+   "url": "https://api.typesafe.ai/v1/systemone",
+   "body": {
+    "state": {
+     "survey": "International relations, as of the most recent information available.",
+     "target_country": "Kenya",
+     "direction": "Every question is about how one other country relates to Kenya. Judge that country's stance toward Kenya, not the reverse.",
+     "what_counts": "A country means its government and foreign-policy establishment, judged mainly by what it does (treaties, UN votes, sanctions, aid, arms deliveries, troop deployments, diplomatic recognition, conduct in past crises) and only secondarily by what it says.",
+     "baseline": "Most pairs of small, distant countries have little relationship. That is neutral, not hostile."
+    },
+    "model": "jev-latest",
+    "questions": {
+     "TKM.f": {
+      "type": "score",
+      "instructions": "How does the government of Turkmenistan behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Turkmenistan is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Turkmenistan sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Turkmenistan, or relations are mixed.",
+       "Friendly: Turkmenistan cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Turkmenistan treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "TKM.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Turkmenistan act?",
+      "criteria": [
+       "Turkmenistan would exploit the crisis or join Kenya's opponents.",
+       "Turkmenistan would probably side against Kenya, or quietly back away from its commitments.",
+       "Turkmenistan would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Turkmenistan would reliably give Kenya diplomatic, economic, or material support.",
+       "Turkmenistan would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "TKM.a": {
+      "type": "score",
+      "instructions": "How far do Turkmenistan's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Turkmenistan and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "TKM.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Turkmenistan's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Turkmenistan could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Turkmenistan, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "TUV.f": {
+      "type": "score",
+      "instructions": "How does the government of Tuvalu behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Tuvalu is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Tuvalu sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Tuvalu, or relations are mixed.",
+       "Friendly: Tuvalu cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Tuvalu treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "TUV.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Tuvalu act?",
+      "criteria": [
+       "Tuvalu would exploit the crisis or join Kenya's opponents.",
+       "Tuvalu would probably side against Kenya, or quietly back away from its commitments.",
+       "Tuvalu would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Tuvalu would reliably give Kenya diplomatic, economic, or material support.",
+       "Tuvalu would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "TUV.a": {
+      "type": "score",
+      "instructions": "How far do Tuvalu's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Tuvalu and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "TUV.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Tuvalu's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Tuvalu could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Tuvalu, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "TUR.f": {
+      "type": "score",
+      "instructions": "How does the government of Türkiye behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Türkiye is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Türkiye sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Türkiye, or relations are mixed.",
+       "Friendly: Türkiye cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Türkiye treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "TUR.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Türkiye act?",
+      "criteria": [
+       "Türkiye would exploit the crisis or join Kenya's opponents.",
+       "Türkiye would probably side against Kenya, or quietly back away from its commitments.",
+       "Türkiye would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Türkiye would reliably give Kenya diplomatic, economic, or material support.",
+       "Türkiye would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "TUR.a": {
+      "type": "score",
+      "instructions": "How far do Türkiye's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Türkiye and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "TUR.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Türkiye's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Türkiye could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Türkiye, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "UGA.f": {
+      "type": "score",
+      "instructions": "How does the government of Uganda behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Uganda is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Uganda sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Uganda, or relations are mixed.",
+       "Friendly: Uganda cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Uganda treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "UGA.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Uganda act?",
+      "criteria": [
+       "Uganda would exploit the crisis or join Kenya's opponents.",
+       "Uganda would probably side against Kenya, or quietly back away from its commitments.",
+       "Uganda would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Uganda would reliably give Kenya diplomatic, economic, or material support.",
+       "Uganda would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "UGA.a": {
+      "type": "score",
+      "instructions": "How far do Uganda's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Uganda and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "UGA.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Uganda's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Uganda could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Uganda, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "UKR.f": {
+      "type": "score",
+      "instructions": "How does the government of Ukraine behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Ukraine is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Ukraine sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Ukraine, or relations are mixed.",
+       "Friendly: Ukraine cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Ukraine treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "UKR.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Ukraine act?",
+      "criteria": [
+       "Ukraine would exploit the crisis or join Kenya's opponents.",
+       "Ukraine would probably side against Kenya, or quietly back away from its commitments.",
+       "Ukraine would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Ukraine would reliably give Kenya diplomatic, economic, or material support.",
+       "Ukraine would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "UKR.a": {
+      "type": "score",
+      "instructions": "How far do Ukraine's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Ukraine and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "UKR.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Ukraine's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Ukraine could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Ukraine, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "ARE.f": {
+      "type": "score",
+      "instructions": "How does the government of the United Arab Emirates behave toward Kenya today?",
+      "criteria": [
+       "Hostile: the United Arab Emirates is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: the United Arab Emirates sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for the United Arab Emirates, or relations are mixed.",
+       "Friendly: the United Arab Emirates cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: the United Arab Emirates treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "ARE.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would the United Arab Emirates act?",
+      "criteria": [
+       "the United Arab Emirates would exploit the crisis or join Kenya's opponents.",
+       "the United Arab Emirates would probably side against Kenya, or quietly back away from its commitments.",
+       "the United Arab Emirates would stay out of it, beyond routine statements or humanitarian gestures.",
+       "the United Arab Emirates would reliably give Kenya diplomatic, economic, or material support.",
+       "the United Arab Emirates would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "ARE.a": {
+      "type": "score",
+      "instructions": "How far do the United Arab Emirates's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: the United Arab Emirates and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "ARE.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are the United Arab Emirates's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that the United Arab Emirates could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of the United Arab Emirates, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "GBR.f": {
+      "type": "score",
+      "instructions": "How does the government of the United Kingdom behave toward Kenya today?",
+      "criteria": [
+       "Hostile: the United Kingdom is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: the United Kingdom sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for the United Kingdom, or relations are mixed.",
+       "Friendly: the United Kingdom cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: the United Kingdom treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "GBR.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would the United Kingdom act?",
+      "criteria": [
+       "the United Kingdom would exploit the crisis or join Kenya's opponents.",
+       "the United Kingdom would probably side against Kenya, or quietly back away from its commitments.",
+       "the United Kingdom would stay out of it, beyond routine statements or humanitarian gestures.",
+       "the United Kingdom would reliably give Kenya diplomatic, economic, or material support.",
+       "the United Kingdom would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "GBR.a": {
+      "type": "score",
+      "instructions": "How far do the United Kingdom's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: the United Kingdom and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "GBR.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are the United Kingdom's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that the United Kingdom could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of the United Kingdom, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "USA.f": {
+      "type": "score",
+      "instructions": "How does the government of the United States behave toward Kenya today?",
+      "criteria": [
+       "Hostile: the United States is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: the United States sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for the United States, or relations are mixed.",
+       "Friendly: the United States cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: the United States treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "USA.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would the United States act?",
+      "criteria": [
+       "the United States would exploit the crisis or join Kenya's opponents.",
+       "the United States would probably side against Kenya, or quietly back away from its commitments.",
+       "the United States would stay out of it, beyond routine statements or humanitarian gestures.",
+       "the United States would reliably give Kenya diplomatic, economic, or material support.",
+       "the United States would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "USA.a": {
+      "type": "score",
+      "instructions": "How far do the United States's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: the United States and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "USA.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are the United States's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that the United States could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of the United States, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "URY.f": {
+      "type": "score",
+      "instructions": "How does the government of Uruguay behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Uruguay is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Uruguay sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Uruguay, or relations are mixed.",
+       "Friendly: Uruguay cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Uruguay treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "URY.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Uruguay act?",
+      "criteria": [
+       "Uruguay would exploit the crisis or join Kenya's opponents.",
+       "Uruguay would probably side against Kenya, or quietly back away from its commitments.",
+       "Uruguay would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Uruguay would reliably give Kenya diplomatic, economic, or material support.",
+       "Uruguay would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "URY.a": {
+      "type": "score",
+      "instructions": "How far do Uruguay's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Uruguay and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "URY.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Uruguay's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Uruguay could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Uruguay, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "UZB.f": {
+      "type": "score",
+      "instructions": "How does the government of Uzbekistan behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Uzbekistan is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Uzbekistan sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Uzbekistan, or relations are mixed.",
+       "Friendly: Uzbekistan cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Uzbekistan treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "UZB.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Uzbekistan act?",
+      "criteria": [
+       "Uzbekistan would exploit the crisis or join Kenya's opponents.",
+       "Uzbekistan would probably side against Kenya, or quietly back away from its commitments.",
+       "Uzbekistan would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Uzbekistan would reliably give Kenya diplomatic, economic, or material support.",
+       "Uzbekistan would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "UZB.a": {
+      "type": "score",
+      "instructions": "How far do Uzbekistan's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Uzbekistan and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "UZB.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Uzbekistan's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Uzbekistan could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Uzbekistan, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "VUT.f": {
+      "type": "score",
+      "instructions": "How does the government of Vanuatu behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Vanuatu is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Vanuatu sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Vanuatu, or relations are mixed.",
+       "Friendly: Vanuatu cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Vanuatu treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "VUT.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Vanuatu act?",
+      "criteria": [
+       "Vanuatu would exploit the crisis or join Kenya's opponents.",
+       "Vanuatu would probably side against Kenya, or quietly back away from its commitments.",
+       "Vanuatu would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Vanuatu would reliably give Kenya diplomatic, economic, or material support.",
+       "Vanuatu would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "VUT.a": {
+      "type": "score",
+      "instructions": "How far do Vanuatu's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Vanuatu and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "VUT.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Vanuatu's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Vanuatu could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Vanuatu, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "VEN.f": {
+      "type": "score",
+      "instructions": "How does the government of Venezuela behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Venezuela is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Venezuela sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Venezuela, or relations are mixed.",
+       "Friendly: Venezuela cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Venezuela treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "VEN.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Venezuela act?",
+      "criteria": [
+       "Venezuela would exploit the crisis or join Kenya's opponents.",
+       "Venezuela would probably side against Kenya, or quietly back away from its commitments.",
+       "Venezuela would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Venezuela would reliably give Kenya diplomatic, economic, or material support.",
+       "Venezuela would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "VEN.a": {
+      "type": "score",
+      "instructions": "How far do Venezuela's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Venezuela and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "VEN.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Venezuela's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Venezuela could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Venezuela, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "VNM.f": {
+      "type": "score",
+      "instructions": "How does the government of Vietnam behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Vietnam is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Vietnam sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Vietnam, or relations are mixed.",
+       "Friendly: Vietnam cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Vietnam treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "VNM.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Vietnam act?",
+      "criteria": [
+       "Vietnam would exploit the crisis or join Kenya's opponents.",
+       "Vietnam would probably side against Kenya, or quietly back away from its commitments.",
+       "Vietnam would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Vietnam would reliably give Kenya diplomatic, economic, or material support.",
+       "Vietnam would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "VNM.a": {
+      "type": "score",
+      "instructions": "How far do Vietnam's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Vietnam and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "VNM.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Vietnam's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Vietnam could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Vietnam, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "YEM.f": {
+      "type": "score",
+      "instructions": "How does the government of Yemen behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Yemen is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Yemen sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Yemen, or relations are mixed.",
+       "Friendly: Yemen cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Yemen treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "YEM.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Yemen act?",
+      "criteria": [
+       "Yemen would exploit the crisis or join Kenya's opponents.",
+       "Yemen would probably side against Kenya, or quietly back away from its commitments.",
+       "Yemen would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Yemen would reliably give Kenya diplomatic, economic, or material support.",
+       "Yemen would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "YEM.a": {
+      "type": "score",
+      "instructions": "How far do Yemen's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Yemen and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "YEM.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Yemen's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Yemen could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Yemen, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "ZMB.f": {
+      "type": "score",
+      "instructions": "How does the government of Zambia behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Zambia is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Zambia sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Zambia, or relations are mixed.",
+       "Friendly: Zambia cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Zambia treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "ZMB.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Zambia act?",
+      "criteria": [
+       "Zambia would exploit the crisis or join Kenya's opponents.",
+       "Zambia would probably side against Kenya, or quietly back away from its commitments.",
+       "Zambia would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Zambia would reliably give Kenya diplomatic, economic, or material support.",
+       "Zambia would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "ZMB.a": {
+      "type": "score",
+      "instructions": "How far do Zambia's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Zambia and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "ZMB.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Zambia's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Zambia could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Zambia, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     },
+     "ZWE.f": {
+      "type": "score",
+      "instructions": "How does the government of Zimbabwe behave toward Kenya today?",
+      "criteria": [
+       "Hostile: Zimbabwe is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "Adversarial: Zimbabwe sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "Neutral or distant: correct but limited contact; Kenya is not a priority for Zimbabwe, or relations are mixed.",
+       "Friendly: Zimbabwe cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "Close friend: Zimbabwe treats Kenya as one of its closest partners, with deep trust and coordination."
+      ]
+     },
+     "ZWE.d": {
+      "type": "score",
+      "instructions": "If Kenya faced a serious crisis (an invasion, sanctions, economic collapse, a disaster), how would Zimbabwe act?",
+      "criteria": [
+       "Zimbabwe would exploit the crisis or join Kenya's opponents.",
+       "Zimbabwe would probably side against Kenya, or quietly back away from its commitments.",
+       "Zimbabwe would stay out of it, beyond routine statements or humanitarian gestures.",
+       "Zimbabwe would reliably give Kenya diplomatic, economic, or material support.",
+       "Zimbabwe would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      ]
+     },
+     "ZWE.a": {
+      "type": "score",
+      "instructions": "How far do Zimbabwe's strategic interests and political values line up with those of Kenya?",
+      "criteria": [
+       "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "Mostly divergent: Zimbabwe and Kenya are in different camps on most major international questions.",
+       "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "Near-identical: same alliances, same threat perceptions, similar political systems."
+      ]
+     },
+     "ZWE.e": {
+      "type": "score",
+      "instructions": "How thick and hard to unwind are Zimbabwe's ties to Kenya, whether or not they are friendly?",
+      "criteria": [
+       "Almost no ties: little trade, no treaties, few people moving between them.",
+       "Thin ties: some trade or diplomatic contact that Zimbabwe could easily replace.",
+       "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "Strong ties: Kenya is a major trade partner of Zimbabwe, with shared institutions or security arrangements, or a large diaspora.",
+       "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      ]
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "headers": {
+    "date": "Sat, 12 Dec 2026 10:13:09 GMT",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+    "connection": "keep-alive",
+    "x-typesafe-request-id": "req_01a269bdff87770898b99debac2a6ebc",
+    "server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "content-encoding": "gzip",
+    "cf-ray": "a68bf46bba5efb87-AMS",
+    "alt-svc": "h3=\":443\"; ma=86400"
+   },
+   "body": {
+    "model": "jev-1.14.0",
+    "answers": {
+     "TKM.f": {
+      "type": "score",
+      "score": 2.08,
+      "confidence": 0.92,
+      "legend": {
+       "0": "Hostile: Turkmenistan is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Turkmenistan sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Turkmenistan, or relations are mixed.",
+       "3": "Friendly: Turkmenistan cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Turkmenistan treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.9,
+       "3": 0.09,
+       "4": 0.0
+      }
+     },
+     "TKM.d": {
+      "type": "score",
+      "score": 1.98,
+      "confidence": 0.95,
+      "legend": {
+       "0": "Turkmenistan would exploit the crisis or join Kenya's opponents.",
+       "1": "Turkmenistan would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Turkmenistan would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Turkmenistan would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Turkmenistan would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.04,
+       "2": 0.94,
+       "3": 0.02,
+       "4": 0.0
+      }
+     },
+     "TKM.a": {
+      "type": "score",
+      "score": 2.12,
+      "confidence": 0.84,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Turkmenistan and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.82,
+       "3": 0.14,
+       "4": 0.01
+      }
+     },
+     "TKM.e": {
+      "type": "score",
+      "score": 0.46,
+      "confidence": 0.63,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Turkmenistan could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Turkmenistan, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.58,
+       "1": 0.4,
+       "2": 0.02,
+       "3": 0.0,
+       "4": 0.0
+      }
+     },
+     "TUV.f": {
+      "type": "score",
+      "score": 2.19,
+      "confidence": 0.83,
+      "legend": {
+       "0": "Hostile: Tuvalu is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Tuvalu sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Tuvalu, or relations are mixed.",
+       "3": "Friendly: Tuvalu cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Tuvalu treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.81,
+       "3": 0.17,
+       "4": 0.01
+      }
+     },
+     "TUV.d": {
+      "type": "score",
+      "score": 2.26,
+      "confidence": 0.72,
+      "legend": {
+       "0": "Tuvalu would exploit the crisis or join Kenya's opponents.",
+       "1": "Tuvalu would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Tuvalu would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Tuvalu would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Tuvalu would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.68,
+       "3": 0.28,
+       "4": 0.01
+      }
+     },
+     "TUV.a": {
+      "type": "score",
+      "score": 2.43,
+      "confidence": 0.63,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Tuvalu and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.57,
+       "3": 0.41,
+       "4": 0.01
+      }
+     },
+     "TUV.e": {
+      "type": "score",
+      "score": 0.42,
+      "confidence": 0.67,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Tuvalu could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Tuvalu, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.67,
+       "1": 0.29,
+       "2": 0.02,
+       "3": 0.01,
+       "4": 0.01
+      }
+     },
+     "TUR.f": {
+      "type": "score",
+      "score": 2.77,
+      "confidence": 0.78,
+      "legend": {
+       "0": "Hostile: Türkiye is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Türkiye sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Türkiye, or relations are mixed.",
+       "3": "Friendly: Türkiye cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Türkiye treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.22,
+       "3": 0.75,
+       "4": 0.02
+      }
+     },
+     "TUR.d": {
+      "type": "score",
+      "score": 2.42,
+      "confidence": 0.54,
+      "legend": {
+       "0": "Türkiye would exploit the crisis or join Kenya's opponents.",
+       "1": "Türkiye would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Türkiye would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Türkiye would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Türkiye would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.05,
+       "2": 0.47,
+       "3": 0.46,
+       "4": 0.01
+      }
+     },
+     "TUR.a": {
+      "type": "score",
+      "score": 2.4,
+      "confidence": 0.62,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Türkiye and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.02,
+       "2": 0.56,
+       "3": 0.41,
+       "4": 0.01
+      }
+     },
+     "TUR.e": {
+      "type": "score",
+      "score": 1.69,
+      "confidence": 0.62,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Türkiye could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Türkiye, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.36,
+       "2": 0.55,
+       "3": 0.08,
+       "4": 0.0
+      }
+     },
+     "UGA.f": {
+      "type": "score",
+      "score": 2.99,
+      "confidence": 0.65,
+      "legend": {
+       "0": "Hostile: Uganda is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Uganda sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Uganda, or relations are mixed.",
+       "3": "Friendly: Uganda cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Uganda treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.04,
+       "2": 0.1,
+       "3": 0.64,
+       "4": 0.21
+      }
+     },
+     "UGA.d": {
+      "type": "score",
+      "score": 2.99,
+      "confidence": 0.68,
+      "legend": {
+       "0": "Uganda would exploit the crisis or join Kenya's opponents.",
+       "1": "Uganda would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Uganda would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Uganda would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Uganda would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.05,
+       "2": 0.09,
+       "3": 0.67,
+       "4": 0.19
+      }
+     },
+     "UGA.a": {
+      "type": "score",
+      "score": 3.0,
+      "confidence": 0.77,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Uganda and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.13,
+       "3": 0.73,
+       "4": 0.14
+      }
+     },
+     "UGA.e": {
+      "type": "score",
+      "score": 3.67,
+      "confidence": 0.72,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Uganda could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Uganda, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.01,
+       "3": 0.31,
+       "4": 0.68
+      }
+     },
+     "UKR.f": {
+      "type": "score",
+      "score": 2.13,
+      "confidence": 0.88,
+      "legend": {
+       "0": "Hostile: Ukraine is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Ukraine sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Ukraine, or relations are mixed.",
+       "3": "Friendly: Ukraine cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Ukraine treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.85,
+       "3": 0.14,
+       "4": 0.0
+      }
+     },
+     "UKR.d": {
+      "type": "score",
+      "score": 2.03,
+      "confidence": 0.86,
+      "legend": {
+       "0": "Ukraine would exploit the crisis or join Kenya's opponents.",
+       "1": "Ukraine would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Ukraine would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Ukraine would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Ukraine would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.07,
+       "2": 0.83,
+       "3": 0.1,
+       "4": 0.0
+      }
+     },
+     "UKR.a": {
+      "type": "score",
+      "score": 2.15,
+      "confidence": 0.79,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Ukraine and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.05,
+       "2": 0.75,
+       "3": 0.2,
+       "4": 0.0
+      }
+     },
+     "UKR.e": {
+      "type": "score",
+      "score": 0.86,
+      "confidence": 0.72,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Ukraine could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Ukraine, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.24,
+       "1": 0.67,
+       "2": 0.08,
+       "3": 0.01,
+       "4": 0.0
+      }
+     },
+     "ARE.f": {
+      "type": "score",
+      "score": 2.94,
+      "confidence": 0.85,
+      "legend": {
+       "0": "Hostile: the United Arab Emirates is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: the United Arab Emirates sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for the United Arab Emirates, or relations are mixed.",
+       "3": "Friendly: the United Arab Emirates cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: the United Arab Emirates treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.09,
+       "3": 0.83,
+       "4": 0.07
+      }
+     },
+     "ARE.d": {
+      "type": "score",
+      "score": 2.63,
+      "confidence": 0.65,
+      "legend": {
+       "0": "the United Arab Emirates would exploit the crisis or join Kenya's opponents.",
+       "1": "the United Arab Emirates would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "the United Arab Emirates would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "the United Arab Emirates would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "the United Arab Emirates would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.09,
+       "2": 0.19,
+       "3": 0.69,
+       "4": 0.02
+      }
+     },
+     "ARE.a": {
+      "type": "score",
+      "score": 2.4,
+      "confidence": 0.61,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: the United Arab Emirates and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.54,
+       "3": 0.42,
+       "4": 0.01
+      }
+     },
+     "ARE.e": {
+      "type": "score",
+      "score": 2.43,
+      "confidence": 0.56,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that the United Arab Emirates could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of the United Arab Emirates, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.05,
+       "2": 0.48,
+       "3": 0.46,
+       "4": 0.01
+      }
+     },
+     "GBR.f": {
+      "type": "score",
+      "score": 2.92,
+      "confidence": 0.84,
+      "legend": {
+       "0": "Hostile: the United Kingdom is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: the United Kingdom sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for the United Kingdom, or relations are mixed.",
+       "3": "Friendly: the United Kingdom cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: the United Kingdom treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.13,
+       "3": 0.81,
+       "4": 0.06
+      }
+     },
+     "GBR.d": {
+      "type": "score",
+      "score": 2.81,
+      "confidence": 0.81,
+      "legend": {
+       "0": "the United Kingdom would exploit the crisis or join Kenya's opponents.",
+       "1": "the United Kingdom would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "the United Kingdom would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "the United Kingdom would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "the United Kingdom would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.04,
+       "2": 0.13,
+       "3": 0.81,
+       "4": 0.02
+      }
+     },
+     "GBR.a": {
+      "type": "score",
+      "score": 2.83,
+      "confidence": 0.82,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: the United Kingdom and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.19,
+       "3": 0.78,
+       "4": 0.03
+      }
+     },
+     "GBR.e": {
+      "type": "score",
+      "score": 2.8,
+      "confidence": 0.76,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that the United Kingdom could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of the United Kingdom, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.23,
+       "3": 0.72,
+       "4": 0.04
+      }
+     },
+     "USA.f": {
+      "type": "score",
+      "score": 3.03,
+      "confidence": 0.85,
+      "legend": {
+       "0": "Hostile: the United States is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: the United States sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for the United States, or relations are mixed.",
+       "3": "Friendly: the United States cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: the United States treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.07,
+       "3": 0.82,
+       "4": 0.11
+      }
+     },
+     "USA.d": {
+      "type": "score",
+      "score": 2.8,
+      "confidence": 0.77,
+      "legend": {
+       "0": "the United States would exploit the crisis or join Kenya's opponents.",
+       "1": "the United States would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "the United States would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "the United States would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "the United States would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.05,
+       "2": 0.13,
+       "3": 0.78,
+       "4": 0.04
+      }
+     },
+     "USA.a": {
+      "type": "score",
+      "score": 2.78,
+      "confidence": 0.8,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: the United States and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.23,
+       "3": 0.76,
+       "4": 0.01
+      }
+     },
+     "USA.e": {
+      "type": "score",
+      "score": 2.71,
+      "confidence": 0.75,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that the United States could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of the United States, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.27,
+       "3": 0.71,
+       "4": 0.01
+      }
+     },
+     "URY.f": {
+      "type": "score",
+      "score": 2.1,
+      "confidence": 0.91,
+      "legend": {
+       "0": "Hostile: Uruguay is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Uruguay sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Uruguay, or relations are mixed.",
+       "3": "Friendly: Uruguay cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Uruguay treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.89,
+       "3": 0.11,
+       "4": 0.0
+      }
+     },
+     "URY.d": {
+      "type": "score",
+      "score": 2.16,
+      "confidence": 0.83,
+      "legend": {
+       "0": "Uruguay would exploit the crisis or join Kenya's opponents.",
+       "1": "Uruguay would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Uruguay would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Uruguay would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Uruguay would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.02,
+       "2": 0.8,
+       "3": 0.18,
+       "4": 0.0
+      }
+     },
+     "URY.a": {
+      "type": "score",
+      "score": 2.49,
+      "confidence": 0.59,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Uruguay and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.52,
+       "3": 0.47,
+       "4": 0.01
+      }
+     },
+     "URY.e": {
+      "type": "score",
+      "score": 0.49,
+      "confidence": 0.61,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Uruguay could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Uruguay, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.55,
+       "1": 0.43,
+       "2": 0.02,
+       "3": 0.0,
+       "4": 0.0
+      }
+     },
+     "UZB.f": {
+      "type": "score",
+      "score": 2.34,
+      "confidence": 0.72,
+      "legend": {
+       "0": "Hostile: Uzbekistan is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Uzbekistan sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Uzbekistan, or relations are mixed.",
+       "3": "Friendly: Uzbekistan cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Uzbekistan treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.66,
+       "3": 0.34,
+       "4": 0.0
+      }
+     },
+     "UZB.d": {
+      "type": "score",
+      "score": 2.05,
+      "confidence": 0.91,
+      "legend": {
+       "0": "Uzbekistan would exploit the crisis or join Kenya's opponents.",
+       "1": "Uzbekistan would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Uzbekistan would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Uzbekistan would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Uzbekistan would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.89,
+       "3": 0.08,
+       "4": 0.0
+      }
+     },
+     "UZB.a": {
+      "type": "score",
+      "score": 2.34,
+      "confidence": 0.7,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Uzbekistan and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.65,
+       "3": 0.33,
+       "4": 0.01
+      }
+     },
+     "UZB.e": {
+      "type": "score",
+      "score": 0.84,
+      "confidence": 0.73,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Uzbekistan could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Uzbekistan, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.25,
+       "1": 0.68,
+       "2": 0.07,
+       "3": 0.0,
+       "4": 0.0
+      }
+     },
+     "VUT.f": {
+      "type": "score",
+      "score": 2.13,
+      "confidence": 0.88,
+      "legend": {
+       "0": "Hostile: Vanuatu is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Vanuatu sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Vanuatu, or relations are mixed.",
+       "3": "Friendly: Vanuatu cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Vanuatu treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.86,
+       "3": 0.12,
+       "4": 0.01
+      }
+     },
+     "VUT.d": {
+      "type": "score",
+      "score": 2.18,
+      "confidence": 0.78,
+      "legend": {
+       "0": "Vanuatu would exploit the crisis or join Kenya's opponents.",
+       "1": "Vanuatu would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Vanuatu would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Vanuatu would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Vanuatu would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.75,
+       "3": 0.21,
+       "4": 0.01
+      }
+     },
+     "VUT.a": {
+      "type": "score",
+      "score": 2.56,
+      "confidence": 0.59,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Vanuatu and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.45,
+       "3": 0.52,
+       "4": 0.02
+      }
+     },
+     "VUT.e": {
+      "type": "score",
+      "score": 0.61,
+      "confidence": 0.51,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Vanuatu could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Vanuatu, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.55,
+       "1": 0.38,
+       "2": 0.03,
+       "3": 0.01,
+       "4": 0.03
+      }
+     },
+     "VEN.f": {
+      "type": "score",
+      "score": 2.07,
+      "confidence": 0.9,
+      "legend": {
+       "0": "Hostile: Venezuela is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Venezuela sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Venezuela, or relations are mixed.",
+       "3": "Friendly: Venezuela cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Venezuela treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.02,
+       "2": 0.89,
+       "3": 0.08,
+       "4": 0.01
+      }
+     },
+     "VEN.d": {
+      "type": "score",
+      "score": 2.1,
+      "confidence": 0.8,
+      "legend": {
+       "0": "Venezuela would exploit the crisis or join Kenya's opponents.",
+       "1": "Venezuela would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Venezuela would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Venezuela would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Venezuela would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.07,
+       "2": 0.76,
+       "3": 0.17,
+       "4": 0.0
+      }
+     },
+     "VEN.a": {
+      "type": "score",
+      "score": 2.05,
+      "confidence": 0.73,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Venezuela and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.14,
+       "2": 0.68,
+       "3": 0.18,
+       "4": 0.0
+      }
+     },
+     "VEN.e": {
+      "type": "score",
+      "score": 0.36,
+      "confidence": 0.71,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Venezuela could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Venezuela, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.67,
+       "1": 0.31,
+       "2": 0.02,
+       "3": 0.0,
+       "4": 0.0
+      }
+     },
+     "VNM.f": {
+      "type": "score",
+      "score": 2.42,
+      "confidence": 0.65,
+      "legend": {
+       "0": "Hostile: Vietnam is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Vietnam sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Vietnam, or relations are mixed.",
+       "3": "Friendly: Vietnam cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Vietnam treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.58,
+       "3": 0.42,
+       "4": 0.0
+      }
+     },
+     "VNM.d": {
+      "type": "score",
+      "score": 2.15,
+      "confidence": 0.82,
+      "legend": {
+       "0": "Vietnam would exploit the crisis or join Kenya's opponents.",
+       "1": "Vietnam would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Vietnam would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Vietnam would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Vietnam would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.03,
+       "2": 0.79,
+       "3": 0.18,
+       "4": 0.0
+      }
+     },
+     "VNM.a": {
+      "type": "score",
+      "score": 2.5,
+      "confidence": 0.57,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Vietnam and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.01,
+       "2": 0.49,
+       "3": 0.49,
+       "4": 0.01
+      }
+     },
+     "VNM.e": {
+      "type": "score",
+      "score": 1.11,
+      "confidence": 0.79,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Vietnam could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Vietnam, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.08,
+       "1": 0.76,
+       "2": 0.15,
+       "3": 0.01,
+       "4": 0.0
+      }
+     },
+     "YEM.f": {
+      "type": "score",
+      "score": 1.98,
+      "confidence": 0.84,
+      "legend": {
+       "0": "Hostile: Yemen is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Yemen sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Yemen, or relations are mixed.",
+       "3": "Friendly: Yemen cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Yemen treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.04,
+       "1": 0.03,
+       "2": 0.85,
+       "3": 0.08,
+       "4": 0.0
+      }
+     },
+     "YEM.d": {
+      "type": "score",
+      "score": 1.97,
+      "confidence": 0.83,
+      "legend": {
+       "0": "Yemen would exploit the crisis or join Kenya's opponents.",
+       "1": "Yemen would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Yemen would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Yemen would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Yemen would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.1,
+       "2": 0.81,
+       "3": 0.08,
+       "4": 0.0
+      }
+     },
+     "YEM.a": {
+      "type": "score",
+      "score": 2.1,
+      "confidence": 0.77,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Yemen and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.08,
+       "2": 0.73,
+       "3": 0.18,
+       "4": 0.01
+      }
+     },
+     "YEM.e": {
+      "type": "score",
+      "score": 0.94,
+      "confidence": 0.69,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Yemen could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Yemen, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.22,
+       "1": 0.65,
+       "2": 0.11,
+       "3": 0.02,
+       "4": 0.0
+      }
+     },
+     "ZMB.f": {
+      "type": "score",
+      "score": 2.81,
+      "confidence": 0.82,
+      "legend": {
+       "0": "Hostile: Zambia is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Zambia sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Zambia, or relations are mixed.",
+       "3": "Friendly: Zambia cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Zambia treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.2,
+       "3": 0.78,
+       "4": 0.02
+      }
+     },
+     "ZMB.d": {
+      "type": "score",
+      "score": 2.64,
+      "confidence": 0.7,
+      "legend": {
+       "0": "Zambia would exploit the crisis or join Kenya's opponents.",
+       "1": "Zambia would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Zambia would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Zambia would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Zambia would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.02,
+       "2": 0.31,
+       "3": 0.66,
+       "4": 0.01
+      }
+     },
+     "ZMB.a": {
+      "type": "score",
+      "score": 2.87,
+      "confidence": 0.82,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Zambia and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.0,
+       "2": 0.17,
+       "3": 0.78,
+       "4": 0.05
+      }
+     },
+     "ZMB.e": {
+      "type": "score",
+      "score": 2.24,
+      "confidence": 0.38,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Zambia could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Zambia, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.23,
+       "2": 0.35,
+       "3": 0.33,
+       "4": 0.08
+      }
+     },
+     "ZWE.f": {
+      "type": "score",
+      "score": 2.62,
+      "confidence": 0.65,
+      "legend": {
+       "0": "Hostile: Zimbabwe is at war with Kenya, or actively works to harm or destabilize it (attacks, proxy conflict, refusing to recognize it, cutting all ties).",
+       "1": "Adversarial: Zimbabwe sanctions Kenya, uses hostile rhetoric, expels its diplomats, or treats it as a rival, but there is no fighting.",
+       "2": "Neutral or distant: correct but limited contact; Kenya is not a priority for Zimbabwe, or relations are mixed.",
+       "3": "Friendly: Zimbabwe cooperates regularly with Kenya, with positive official visits, supportive statements and agreements.",
+       "4": "Close friend: Zimbabwe treats Kenya as one of its closest partners, with deep trust and coordination."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.02,
+       "2": 0.36,
+       "3": 0.6,
+       "4": 0.02
+      }
+     },
+     "ZWE.d": {
+      "type": "score",
+      "score": 2.57,
+      "confidence": 0.62,
+      "legend": {
+       "0": "Zimbabwe would exploit the crisis or join Kenya's opponents.",
+       "1": "Zimbabwe would probably side against Kenya, or quietly back away from its commitments.",
+       "2": "Zimbabwe would stay out of it, beyond routine statements or humanitarian gestures.",
+       "3": "Zimbabwe would reliably give Kenya diplomatic, economic, or material support.",
+       "4": "Zimbabwe would stand by Kenya at real cost to itself, as a treaty ally or proven partner."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.07,
+       "2": 0.3,
+       "3": 0.61,
+       "4": 0.02
+      }
+     },
+     "ZWE.a": {
+      "type": "score",
+      "score": 2.46,
+      "confidence": 0.56,
+      "legend": {
+       "0": "Opposed: rival blocs; each sees the other as a threat and they vote against each other on core issues.",
+       "1": "Mostly divergent: Zimbabwe and Kenya are in different camps on most major international questions.",
+       "2": "Mixed or unrelated: they agree on some issues and differ on others, or rarely interact.",
+       "3": "Mostly aligned: similar positions on most major questions, the same broad camp.",
+       "4": "Near-identical: same alliances, same threat perceptions, similar political systems."
+      },
+      "probabilities": {
+       "0": 0.0,
+       "1": 0.04,
+       "2": 0.48,
+       "3": 0.47,
+       "4": 0.01
+      }
+     },
+     "ZWE.e": {
+      "type": "score",
+      "score": 2.01,
+      "confidence": 0.42,
+      "legend": {
+       "0": "Almost no ties: little trade, no treaties, few people moving between them.",
+       "1": "Thin ties: some trade or diplomatic contact that Zimbabwe could easily replace.",
+       "2": "Substantial ties: meaningful trade or investment, several agreements, some migration.",
+       "3": "Strong ties: Kenya is a major trade partner of Zimbabwe, with shared institutions or security arrangements, or a large diaspora.",
+       "4": "Deeply interwoven: shared alliance or union membership, heavy economic dependence, shared institutions."
+      },
+      "probabilities": {
+       "0": 0.01,
+       "1": 0.32,
+       "2": 0.38,
+       "3": 0.23,
+       "4": 0.06
+      }
+     }
+    },
+    "usage": {
+     "input_tokens": 10448,
+     "output_tokens": 948
+    }
+   }
+  },
+  "time": "2026-12-12T10:13:09Z"
+ }
+]
