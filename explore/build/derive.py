@@ -98,6 +98,8 @@ panel = panel.join(countries, on="iso3").select(
 
 OUT.mkdir(parents=True, exist_ok=True)
 panel.write_parquet(OUT / "panel.parquet", compression="zstd")
+# Committed snapshot for the Observable site (built in CI, which has no raw data).
+panel.write_parquet(ROOT / "explore/site-data/panel.parquet", compression="zstd")
 countries.write_parquet(OUT / "countries.parquet", compression="zstd")
 
 db = ROOT / "data/explore.duckdb"

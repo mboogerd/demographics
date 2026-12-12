@@ -43,4 +43,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 pairs.write_parquet(OUT / "relations_pairs.parquet", compression="zstd")
 metrics.write_parquet(OUT / "relations_metrics.parquet", compression="zstd")
 (OUT / "relations_metrics_meta.json").write_text(json.dumps({"run": run, "meta": d["meta"], "metrics": meta}, indent=1))
+# Committed snapshot for the Observable site (built in CI, which has no raw data).
+SITE = ROOT / "explore/site-data"
+for f in ("relations_pairs.parquet", "relations_metrics.parquet", "relations_metrics_meta.json"):
+    (SITE / f).write_bytes((OUT / f).read_bytes())
 print(f"{run}: {pairs.height} rated pairs, {metrics.height} countries -> data/derived/relations_*.parquet")

@@ -1,2 +1,2 @@
-# Data loader: copies the file written by explore/build/relations.py.
-cat ../../data/derived/relations_pairs.parquet
+# Data loader: the committed snapshot written by explore/build/*.py (also used by CI).
+cat ../site-data/relations_pairs.parquet

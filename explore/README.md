@@ -115,3 +115,11 @@ Superset's and Evidence's bundled (older) DuckDB versions can open it.
 Disk use, roughly: Python venv 850 MB, Observable `node_modules` 90 MB, Evidence
 `node_modules` 700 MB, Superset image 1.4 GB. `rm -rf explore/*/node_modules` and
 `docker image rm demographics-superset:6.1.0` reclaim them.
+
+## Publishing the Observable site (GitHub Pages)
+
+`.github/workflows/observable-pages.yml` builds `explore/observable` on every push to main that
+touches it and deploys it to GitHub Pages (https://mboogerd.github.io/demographics/). CI has no
+raw data, so the site reads a small committed snapshot in `explore/site-data/` (the derived
+panel and relations Parquet files, ~0.5 MB) that `derive.py` and `relations.py` refresh.
+Commit that folder after rebuilding to update the published site.

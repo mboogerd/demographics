@@ -1,0 +1,109 @@
+{
+ "run": "jev-v1",
+ "meta": {
+  "model": "jev-1.14.0",
+  "effort": null,
+  "prompt_version": "jev-v1",
+  "created": "2026-12-12T10:19:39Z",
+  "demo": null,
+  "n_targets": 197
+ },
+ "metrics": {
+  "inbound": {
+   "label": "How others see it",
+   "unit": "mean robustness",
+   "desc": "Average robustness score other countries give this country.",
+   "scale": "diverging",
+   "domain": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  },
+  "outbound": {
+   "label": "How it sees others",
+   "unit": "mean robustness",
+   "desc": "Average robustness score this country gives the others.",
+   "scale": "diverging",
+   "domain": [
+    0.3,
+    0.5,
+    0.7
+   ]
+  },
+  "net_friends": {
+   "label": "Friends minus foes",
+   "unit": "share of countries",
+   "desc": "Share of countries scoring it 0.65+ minus share scoring it 0.35 or less.",
+   "scale": "diverging",
+   "domain": [
+    -0.3,
+    0,
+    0.3
+   ]
+  },
+  "pagerank": {
+   "label": "Standing (PageRank)",
+   "unit": "x average",
+   "desc": "PageRank on positive ties: being valued by countries that are themselves valued. 1 = average.",
+   "scale": "sequential-log",
+   "domain": [
+    0.3,
+    1,
+    5
+   ]
+  },
+  "eigenvector": {
+   "label": "Bloc centrality (eigenvector)",
+   "unit": "0-1",
+   "desc": "Eigenvector centrality on mutual positive ties: the core of the largest cluster of friends.",
+   "scale": "sequential",
+   "domain": [
+    0,
+    1
+   ]
+  },
+  "hostility": {
+   "label": "Adversary standing",
+   "unit": "x average",
+   "desc": "PageRank on negative ties: opposed by many, or by those who are themselves opposed. 1 = average.",
+   "scale": "sequential-log-warm",
+   "domain": [
+    0.3,
+    1,
+    10
+   ]
+  },
+  "divisiveness": {
+   "label": "Divisiveness",
+   "unit": "std dev",
+   "desc": "Spread of how others score it. High = loved by some, opposed by others.",
+   "scale": "sequential",
+   "domain": [
+    0.05,
+    0.2
+   ]
+  },
+  "asymmetry": {
+   "label": "Liked more than it likes",
+   "unit": "difference",
+   "desc": "Inbound minus outbound robustness. Positive = others rate it higher than it rates them.",
+   "scale": "diverging",
+   "domain": [
+    -0.1,
+    0,
+    0.1
+   ]
+  },
+  "confidence": {
+   "label": "Model confidence",
+   "unit": "mean, 0-1",
+   "desc": "How sure the model was about pairs involving this country (data quality).",
+   "scale": "sequential",
+   "domain": [
+    0.2,
+    0.9
+   ]
+  }
+ }
+}
