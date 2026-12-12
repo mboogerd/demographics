@@ -280,7 +280,7 @@ async function selectRun(run) {
   const banner = document.getElementById("banner");
   if (meta.demo) { banner.style.display = "block"; banner.textContent = "Synthetic demo data: generated from a crude bloc model to test the map. These numbers are not model output and mean nothing."; }
   else { banner.style.display = meta.n_targets < D().countries.length ? "block" : "none";
-         banner.textContent = `Partial run: ${meta.n_targets} of ${D().countries.length} target countries answered (model ${meta.model}, effort ${meta.effort}). Countries not yet queried show no inbound data.`; }
+         banner.textContent = `Partial run: ${meta.n_targets} of ${D().countries.length} target countries answered (model ${meta.model}${meta.effort ? `, effort ${meta.effort}` : ""}). Countries not yet queried show no inbound data.`; }
   const msel = document.getElementById("metric");
   msel.innerHTML = Object.entries(D().metrics).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
   msel.value = state.metric in D().metrics ? state.metric : "inbound";
