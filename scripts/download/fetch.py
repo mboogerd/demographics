@@ -13,7 +13,8 @@ _meta.json (urls, timestamps, sizes, sha256). The run writes data/status.json
 and docs/data-status.md, which are committed; data/raw/ is gitignored.
 
 Methods in sources.yaml:
-  http        files: [{urls: [candidate, ...], name: optional, optional: bool}]
+  http        files: [{urls: [candidate, ...], name: optional, optional: bool,
+                      headers: optional dict (e.g. Accept for SDMX CSV), timeout: seconds}]
               The first candidate URL that returns a non-HTML 200 wins.
   dataverse   server + doi: downloads every file of a Dataverse dataset.
   github      repo + ref + paths: raw files from a public GitHub repo.
@@ -118,11 +119,13 @@ def download(url: str, dest_dir: Path, name: str | None = None, max_mb: float = 
     }
 
 
-def try_candidates(urls: list[str], dest: Path, name: str | None, max_mb: float, allow_html=False) -> dict:
+def try_candidates(urls: list[str], dest: Path, name: str | None, max_mb: float, allow_html=False,
+                   headers: dict | None = None, timeout: int = 120) -> dict:
     errors = []
     for u in urls:
         try:
-            return download(u, dest, name=name, max_mb=max_mb, allow_html=allow_html)
+            return download(u, dest, name=name, max_mb=max_mb, allow_html=allow_html, headers=headers,
+                            timeout=timeout)
         except FetchError as e:
             errors.append(str(e))
     raise FetchError(" | ".join(errors))
@@ -135,7 +138,8 @@ def m_http(src: dict, dest: Path, args) -> list[dict]:
     for spec in src["files"]:
         try:
             files.append(try_candidates(spec["urls"], dest, spec.get("name"), args.max_mb,
-                                        allow_html=spec.get("allow_html", False)))
+                                        allow_html=spec.get("allow_html", False),
+                                        headers=spec.get("headers"), timeout=spec.get("timeout", 120)))
         except FetchError as e:
             if spec.get("optional"):
                 errors.append(f"(optional) {e}")
@@ -247,7 +251,8 @@ def run_source(src: dict, args) -> dict:
         partial = any("partial_errors" in f for f in files)
         status = "partial" if partial else "ok"
         info = {**base, "status": status, "files": files, "path": str(dest.relative_to(ROOT)),
-                "version": src.get("version"), "downloaded": now(), "seconds": round(time.time() - t0, 1)}
+                "version": src.get("version") or next((str(f["version"]) for f in files if f.get("version")), None),
+                "downloaded": now(), "seconds": round(time.time() - t0, 1)}
         dest.mkdir(parents=True, exist_ok=True)
         (dest / "_meta.json").write_text(json.dumps(info, indent=1))
         return info
