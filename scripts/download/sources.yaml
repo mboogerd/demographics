@@ -1,0 +1,1439 @@
+# Source manifest for scripts/download/fetch.py.
+# One entry per source named in docs/country-index-sources.md.
+# Fields: id, name, dimension, method (http|dataverse|github|api|manual|covered_by),
+#   licence, access (free | free-registration | paid | free-noncommercial),
+#   large (skip unless --include-large), reason (manual/large), signup_url, notes.
+# Candidate URLs are tried in order; when a publisher moves a file, add the new URL first.
+
+sources:
+
+# ---------------------------------------------------------------- cross-cutting / bundles
+- id: qog_std_ts
+  name: QoG Standard Dataset (time-series)
+  dimension: Cross-cutting
+  method: http
+  licence: free (cite QoG and original sources)
+  access: free
+  files:
+    - urls:
+        - https://www.qogdata.pol.gu.se/data/qog_std_ts_jan26.csv
+        - https://www.qogdata.pol.gu.se/data/qog_std_ts_jan25.csv
+    - urls:
+        - https://www.qogdata.pol.gu.se/data/codebook_std_jan26.pdf
+        - https://www.qogdata.pol.gu.se/data/codebook_std_jan25.pdf
+      optional: true
+
+- id: undp_hdr
+  name: UNDP Human Development Report composite indices (HDI, IHDI, GII, GDI)
+  dimension: Cross-cutting
+  method: http
+  licence: CC BY 3.0 IGO
+  access: free
+  files:
+    - urls:
+        - https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv
+        - https://hdr.undp.org/sites/default/files/2023-24_HDR/HDR23-24_Composite_indices_complete_time_series.csv
+
+- id: sdg_index
+  name: SDSN Sustainable Development Report (SDG Index)
+  dimension: Cross-cutting
+  method: http
+  licence: free (cite SDSN)
+  access: free
+  files:
+    - urls:
+        - https://dashboards.sdgindex.org/static/downloads/files/SDR2025-data.xlsx
+        - https://dashboards.sdgindex.org/static/downloads/files/SDR2024-data.xlsx
+
+- id: legatum
+  name: Legatum Prosperity Index (discontinued after 2023)
+  dimension: Cross-cutting
+  method: http
+  licence: free (cite Legatum)
+  access: free
+  files:
+    - urls:
+        - https://docs.prosperity.com/2916/9568/1380/2023_Legatum_Prosperity_Index_-_Full_Data_Set.xlsx
+
+- id: owid_core
+  name: Our World in Data (energy, CO2 catalogues)
+  dimension: Cross-cutting
+  method: github
+  licence: CC BY 4.0
+  access: free
+  repo: owid/energy-data
+  ref: master
+  paths: [owid-energy-data.csv, owid-energy-codebook.csv]
+
+- id: owid_co2
+  name: Our World in Data CO2 and GHG
+  dimension: Cross-cutting
+  method: github
+  licence: CC BY 4.0
+  access: free
+  repo: owid/co2-data
+  ref: master
+  paths: [owid-co2-data.csv, owid-co2-codebook.csv]
+
+- id: gdl_shdi
+  name: Global Data Lab Subnational HDI
+  dimension: Cross-cutting (subnational)
+  method: http
+  licence: free for research (registration may be required)
+  access: free
+  files:
+    - urls:
+        - https://globaldatalab.org/assets/2024/03/SHDI-SGDI-Total%207.0.csv
+        - https://globaldatalab.org/assets/2025/SHDI-SGDI-Total%208.0.csv
+
+- id: gadm
+  name: GADM administrative boundaries
+  dimension: Cross-cutting (subnational)
+  method: http
+  licence: free for academic/non-commercial use
+  access: free-noncommercial
+  large: true
+  reason: GeoPackage is ~2 GB; only needed when we go subnational.
+  files:
+    - urls:
+        - https://geodata.ucdavis.edu/gadm/gadm4.1/gadm_410-levels.zip
+
+- id: worldpop
+  name: WorldPop / Kontur population grids
+  dimension: Cross-cutting (subnational)
+  method: manual
+  licence: CC BY 4.0
+  access: free
+  reason: Gridded rasters per country (tens of GB globally); download per country when we go subnational.
+  signup_url: https://hub.worldpop.org/
+
+# ---------------------------------------------------------------- 1. Economy & growth
+- id: wdi
+  name: World Bank World Development Indicators
+  dimension: 1 Economy
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://databank.worldbank.org/data/download/WDI_CSV.zip
+
+- id: imf_weo
+  name: IMF World Economic Outlook database (full release)
+  dimension: 1 Economy
+  method: http
+  licence: free (IMF terms of use)
+  access: free
+  notes: Full WEO file incl. 5-year forecasts. IMF moved WEO to data.imf.org in 2025; datamapper API copy is in imf_datamapper.
+  files:
+    - urls:
+        - https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2025/october/WEOOct2025all.xls
+        - https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2025/October/WEOOct2025all.xlsx
+        - https://www.imf.org/-/media/Files/Publications/WEO/WEO-Database/2025/April/WEOApr2025all.xlsx
+
+- id: imf_datamapper
+  name: IMF DataMapper (WEO, Fiscal Monitor, Global Debt Database series)
+  dimension: 1-2 Economy / Debt
+  method: api
+  handler: imf_datamapper
+  licence: free (IMF terms of use)
+  access: free
+  indicators: [NGDP_RPCH, NGDPDPC, PPPPC, PCPIPCH, LUR, BCA_NGDPD, GGXWDG_NGDP, GGXCNL_NGDP, GGXONLB_NGDP,
+               GGR_NGDP, rev, exp, GG_DEBT_GDP, CG_DEBT_GDP, HH_ALL, NFC_ALL, PVD_LS, LP, NGDPD]
+
+- id: pwt
+  name: Penn World Table
+  dimension: 1 Economy
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://dataverse.nl/api/access/datafile/:persistentId?persistentId=doi:10.34894/FABVLR/QNKKIG
+        - https://www.rug.nl/ggdc/docs/pwt110.xlsx
+        - https://www.rug.nl/ggdc/docs/pwt1001.xlsx
+      name: pwt.xlsx
+
+- id: maddison
+  name: Maddison Project Database
+  dimension: 1 Economy
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://www.rug.nl/ggdc/historicaldevelopment/maddison/data/mpd2023_web.xlsx
+        - https://dataverse.nl/api/access/datafile/421302
+
+- id: conference_board_ted
+  name: Conference Board Total Economy Database
+  dimension: 1 Economy
+  method: manual
+  licence: free for registered users (no redistribution)
+  access: free-registration
+  reason: Requires a Conference Board account to download.
+  signup_url: https://www.conference-board.org/data/economydatabase
+
+- id: night_lights
+  name: VIIRS nighttime lights (EOG annual composites)
+  dimension: 1 Economy
+  method: manual
+  licence: CC BY 4.0
+  access: free-registration
+  reason: EOG requires a free account; rasters are large. Country aggregates can be computed later or taken from Martinez (2022) replication data.
+  signup_url: https://eogdata.mines.edu/products/vnl/
+
+# ---------------------------------------------------------------- 2. Debt, finance & macro
+- id: wb_ids
+  name: World Bank International Debt Statistics
+  dimension: 2 Debt
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://databank.worldbank.org/data/download/IDS_CSV.zip
+
+- id: bis
+  name: BIS statistics (credit-to-GDP gap, total credit, debt service ratios, property prices)
+  dimension: 2 Debt
+  method: http
+  licence: free (BIS terms)
+  access: free
+  files:
+    - urls:
+        - https://data.bis.org/static/bulk/WS_CREDIT_GAP_csv_flat.zip
+    - urls:
+        - https://data.bis.org/static/bulk/WS_TC_csv_flat.zip
+    - urls:
+        - https://data.bis.org/static/bulk/WS_DSR_csv_flat.zip
+    - urls:
+        - https://data.bis.org/static/bulk/WS_SPP_csv_flat.zip
+
+- id: imf_global_debt
+  name: IMF Global Debt Database
+  dimension: 2 Debt
+  method: covered_by
+  covered_by: imf_datamapper
+  licence: free
+  access: free
+  notes: GG_DEBT_GDP, HH_ALL, NFC_ALL, PVD_LS series.
+
+- id: imf_fiscal_monitor
+  name: IMF Fiscal Monitor
+  dimension: 2 Debt
+  method: covered_by
+  covered_by: imf_datamapper
+  licence: free
+  access: free
+
+- id: lic_dsf
+  name: IMF/WB LIC-DSF debt distress ratings
+  dimension: 2 Debt
+  method: http
+  licence: free
+  access: free
+  notes: PDF list; parse later.
+  files:
+    - urls:
+        - https://www.imf.org/external/Pubs/ft/dsa/DSAlist.pdf
+
+- id: laeven_valencia
+  name: Laeven & Valencia Systemic Banking Crises database
+  dimension: 2 Debt
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://www.imf.org/-/media/Files/Publications/WP/2018/datasets/wp18206.ashx
+      name: laeven_valencia_2018.xlsx
+
+- id: reinhart_rogoff
+  name: Reinhart-Rogoff crisis data (Behavioral Finance & Financial Stability, HBS)
+  dimension: 2 Debt
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://www.hbs.edu/behavioral-finance-and-financial-stability/Documents/ChartData/RR_Global_Crises_Data.xlsx
+        - https://www.hbs.edu/behavioral-finance-and-financial-stability/Documents/ChartData/20160923_global_crisis_data.xlsx
+
+- id: sovereign_ratings
+  name: Sovereign credit ratings, CDS and EMBI spreads
+  dimension: 2 Debt
+  method: manual
+  licence: proprietary (S&P/Moody's/Fitch, JPMorgan, Markit)
+  access: paid
+  reason: Paid market data. Free partial alternatives exist (Wikipedia rating tables, tradingeconomics) but are not licensed for redistribution.
+
+- id: chinn_ito
+  name: Chinn-Ito financial openness index (KAOPEN)
+  dimension: 2 Debt / 17 Openness
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://web.pdx.edu/~ito/kaopen_2023.xlsx
+        - https://web.pdx.edu/~ito/kaopen_2022.xlsx
+        - https://web.pdx.edu/~ito/kaopen_2021.xls
+
+- id: imf_areaer
+  name: IMF AREAER (capital controls)
+  dimension: 2 Debt
+  method: manual
+  licence: subscription
+  access: paid
+  reason: AREAER Online is subscription-only. Fernandez et al. capital control indices are a free derived alternative.
+  signup_url: https://www.elibrary-areaer.imf.org/
+
+# ---------------------------------------------------------------- 3. Demography
+- id: un_wpp
+  name: UN World Population Prospects
+  dimension: 3 Demography
+  method: http
+  licence: CC BY 3.0 IGO
+  access: free
+  files:
+    - urls:
+        - https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz
+    - urls:
+        - https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz
+    - urls:
+        - https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz
+      optional: true
+
+- id: wittgenstein
+  name: Wittgenstein Centre Human Capital Data Explorer (projections by education)
+  dimension: 3 Demography / 4 Human capital
+  method: http
+  licence: CC BY 4.0
+  access: free
+  notes: Bulk files behind the wcde R package.
+  files:
+    - urls:
+        - https://github.com/guyabel/wcde-data/raw/main/wcde-v3-batch/1/pop.rds
+      optional: true
+    - urls:
+        - https://dataexplorer.wittgensteincentre.org/wcde-v3/
+
+- id: ihme_pop_forecast
+  name: IHME population forecasts
+  dimension: 3 Demography
+  method: manual
+  licence: free non-commercial (IHME terms)
+  access: free-registration
+  reason: GHDx downloads need a free IHME account.
+  signup_url: https://ghdx.healthdata.org/
+
+- id: un_migrant_stock
+  name: UN DESA International Migrant Stock 2024
+  dimension: 3 Demography
+  method: http
+  licence: free (UN terms)
+  access: free
+  files:
+    - urls:
+        - https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/files/documents/2025/Jan/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx
+
+- id: wb_remittances
+  name: World Bank remittances
+  dimension: 3 Demography
+  method: covered_by
+  covered_by: wdi
+  licence: CC BY 4.0
+  access: free
+  notes: BX.TRF.PWKR.CD.DT, BX.TRF.PWKR.DT.GD.ZS.
+
+- id: unhcr
+  name: UNHCR refugee population statistics
+  dimension: 3 Demography
+  method: api
+  handler: unhcr
+  licence: CC BY 4.0
+  access: free
+
+- id: dhs
+  name: Demographic and Health Surveys
+  dimension: 3 Demography
+  method: manual
+  licence: free on approval
+  access: free-registration
+  reason: Microdata need a DHS project application; programme lost USAID funding in 2025. Aggregates are in WDI/STATcompiler.
+  signup_url: https://dhsprogram.com/data/new-user-registration.cfm
+
+# ---------------------------------------------------------------- 4. Human capital
+- id: barro_lee
+  name: Barro-Lee Educational Attainment
+  dimension: 4 Human capital
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://barrolee.github.io/BarroLeeDataSet/BLData/BL_v3_MF.csv
+        - https://raw.githubusercontent.com/barrolee/barrolee.github.io/main/BarroLeeDataSet/BLData/BL_v3_MF.csv
+
+- id: wb_edstats
+  name: World Bank EdStats (incl. Harmonized Learning Outcomes and HCI)
+  dimension: 4 Human capital
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://databank.worldbank.org/data/download/EdStats_CSV.zip
+
+- id: wb_hci
+  name: World Bank Human Capital Index
+  dimension: 4 Human capital
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://databank.worldbank.org/data/download/HCI_CSV.zip
+
+- id: hlo
+  name: Harmonized Learning Outcomes (Angrist, Patrinos et al.)
+  dimension: 4 Human capital
+  method: covered_by
+  covered_by: wb_edstats
+  licence: CC BY 4.0
+  access: free
+  notes: HLO series in EdStats; original database also on the WB microdata catalogue.
+
+- id: pisa
+  name: OECD PISA
+  dimension: 4 Human capital
+  method: manual
+  licence: free
+  access: free
+  reason: No bulk file of country means; microdata are multi-GB SPSS/SAS per cycle. Country means are in HLO/EdStats and QoG. Fetch microdata later only if needed.
+  signup_url: https://www.oecd.org/en/data/datasets/pisa-2022-database.html
+
+- id: timss_pirls
+  name: IEA TIMSS / PIRLS
+  dimension: 4 Human capital
+  method: manual
+  licence: free with IEA terms
+  access: free-registration
+  reason: Data via IEA Data Repository behind a terms form; country averages are in HLO.
+  signup_url: https://www.iea.nl/data-tools/repository
+
+- id: unesco_uis
+  name: UNESCO Institute for Statistics (education, R&D)
+  dimension: 4 Human capital / 11 Technology
+  method: http
+  licence: CC BY-SA 3.0 IGO
+  access: free
+  files:
+    - urls:
+        - https://uis.unesco.org/sites/default/files/documents/bdds/092025/SDG.zip
+        - https://download.uis.unesco.org/bdds/202509/SDG.zip
+    - urls:
+        - https://uis.unesco.org/sites/default/files/documents/bdds/092025/OPRI.zip
+        - https://download.uis.unesco.org/bdds/202509/OPRI.zip
+      optional: true
+    - urls:
+        - https://uis.unesco.org/sites/default/files/documents/bdds/092025/SCN-SDG.zip
+        - https://download.uis.unesco.org/bdds/202509/SCN.zip
+      optional: true
+
+# ---------------------------------------------------------------- 5. Health
+- id: ihme_gbd
+  name: IHME Global Burden of Disease
+  dimension: 5 Health
+  method: manual
+  licence: free non-commercial
+  access: free-registration
+  reason: GBD Results Tool requires an IHME account and query-based exports.
+  signup_url: https://vizhub.healthdata.org/gbd-results/
+
+- id: who_gho
+  name: WHO Global Health Observatory
+  dimension: 5 Health
+  method: api
+  handler: who_gho
+  licence: CC BY-NC-SA 3.0 IGO
+  access: free
+  indicators: [WHOSIS_000001, WHOSIS_000002, WHOSIS_000015, UHC_INDEX_REPORTED, MDG_0000000001, MDG_0000000026,
+               NCDMORT3070, GHED_CHEGDP_SHA2011, GHED_OOPSCHE_SHA2011, HWF_0001, WHS4_100]
+
+- id: un_igme
+  name: UN IGME child mortality estimates
+  dimension: 5 Health
+  method: http
+  licence: CC BY 3.0 IGO
+  access: free
+  files:
+    - urls:
+        - https://childmortality.org/wp-content/uploads/2025/03/UNIGME-2024-Country-Sex-specific_U5MR_IMR_NMR.xlsx
+        - https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/.CME_MRY0T4+CME_MRY0+CME_MRM0._T?format=csv
+      name: unigme.csv
+
+- id: ghs_index
+  name: Global Health Security Index
+  dimension: 5 Health
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://ghsindex.org/wp-content/uploads/2022/04/2021-GHS-Index-April-2022.csv
+        - https://ghsindex.org/wp-content/uploads/2021/12/2021-GHS-Index-Data-Model.xlsx
+
+# ---------------------------------------------------------------- 6. Governance
+- id: vdem
+  name: V-Dem Country-Year dataset (Full+Others)
+  dimension: 6 Governance
+  method: http
+  licence: CC BY-SA 4.0
+  access: free
+  files:
+    - urls:
+        - https://v-dem.net/media/datasets/V-Dem-CY-FullOthers-v16_csv.zip
+        - https://v-dem.net/media/datasets/V-Dem-CY-FullOthers-v15_csv.zip
+        - https://github.com/vdeminstitute/vdemdata/raw/master/data/vdem.RData
+
+- id: wgi
+  name: Worldwide Governance Indicators
+  dimension: 6 Governance
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://www.worldbank.org/content/dam/sites/govindicators/doc/wgidataset.xlsx
+        - https://databank.worldbank.org/data/download/WGI_CSV.zip
+    - urls:
+        - https://www.worldbank.org/content/dam/sites/govindicators/doc/wgidataset_with_sourcedata.xlsx
+      optional: true
+
+- id: freedom_house
+  name: Freedom House Freedom in the World
+  dimension: 6 Governance
+  method: http
+  licence: free non-commercial (cite)
+  access: free
+  files:
+    - urls:
+        - https://freedomhouse.org/sites/default/files/2026-02/All_data_FIW_2013-2026.xlsx
+        - https://freedomhouse.org/sites/default/files/2025-02/All_data_FIW_2013-2025.xlsx
+    - urls:
+        - https://freedomhouse.org/sites/default/files/2026-02/Country_and_Territory_Ratings_and_Statuses_FIW_1973-2026.xlsx
+        - https://freedomhouse.org/sites/default/files/2025-02/Country_and_Territory_Ratings_and_Statuses_FIW_1973-2025.xlsx
+      optional: true
+
+- id: bti
+  name: Bertelsmann Transformation Index
+  dimension: 6 Governance
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://bti-project.org/fileadmin/api/content/en/downloads/data/BTI_2006-2026_Scores.xlsx
+        - https://bti-project.org/fileadmin/api/content/en/downloads/data/BTI_2006-2024_Scores.xlsx
+
+- id: wjp
+  name: World Justice Project Rule of Law Index
+  dimension: 6 Governance
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://worldjusticeproject.org/rule-of-law-index/downloads/FINAL_2025_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx
+        - https://worldjusticeproject.org/rule-of-law-index/downloads/FINAL_2024_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx
+
+- id: polity5
+  name: Polity V (historic, no longer updated)
+  dimension: 6 Governance
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - http://www.systemicpeace.org/inscr/p5v2018.xls
+
+- id: lied
+  name: Lexical Index of Electoral Democracy
+  dimension: 6 Governance
+  method: dataverse
+  doi: doi:10.7910/DVN/WPKNIT
+  licence: CC0 / cite
+  access: free
+
+- id: bmr
+  name: Boix-Miller-Rosato dichotomous democracy
+  dimension: 6 Governance
+  method: dataverse
+  doi: doi:10.7910/DVN/FENWWR
+  licence: CC0 / cite
+  access: free
+
+# ---------------------------------------------------------------- 7. Corruption & state capacity
+- id: ti_cpi
+  name: Transparency International Corruption Perceptions Index
+  dimension: 7 Corruption
+  method: http
+  licence: CC BY-ND 4.0 (non-commercial use)
+  access: free-noncommercial
+  files:
+    - urls:
+        - https://images.transparencycdn.org/images/CPI2025_Results.xlsx
+        - https://images.transparencycdn.org/images/CPI2024_Results.xlsx
+
+- id: hanson_sigman
+  name: Hanson & Sigman state capacity index
+  dimension: 7 Corruption
+  method: dataverse
+  doi: doi:10.7910/DVN/IFZXQX
+  licence: cite
+  access: free
+
+- id: icrg
+  name: ICRG (PRS Group) bureaucratic quality and risk ratings
+  dimension: 7 Corruption
+  method: manual
+  licence: proprietary
+  access: paid
+  reason: Paid subscription (PRS Group). Some university libraries have access.
+  signup_url: https://www.prsgroup.com/explore-our-products/icrg/
+
+- id: unu_wider_grd
+  name: UNU-WIDER Government Revenue Dataset
+  dimension: 7 Corruption
+  method: http
+  licence: free (cite; no redistribution)
+  access: free
+  files:
+    - urls:
+        - https://www.wider.unu.edu/sites/default/files/Data/UNUWIDERGRD_2025.xlsx
+        - https://www.wider.unu.edu/sites/default/files/Data/UNUWIDERGRD_2023.xlsx
+
+- id: wb_spi
+  name: World Bank Statistical Performance Indicators
+  dimension: 7 Corruption / data quality
+  method: github
+  licence: CC BY 4.0
+  access: free
+  repo: worldbank/SPI
+  ref: master
+  paths: [03_output_data/SPI_index.csv, 03_output_data/SPI_data.csv]
+
+# ---------------------------------------------------------------- 8. Conflict
+- id: ucdp
+  name: UCDP datasets (UCDP/PRIO armed conflict, GED events, battle deaths, one-sided, non-state)
+  dimension: 8 Conflict
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-251-csv.zip
+        - https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-241-csv.zip
+    - urls:
+        - https://ucdp.uu.se/downloads/ged/ged251-csv.zip
+        - https://ucdp.uu.se/downloads/ged/ged241-csv.zip
+    - urls:
+        - https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-251-csv.zip
+        - https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-241-csv.zip
+      optional: true
+    - urls:
+        - https://ucdp.uu.se/downloads/nsos/ucdp-onesided-251-csv.zip
+        - https://ucdp.uu.se/downloads/nsos/ucdp-onesided-241-csv.zip
+      optional: true
+    - urls:
+        - https://ucdp.uu.se/downloads/nsos/ucdp-nonstate-251-csv.zip
+        - https://ucdp.uu.se/downloads/nsos/ucdp-nonstate-241-csv.zip
+      optional: true
+
+- id: acled
+  name: ACLED
+  dimension: 8 Conflict
+  method: manual
+  licence: ACLED terms (non-commercial, no redistribution of raw data)
+  access: free-registration
+  reason: Needs an ACLED account and API key (myACLED). Add the key to .env and we can script it.
+  signup_url: https://acleddata.com/register/
+
+- id: views
+  name: ViEWS conflict forecasts
+  dimension: 8 Conflict
+  method: api
+  handler: views
+  licence: CC BY 4.0
+  access: free
+
+- id: gpi
+  name: Global Peace Index (IEP)
+  dimension: 8 Conflict
+  method: http
+  licence: free non-commercial (cite)
+  access: free
+  files:
+    - urls:
+        - https://www.visionofhumanity.org/wp-content/uploads/2025/06/GPI-2025-overall-scores-and-domains-2008-2025.xlsx
+        - https://www.visionofhumanity.org/wp-content/uploads/2024/06/GPI-2024-overall-scores-and-domains-2008-2024.xlsx
+
+- id: fsi
+  name: Fragile States Index (Fund for Peace)
+  dimension: 8 Conflict
+  method: http
+  licence: free non-commercial (cite)
+  access: free
+  files:
+    - urls:
+        - https://fragilestatesindex.org/wp-content/uploads/2025/02/FSI-2024-DOWNLOAD.xlsx
+        - https://fragilestatesindex.org/wp-content/uploads/2023/06/FSI-2023-DOWNLOAD.xlsx
+
+- id: sipri_milex
+  name: SIPRI Military Expenditure Database
+  dimension: 8 Conflict
+  method: http
+  licence: free (cite SIPRI)
+  access: free
+  files:
+    - urls:
+        - https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025.xlsx
+        - https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2024.xlsx
+
+- id: sipri_arms
+  name: SIPRI Arms Transfers Database (TIV)
+  dimension: 8 Conflict / 16 Geopolitics
+  method: manual
+  licence: free (cite SIPRI)
+  access: free
+  reason: Export is a web form (trade registers / TIV tables); no stable bulk URL. Can be scripted against the form if needed.
+  signup_url: https://armstransfers.sipri.org/
+
+- id: mass_mobilization
+  name: Mass Mobilization Project (protests)
+  dimension: 8 Conflict
+  method: dataverse
+  doi: doi:10.7910/DVN/HTTWYL
+  licence: cite
+  access: free
+
+- id: navco
+  name: NAVCO (nonviolent and violent campaigns)
+  dimension: 8 Conflict
+  method: dataverse
+  doi: doi:10.7910/DVN/ON9XND
+  licence: cite
+  access: free
+
+- id: gtd
+  name: Global Terrorism Database (START)
+  dimension: 8 Conflict
+  method: manual
+  licence: non-commercial with registration
+  access: free-registration
+  reason: Download needs a START account and use agreement.
+  signup_url: https://www.start.umd.edu/gtd/contact/download
+
+# ---------------------------------------------------------------- 9. Political risk
+- id: vdem_ert
+  name: V-Dem Episodes of Regime Transformation
+  dimension: 9 Political risk
+  method: http
+  licence: CC BY-SA 4.0
+  access: free
+  files:
+    - urls:
+        - https://github.com/vdeminstitute/ERT/raw/master/inst/ERT.csv
+        - https://github.com/vdeminstitute/ERT/raw/master/data/vdem_ert.RData
+        - https://github.com/vdeminstitute/ERT/raw/master/data/ERT.RData
+
+- id: powell_thyne
+  name: Powell & Thyne coup dataset
+  dimension: 9 Political risk
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - http://www.uky.edu/~clthyn2/coup_data/powell_thyne_coups_final.txt
+        - https://www.uky.edu/~clthyn2/coup_data/powell_thyne_ccode_year.txt
+
+- id: cline_coups
+  name: Cline Center Coup d'Etat Project
+  dimension: 9 Political risk
+  method: http
+  licence: CC BY-NC-SA 4.0
+  access: free
+  files:
+    - urls:
+        - https://databank.illinois.edu/datafiles/2u2ew/download
+        - https://databank.illinois.edu/datasets/IDB-9651987
+
+- id: archigos
+  name: Archigos leaders dataset
+  dimension: 9 Political risk
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1_stata14.dta
+        - http://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1_stata14.dta
+
+- id: reign
+  name: REIGN (Rulers, Elections, and Irregular Governance; dormant since ~2021)
+  dimension: 9 Political risk
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - https://raw.githubusercontent.com/OEFDataScience/REIGN.github.io/gh-pages/data_sets/REIGN_2021_8.csv
+        - https://raw.githubusercontent.com/OEFDataScience/REIGN.github.io/master/data_sets/REIGN_2021_8.csv
+
+- id: nelda
+  name: NELDA (National Elections Across Democracy and Autocracy)
+  dimension: 9 Political risk
+  method: dataverse
+  doi: doi:10.7910/DVN/V7TTJE
+  licence: cite
+  access: free
+
+- id: vparty
+  name: V-Party
+  dimension: 9 Political risk
+  method: http
+  licence: CC BY-SA 4.0
+  access: free
+  files:
+    - urls:
+        - https://v-dem.net/media/datasets/V-Dem-CPD-Party-V2_csv.zip
+        - https://v-dem.net/media/datasets/V-Dem-CPD-Party-V2.csv.zip
+
+- id: pitf
+  name: PITF State Failure Problem Set (instability onsets)
+  dimension: 9 Political risk
+  method: http
+  licence: cite
+  access: free
+  notes: The PITF model itself is a method; this is its event/label data.
+  files:
+    - urls:
+        - http://www.systemicpeace.org/inscr/PITF%20Consolidated%20Case%20List%202018.xlsx
+    - urls:
+        - http://www.systemicpeace.org/inscr/PITF%20Ethnic%20War%202018.xls
+      optional: true
+
+# ---------------------------------------------------------------- 10. Inequality & cohesion
+- id: wid
+  name: World Inequality Database (bulk)
+  dimension: 10 Inequality
+  method: http
+  licence: CC BY 4.0
+  access: free
+  large: true
+  reason: Full bulk zip is ~1-2 GB; run with --include-large.
+  files:
+    - urls:
+        - https://wid.world/bulk_download/wid_all_data.zip
+
+- id: swiid
+  name: SWIID (Standardized World Income Inequality Database)
+  dimension: 10 Inequality
+  method: dataverse
+  doi: doi:10.7910/DVN/LM4OWF
+  licence: CC BY 4.0
+  access: free
+
+- id: wb_pip
+  name: World Bank Poverty and Inequality Platform
+  dimension: 10 Inequality
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://api.worldbank.org/pip/v1/pip?country=all&year=all&povline=3&fill_gaps=false&format=csv
+      name: pip_country_survey_years.csv
+
+- id: wvs_evs
+  name: World Values Survey / European Values Study
+  dimension: 10 Inequality
+  method: manual
+  licence: free non-commercial with registration
+  access: free-registration
+  reason: Download form requires name, institution and purpose (WVS) or a GESIS account (EVS).
+  signup_url: https://www.worldvaluessurvey.org/WVSEVStrend.jsp
+
+- id: gallup_whr
+  name: Gallup World Poll (via World Happiness Report)
+  dimension: 10 Inequality
+  method: http
+  licence: free (WHR data); Gallup microdata paid
+  access: free
+  notes: Microdata are paid; WHR country-year panel is free.
+  files:
+    - urls:
+        - https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx
+        - https://files.worldhappiness.report/WHR25_Data_Figure_2.1v3.xlsx
+        - https://files.worldhappiness.report/WHR25_Data_Figure_2.1.xlsx
+
+- id: epr
+  name: Ethnic Power Relations (ETH Zurich)
+  dimension: 10 Inequality
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - https://icr.ethz.ch/data/epr/core/EPR-2023.csv
+        - https://icr.ethz.ch/data/epr/core/EPR-2021.csv
+
+- id: social_progress
+  name: Social Progress Index
+  dimension: 10 Inequality
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://www.socialprogress.org/static/2025-Social-Progress-Index-Dataset.xlsx
+        - https://www.socialprogress.org/static/2024-Social-Progress-Index-Dataset.xlsx
+
+- id: wef_gender_gap
+  name: WEF Global Gender Gap Report
+  dimension: 10 Inequality
+  method: manual
+  licence: WEF terms
+  access: free
+  reason: Published as PDF/interactive only; no data file. Gender Inequality Index (UNDP) is in undp_hdr.
+  signup_url: https://www.weforum.org/publications/global-gender-gap-report-2025/
+
+- id: wbl
+  name: World Bank Women, Business and the Law
+  dimension: 10 Inequality
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://wbl.worldbank.org/content/dam/sites/wbl/documents/2024/WBL-1971-2024-Dataset.xlsx
+        - https://databank.worldbank.org/data/download/WBL_CSV.zip
+
+# ---------------------------------------------------------------- 11. Technology & innovation
+- id: wipo_gii
+  name: WIPO Global Innovation Index
+  dimension: 11 Technology
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://www.wipo.int/edocs/pubdocs/en/wipo-pub-2000-2025-data.xlsx
+        - https://www.wipo.int/web-publications/global-innovation-index-2025/assets/data/GII-2025-results.xlsx
+
+- id: wipo_patents
+  name: WIPO IP statistics (patents)
+  dimension: 11 Technology
+  method: manual
+  licence: free
+  access: free
+  reason: IP Statistics Data Center is query-based (no stable bulk URL). Resident patent applications are in WDI (IP.PAT.RESD).
+  signup_url: https://www3.wipo.int/ipstats/
+
+- id: oecd_msti
+  name: OECD Main Science and Technology Indicators
+  dimension: 11 Technology
+  method: http
+  licence: OECD terms (free)
+  access: free
+  files:
+    - urls:
+        - https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,/all?format=csvfilewithlabels
+      name: oecd_msti.csv
+
+- id: itu
+  name: ITU ICT indicators
+  dimension: 11 Technology
+  method: http
+  licence: free (ITU terms)
+  access: free
+  notes: Internet users / broadband also in WDI.
+  files:
+    - urls:
+        - https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2025/ITU_regional_global_Key_ICT_indicator_aggregates_Nov_2025.xlsx
+        - https://www.itu.int/en/ITU-D/Statistics/Documents/statistics/2024/Individuals_Internet_2000-2023.xlsx
+
+- id: oxford_ai_readiness
+  name: Oxford Insights Government AI Readiness Index
+  dimension: 11 Technology
+  method: manual
+  licence: free (cite)
+  access: free
+  reason: Published as PDF with data behind a download form; check site for current file.
+  signup_url: https://oxfordinsights.com/ai-readiness/ai-readiness-index/
+
+- id: stanford_ai_index
+  name: Stanford AI Index
+  dimension: 11 Technology
+  method: manual
+  licence: CC BY-ND 4.0
+  access: free
+  reason: Public data shared as a Google Drive folder of chart CSVs; no stable bulk URL.
+  signup_url: https://aiindex.stanford.edu/report/
+
+- id: openalex
+  name: OpenAlex scientific output by country
+  dimension: 11 Technology
+  method: api
+  handler: openalex
+  licence: CC0
+  access: free
+  year_from: 1990
+  year_to: 2025
+
+- id: scimago
+  name: Scimago country rankings
+  dimension: 11 Technology
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://www.scimagojr.com/countryrank.php?out=xls
+      name: scimago_countryrank.xlsx
+
+# ---------------------------------------------------------------- 12. Economic structure
+- id: atlas_eci
+  name: Harvard Growth Lab Atlas of Economic Complexity (ECI rankings)
+  dimension: 12 Structure
+  method: dataverse
+  doi: doi:10.7910/DVN/XTAQMC
+  licence: CC BY 4.0
+  access: free
+
+- id: baci
+  name: CEPII BACI bilateral trade (HS92)
+  dimension: 12 Structure
+  method: http
+  licence: Etalab 2.0 (free)
+  access: free
+  large: true
+  reason: ~2-8 GB zip; run with --include-large when trade networks are needed.
+  files:
+    - urls:
+        - https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS92_V202601.zip
+        - https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS92_V202501.zip
+
+- id: un_comtrade
+  name: UN Comtrade
+  dimension: 12 Structure
+  method: manual
+  licence: free tier with API key
+  access: free-registration
+  reason: Bulk/API needs a free Comtrade account and subscription key; BACI is the cleaned version.
+  signup_url: https://comtradeplus.un.org/
+
+- id: oec
+  name: Observatory of Economic Complexity
+  dimension: 12 Structure
+  method: manual
+  licence: proprietary API
+  access: paid
+  reason: Bulk/API access is a paid OEC Pro plan; Atlas + BACI cover the same ground.
+  signup_url: https://oec.world/en/pro
+
+- id: unido_cip
+  name: UNIDO Competitive Industrial Performance
+  dimension: 12 Structure
+  method: http
+  licence: free (UNIDO terms)
+  access: free
+  files:
+    - urls:
+        - https://stat.unido.org/portal/storage/file/publications/cip/CIP_2024_Dataset.xlsx
+        - https://stat.unido.org/portal/storage/file/publications/cip/CIP_2023_Dataset.xlsx
+
+- id: ilostat
+  name: ILOSTAT employment by sector and labour indicators
+  dimension: 12 Structure
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A&format=.csv.gz
+      name: EMP_TEMP_SEX_ECO_NB_A.csv.gz
+    - urls:
+        - https://rplumber.ilo.org/data/indicator/?id=UNE_DEAP_SEX_AGE_RT_A&format=.csv.gz
+      name: UNE_DEAP_SEX_AGE_RT_A.csv.gz
+    - urls:
+        - https://rplumber.ilo.org/data/indicator/?id=EAP_DWAP_SEX_AGE_RT_A&format=.csv.gz
+      name: EAP_DWAP_SEX_AGE_RT_A.csv.gz
+
+- id: wb_resource_rents
+  name: Natural-resource rents
+  dimension: 12 Structure / 13 Energy
+  method: covered_by
+  covered_by: wdi
+  licence: CC BY 4.0
+  access: free
+  notes: NY.GDP.TOTL.RT.ZS and component series.
+
+# ---------------------------------------------------------------- 13. Energy & resources
+- id: ei_stat_review
+  name: Energy Institute Statistical Review of World Energy
+  dimension: 13 Energy
+  method: http
+  licence: free (cite; EI terms)
+  access: free
+  notes: OWID energy dataset (owid_core) also republishes it in tidy form.
+  files:
+    - urls:
+        - https://www.energyinst.org/__data/assets/file/0003/1716600/EI-Stats-Review-ALL-data.xlsx
+        - https://www.energyinst.org/__data/assets/excel_doc/0007/1656214/EI-Stats-Review-All-Data.xlsx
+
+- id: iea
+  name: IEA World Energy Balances
+  dimension: 13 Energy
+  method: manual
+  licence: proprietary
+  access: paid
+  reason: Full balances are paid; EI Statistical Review, EIA and Ember cover most needs for free.
+  signup_url: https://www.iea.org/data-and-statistics/data-product/world-energy-balances
+
+- id: eia_intl
+  name: US EIA International Energy Data (bulk)
+  dimension: 13 Energy
+  method: http
+  licence: public domain
+  access: free
+  files:
+    - urls:
+        - https://api.eia.gov/bulk/INTL.zip
+
+- id: ember
+  name: Ember yearly electricity data
+  dimension: 13 Energy
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv
+
+- id: usgs_mcs
+  name: USGS Mineral Commodity Summaries
+  dimension: 13 Energy
+  method: http
+  licence: public domain
+  access: free
+  files:
+    - urls:
+        - https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf
+        - https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf
+
+- id: aquastat
+  name: FAO AQUASTAT
+  dimension: 13 Energy
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://bulks-faostat.fao.org/production/AQUASTAT_E_All_Data_(Normalized).zip
+        - https://data.apps.fao.org/aquastat/static/downloads/aquastat_bulk.csv
+
+- id: aqueduct
+  name: WRI Aqueduct 4.0 country water risk rankings
+  dimension: 13 Energy / 14 Climate
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://files.wri.org/aqueduct/aqueduct-4-0-country-rankings.zip
+        - https://files.wri.org/d8/s3fs-public/2023-08/aqueduct-4-0-country-rankings.zip
+
+# ---------------------------------------------------------------- 14. Climate & environment
+- id: nd_gain
+  name: ND-GAIN Country Index
+  dimension: 14 Climate
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://gain.nd.edu/assets/581554/nd_gain_countryindex_2025.zip
+        - https://gain.nd.edu/assets/522870/nd_gain_countryindex_2023data.zip
+        - https://gain.nd.edu/assets/437409/resources_2023_19_01_15h59.zip
+
+- id: wb_cckp
+  name: World Bank Climate Change Knowledge Portal (CMIP6 country aggregates)
+  dimension: 14 Climate
+  method: http
+  licence: CC BY 4.0
+  access: free
+  notes: Country-mean annual temperature anomaly, SSP2-4.5 median. Extend with more variables/scenarios as needed.
+  files:
+    - urls:
+        - https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tas_climatology_annual_2040-2059_median_ssp245_ensemble_all_mean/all_countries?_format=json
+      name: cckp_tas_2040-2059_ssp245.json
+
+- id: cmip6
+  name: CMIP6 downscaled projections (gridded)
+  dimension: 14 Climate
+  method: manual
+  licence: CC BY 4.0
+  access: free
+  reason: Terabyte-scale gridded data; use CCKP country aggregates (wb_cckp) instead.
+
+- id: emdat
+  name: EM-DAT disaster database
+  dimension: 14 Climate
+  method: manual
+  licence: free non-commercial with account
+  access: free-registration
+  reason: Download needs an EM-DAT account (institutional/non-commercial use).
+  signup_url: https://public.emdat.be/register
+
+- id: inform
+  name: INFORM Risk Index (EU JRC)
+  dimension: 14 Climate
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2026/INFORM_Risk_2026_v071.xlsx
+        - https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/2025/INFORM_Risk_2025_v069.xlsx
+    - urls:
+        - https://drmkc.jrc.ec.europa.eu/inform-index/Portals/0/InfoRM/INFORM_Trend_2016_2025_v069_ALL.xlsx
+      optional: true
+
+- id: yale_epi
+  name: Yale Environmental Performance Index
+  dimension: 14 Climate
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://epi.yale.edu/downloads/epi2024results.csv
+        - https://epi.yale.edu/downloads/2024epi_results.csv
+
+- id: climate_action_tracker
+  name: Climate Action Tracker ratings
+  dimension: 14 Climate
+  method: manual
+  licence: CC BY-NC 4.0
+  access: free
+  reason: Ratings for ~40 countries on country pages; no bulk file. Small enough to transcribe or scrape later.
+  signup_url: https://climateactiontracker.org/countries/
+
+- id: climate_watch
+  name: Climate Watch (WRI) historical emissions
+  dimension: 14 Climate
+  method: api
+  handler: climatewatch
+  licence: CC BY 4.0
+  access: free
+
+# ---------------------------------------------------------------- 15. Food & agriculture
+- id: faostat
+  name: FAOSTAT (food balances, production, prices, food security, trade)
+  dimension: 15 Food
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip
+    - urls:
+        - https://bulks-faostat.fao.org/production/Food_Security_Data_E_All_Data_(Normalized).zip
+    - urls:
+        - https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip
+    - urls:
+        - https://bulks-faostat.fao.org/production/Prices_E_All_Data_(Normalized).zip
+      optional: true
+    - urls:
+        - https://bulks-faostat.fao.org/production/ConsumerPriceIndices_E_All_Data_(Normalized).zip
+      optional: true
+
+- id: ipc
+  name: IPC / Cadre Harmonise acute food insecurity
+  dimension: 15 Food
+  method: manual
+  licence: IPC terms
+  access: free-registration
+  reason: IPC API needs a free key requested from the IPC Global Support Unit.
+  signup_url: https://www.ipcinfo.org/ipc-country-analysis/api/
+
+- id: fews_net
+  name: FEWS NET food security outlooks
+  dimension: 15 Food
+  method: http
+  licence: public domain (US gov)
+  access: free
+  notes: Disrupted by 2025 US funding cuts.
+  files:
+    - urls:
+        - https://fdw.fews.net/api/ipcphase/?format=csv
+      name: fewsnet_ipcphase.csv
+
+- id: gfsi
+  name: Global Food Security Index (Economist Impact)
+  dimension: 15 Food
+  method: manual
+  licence: free with registration
+  access: free-registration
+  reason: Model download needs an Economist Impact registration; last edition 2022.
+  signup_url: https://impact.economist.com/sustainability/project/food-security-index/
+
+# ---------------------------------------------------------------- 16. Geopolitics
+- id: un_votes
+  name: UN General Assembly voting data and ideal points (Voeten)
+  dimension: 16 Geopolitics
+  method: dataverse
+  doi: doi:10.7910/DVN/LEJUQZ
+  licence: CC0 / cite
+  access: free
+
+- id: atop
+  name: ATOP alliances
+  dimension: 16 Geopolitics
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - http://www.atopdata.org/uploads/6/9/1/3/69134503/atop_5.1__.csv_.zip
+        - http://www.atopdata.org/uploads/6/9/1/3/69134503/atop_5.1__.zip
+
+- id: cow_alliances
+  name: Correlates of War formal alliances
+  dimension: 16 Geopolitics
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - https://correlatesofwar.org/wp-content/uploads/version4.1_csv.zip
+
+- id: cow_nmc
+  name: Correlates of War National Material Capabilities (CINC)
+  dimension: 16 Geopolitics
+  method: http
+  licence: cite
+  access: free
+  files:
+    - urls:
+        - https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip
+        - https://correlatesofwar.org/wp-content/uploads/NMC-60-wsupplementary.zip
+
+- id: lowy_power
+  name: Lowy Institute Asia Power Index
+  dimension: 16 Geopolitics
+  method: manual
+  licence: Lowy terms
+  access: free
+  reason: Data download from the interactive site (27 countries); no stable bulk URL.
+  signup_url: https://power.lowyinstitute.org/downloads/
+
+- id: global_firepower
+  name: Global Firepower
+  dimension: 16 Geopolitics
+  method: manual
+  licence: proprietary website
+  access: free
+  reason: No data download; would require scraping and is low quality. Skipped deliberately.
+
+- id: kof
+  name: KOF Globalisation Index
+  dimension: 16 Geopolitics
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://ethz.ch/content/dam/ethz/special-interest/dual/kof-dam/documents/Globalization/2025/KOFGI_2025_public.xlsx
+        - https://ethz.ch/content/dam/ethz/special-interest/dual/kof-dam/documents/Globalization/2024/KOFGI_2024_public.xlsx
+
+- id: imf_dots_cpis
+  name: IMF Direction of Trade (DOTS/IMTS) and CPIS
+  dimension: 16 Geopolitics
+  method: http
+  licence: free (IMF terms)
+  access: free
+  files:
+    - urls:
+        - https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/IMTS/+/*?format=csv
+      name: imf_imts.csv
+    - urls:
+        - https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/PIP/+/*?format=csv
+      name: imf_cpis_pip.csv
+      optional: true
+
+- id: aiddata_china
+  name: AidData Global Chinese Development Finance 3.0
+  dimension: 16 Geopolitics
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://docs.aiddata.org/ad4/datasets/AidDatas_Global_Chinese_Development_Finance_Dataset_Version_3_0.zip
+
+- id: gsdb
+  name: Global Sanctions Data Base
+  dimension: 16 Geopolitics
+  method: manual
+  licence: free for research on request
+  access: free-registration
+  reason: Data sent after filling a request form.
+  signup_url: https://www.globalsanctionsdatabase.com/
+
+# ---------------------------------------------------------------- 17. Business environment
+- id: fraser_efw
+  name: Fraser Institute Economic Freedom of the World
+  dimension: 17 Business
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://www.fraserinstitute.org/sites/default/files/2025-09/efw-2025-master-index-data-for-researchers-iso.xlsx
+        - https://www.fraserinstitute.org/sites/default/files/2024-09/efw-2024-master-index-data-for-researchers-iso.xlsx
+
+- id: heritage
+  name: Heritage Index of Economic Freedom
+  dimension: 17 Business
+  method: http
+  licence: free (cite)
+  access: free
+  files:
+    - urls:
+        - https://static.heritage.org/index/data/2026/2026_indexofeconomicfreedom_data.xlsx
+        - https://static.heritage.org/index/data/2025/2025_indexofeconomicfreedom_data.xlsx
+
+- id: b_ready
+  name: World Bank B-READY
+  dimension: 17 Business
+  method: http
+  licence: CC BY 4.0
+  access: free
+  files:
+    - urls:
+        - https://www.worldbank.org/content/dam/doingBusiness/b-ready/B-READY-2025-Data.xlsx
+        - https://www.worldbank.org/content/dam/doingBusiness/b-ready/B-READY-2024-Data.xlsx
+
+- id: wto_tariffs
+  name: WTO tariff data
+  dimension: 17 Business
+  method: manual
+  licence: WTO terms
+  access: free-registration
+  reason: WTO Timeseries API needs a free subscription key. Applied tariff rates are also in WDI (TM.TAX.MRCH.*).
+  signup_url: https://apiportal.wto.org/

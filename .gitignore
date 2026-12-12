@@ -1,0 +1,7 @@
+# Raw downloaded datasets live here; reproduce with scripts/download/fetch.py
+data/raw/
+data/tmp/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
