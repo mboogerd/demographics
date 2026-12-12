@@ -28,6 +28,7 @@ uv venv explore/.venv && uv pip install --python explore/.venv/bin/python -r exp
 
 explore/.venv/bin/python explore/build/to_parquet.py   # raw -> data/parquet/*.parquet   (~30 s)
 explore/.venv/bin/python explore/build/derive.py       # -> data/derived/panel.parquet, data/explore.duckdb
+explore/.venv/bin/python explore/build/relations.py    # relations survey (web/relations/data/jev-v1.js) -> data/derived/relations_*.parquet
 ```
 
 All outputs under `data/` are gitignored; rerun the two scripts to rebuild them.
@@ -51,6 +52,11 @@ explore/.venv/bin/marimo run  explore/marimo/notebook.py     # as a read-only ap
 
 Move the year slider, untick continents, drag a box on the scatter to filter the table below.
 
+`marimo/maps.py` is the map demo: an overview choropleth of a relations metric (Altair);
+**click a country** and the cells below redraw how it rates everyone and how everyone rates it,
+plus tables of its closest ties, most hostile ties and biggest gaps. Then a liberal-democracy
+map with a year slider. Run it with `marimo edit explore/marimo/maps.py`.
+
 ## 3. Altair and Plotly
 
 ```sh
@@ -73,6 +79,11 @@ npm run build        # static site in dist/
 
 `src/data/panel.parquet.sh` is a data loader: Framework runs it at build time and serves its
 output as a file. The page queries it with `sql` blocks (DuckDB-WASM) and draws with Plot.
+The **Maps** page (`src/maps.md`) has the same two maps as the marimo demo: hover a country to
+preview, click to lock it.
+
+Both map demos use `explore/shared/countries-110m.json`: the world-atlas 110m TopoJSON
+(Natural Earth, ISC licence) with an `iso3` property added via country_converter.
 
 ## 5. Evidence
 
