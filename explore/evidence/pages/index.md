@@ -10,7 +10,7 @@ extract in the browser.
 select year, income_group, avg(libdem) as libdem, count(*) as countries
 from demographics.panel
 where income_group is not null and libdem is not null
-group by all
+group by year, income_group
 order by year, case income_group when 'Low' then 1 when 'Middle' then 2 else 3 end
 ```
 
@@ -25,7 +25,7 @@ order by year, case income_group when 'Low' then 1 when 'Middle' then 2 else 3 e
   xFmt="0"
 />
 
-<Slider title="Year" name="year" min=1990 max=2025 step=1 defaultValue=2024 />
+<Slider title="Year" name="year" min=1990 max=2025 step=1 defaultValue=2024 fmt=id />
 
 ```sql points
 select name, regime, gdp_pc_ppp, libdem, population
