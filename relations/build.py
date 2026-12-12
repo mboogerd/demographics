@@ -18,7 +18,11 @@ import json
 import sys
 from pathlib import Path
 
+import warnings
+
 import numpy as np
+
+warnings.filterwarnings("ignore", category=RuntimeWarning)  # empty slices in partial runs
 
 sys.path.insert(0, str(Path(__file__).parent))
 from prompt import DIMENSIONS  # noqa: E402
@@ -42,6 +46,17 @@ def load_countries():
         return list(csv.DictReader(f))
 
 
+def composite(f, d, a, e):
+    """Robustness from atomic scores (all 0-1, 0.5 = neutral).
+
+    Warmth and reliability set the direction; embeddedness sets how much of
+    that deviation from neutral counts as robust. A warm but shallow tie is
+    pulled halfway back toward 0.5; a deeply rooted one keeps its full value.
+    """
+    base = 0.4 * f + 0.4 * d + 0.2 * a
+    return 0.5 + (base - 0.5) * (0.5 + 0.5 * e)
+
+
 def load_run(run: str, countries):
     idx = {c["iso3"]: i for i, c in enumerate(countries)}
     n = len(countries)
@@ -54,9 +69,16 @@ def load_run(run: str, countries):
         d = json.loads(p.read_text())
         meta = meta or {k: d.get(k) for k in ("model", "effort", "prompt_version", "created", "demo")}
         j = idx[d["target"]]
+        unit = d.get("scale") == "unit"  # Jev runs: f, d, a, e already on 0-1; r and c derived
         for row in d["ratings"]:
             i = idx.get(row["iso3"])
             if i is None or i == j:
+                continue
+            if unit:
+                row = {**row, "r": composite(row["f"], row["d"], row["a"], row["e"]),
+                       "c": sum(row[f"{k}_conf"] for k in "fdae") / 4}
+                for k in DIMENSIONS:
+                    mats[k][i, j] = row[k]
                 continue
             for k in DIMENSIONS:
                 mats[k][i, j] = row[k] / 100
