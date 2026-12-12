@@ -1,0 +1,115 @@
+# Future prospects index: indicator definitions.
+#
+# Each indicator has
+#   pillar     one of the 14 pillars below
+#   label      plain-language name shown on the site
+#   source     publisher (licence in the sources table of docs/prospects-method.md)
+#   dir        +1 if higher is better, -1 if lower is better
+#   transform  none | log | log1p (applied before goalposts; negatives clipped to 0 for log/log1p)
+#   proj       official: the source publishes a projection (kind=proj in the long table);
+#              trend: extrapolate the last 10 years with a damped trend;
+#              none: assume today's value holds
+#   group      optional: indicators with the same group are averaged first, so one concept counts once
+#   band       optional [lo, hi]: score the distance outside this healthy band instead of the raw value
+#   cap        optional [lo, hi]: clip the raw value before transforming (e.g. emigration only)
+#   no_impute  optional: a missing value means "not applicable" (e.g. external debt service is only
+#              reported for low and middle-income countries); the pillar averages the other indicators
+#   exempt     optional: a country list (below) for which the indicator does not apply
+#
+# Pillar weights start equal within Survivability and within Flourishing.
+
+exempt_lists:
+  # Issuers of the main reserve currencies hold few FX reserves by design.
+  reserve_currency: [USA, JPN, GBR, CHE, AUT, BEL, BGR, HRV, CYP, EST, FIN, FRA, DEU, GRC, IRL, ITA, LVA, LTU, LUX, MLT, NLD, PRT, SVK, SVN, ESP]
+
+pillars:
+  S1: {score: S, label: Peace and security}
+  S2: {score: S, label: Political stability}
+  S3: {score: S, label: State capacity}
+  S4: {score: S, label: Macro-fiscal resilience}
+  S5: {score: S, label: Food, water and energy security}
+  S6: {score: S, label: Climate and hazard exposure}
+  S7: {score: S, label: Demographic sustainability}
+  F1: {score: F, label: Health and longevity}
+  F2: {score: F, label: Knowledge and skills}
+  F3: {score: F, label: Prosperity and growth potential}
+  F4: {score: F, label: Freedom and rule of law}
+  F5: {score: F, label: Wellbeing and fairness}
+  F6: {score: F, label: Innovation and connectivity}
+  F7: {score: F, label: Environment and liveability}
+
+indicators:
+  # --- S1 Peace and security
+  conflict_deaths:        {pillar: S1, dir: -1, transform: log1p, proj: none, source: UCDP, label: "Deaths in organised violence per 100k (5-year mean)"}
+  views_forecast:         {pillar: S1, dir: -1, transform: log1p, proj: official, source: ViEWS, label: "Forecast conflict deaths per 100k, next 3 years"}
+  gpi_neighbours:         {pillar: S1, dir: -1, transform: none, proj: none, source: Global Peace Index, label: "Relations with neighbouring countries"}
+  # --- S2 Political stability
+  wgi_political_stability: {pillar: S2, dir: 1, transform: none, proj: trend, source: World Bank WGI, label: "Political stability and absence of violence"}
+  coups_15y:              {pillar: S2, dir: -1, transform: log1p, proj: none, source: Powell & Thyne, label: "Coup attempts in the last 15 years"}
+  autocratisation_episode: {pillar: S2, dir: -1, transform: none, proj: none, source: V-Dem ERT, label: "Ongoing autocratisation episode"}
+  excluded_population:    {pillar: S2, dir: -1, transform: none, proj: none, source: ETH EPR, label: "Population share in politically excluded ethnic groups"}
+  regime_consolidation:   {pillar: S2, dir: 1, transform: none, proj: none, source: V-Dem, label: "Regime consolidation (distance from the unstable middle)"}
+  # --- S3 State capacity
+  wgi_gov_effectiveness:  {pillar: S3, dir: 1, transform: none, proj: trend, source: World Bank WGI, label: "Government effectiveness"}
+  tax_revenue:            {pillar: S3, dir: 1, transform: none, proj: none, cap: [0, 40], source: World Bank WDI, label: "Tax revenue, % of GDP"}
+  statistical_performance: {pillar: S3, dir: 1, transform: none, proj: none, source: World Bank SPI, label: "Statistical performance"}
+  inform_lack_coping:     {pillar: S3, dir: -1, transform: none, proj: none, source: INFORM (EU JRC), label: "Lack of coping capacity"}
+  # --- S4 Macro-fiscal resilience
+  gov_debt:               {pillar: S4, dir: -1, transform: none, proj: official, source: IMF WEO, label: "Government debt, % of GDP (2031 forecast as projection)"}
+  interest_pct_revenue:   {pillar: S4, dir: -1, transform: log1p, proj: none, source: World Bank WDI, label: "Interest payments, % of revenue"}
+  ext_debt_service:       {pillar: S4, dir: -1, transform: log1p, proj: none, no_impute: true, source: World Bank IDS/WDI, label: "External debt service, % of exports"}
+  reserves_months:        {pillar: S4, dir: 1, transform: log1p, proj: none, exempt: reserve_currency, source: World Bank WDI, label: "Reserves in months of imports"}
+  inflation_5y:           {pillar: S4, dir: -1, transform: log1p, proj: none, source: IMF WEO, label: "Inflation, 5-year median"}
+  # --- S5 Food, water and energy security
+  undernourishment:       {pillar: S5, dir: -1, transform: log, proj: trend, source: FAO via WDI, label: "Prevalence of undernourishment"}
+  severe_food_insecurity: {pillar: S5, dir: -1, transform: log1p, proj: none, source: FAOSTAT, label: "Severe food insecurity"}
+  cereal_import_dependency: {pillar: S5, dir: -1, transform: none, proj: none, cap: [0, 100], source: FAOSTAT, label: "Cereal import dependency"}
+  water_stress:           {pillar: S5, dir: -1, transform: none, proj: official, source: WRI Aqueduct, label: "Baseline water stress (2050 business-as-usual as projection)"}
+  energy_imports:         {pillar: S5, dir: -1, transform: none, proj: none, cap: [0, 100], source: World Bank WDI, label: "Net energy imports, % of use"}
+  fossil_rents:           {pillar: S5, dir: -1, transform: log1p, proj: none, source: World Bank WDI, label: "Fossil fuel rents, % of GDP (transition risk)"}
+  # --- S6 Climate and hazard exposure
+  ndgain_vulnerability:   {pillar: S6, dir: -1, transform: none, proj: trend, source: ND-GAIN, label: "Climate vulnerability"}
+  ndgain_readiness:       {pillar: S6, dir: 1, transform: none, proj: trend, source: ND-GAIN, label: "Adaptation readiness"}
+  inform_natural_hazard:  {pillar: S6, dir: -1, transform: none, proj: none, source: INFORM (EU JRC), label: "Natural hazard exposure"}
+  heat_2050:              {pillar: S6, dir: -1, transform: none, proj: official, band: [-50, 13], source: World Bank CCKP, label: "Mean temperature 2040-59 above 13 °C (SSP2-4.5)"}
+  # --- S7 Demographic sustainability
+  old_age_dependency:     {pillar: S7, dir: -1, transform: none, proj: official, source: UN WPP 2024, label: "Old-age dependency (65+ per 100 aged 15-64; 2050 as projection)"}
+  pop_change:             {pillar: S7, dir: -1, transform: none, proj: official, band: [-0.3, 1.2], source: UN WPP 2024, label: "Population growth outside -0.3 to 1.2 %/yr (2025-2050 as projection)"}
+  youth_bulge:            {pillar: S7, dir: -1, transform: none, proj: official, source: UN WPP 2024, label: "Youth bulge (15-24 share of 15-64; 2035 as projection)"}
+  net_migration:          {pillar: S7, dir: 1, transform: none, proj: none, cap: [-20, 0], source: UN WPP 2024, label: "Net emigration per 1,000 (10-year mean)"}
+  # --- F1 Health and longevity
+  life_expectancy:        {pillar: F1, dir: 1, transform: none, proj: official, source: UN WPP 2024, label: "Life expectancy (2050 as projection)"}
+  healthy_life_expectancy: {pillar: F1, dir: 1, transform: none, proj: trend, source: WHO GHO, label: "Healthy life expectancy"}
+  under5_mortality:       {pillar: F1, dir: -1, transform: log, proj: trend, source: UN IGME, label: "Under-5 mortality per 1,000"}
+  uhc_coverage:           {pillar: F1, dir: 1, transform: none, proj: trend, source: WHO GHO, label: "Universal health coverage index"}
+  # --- F2 Knowledge and skills
+  learning_outcomes:      {pillar: F2, dir: 1, transform: none, proj: none, source: World Bank HCI, label: "Harmonised learning outcomes"}
+  mean_years_schooling:   {pillar: F2, dir: 1, transform: none, proj: official, source: UNDP HDR / Wittgenstein Centre, label: "Mean years of schooling (2050 SSP2 as projection)"}
+  human_capital_index:    {pillar: F2, dir: 1, transform: none, proj: none, source: World Bank HCI, label: "Human Capital Index"}
+  # --- F3 Prosperity and growth potential
+  gdp_pc_ppp:             {pillar: F3, dir: 1, transform: log, proj: trend, source: World Bank WDI, label: "GDP per capita, PPP"}
+  imf_growth_forecast:    {pillar: F3, dir: 1, transform: none, proj: official, cap: [-5, 10], source: IMF WEO, label: "Real GDP growth (trailing 5 years; 2026-31 forecast as projection)"}
+  economic_complexity:    {pillar: F3, dir: 1, transform: none, proj: none, source: Harvard Growth Lab, label: "Economic Complexity Index"}
+  atlas_growth_projection: {pillar: F3, dir: 1, transform: none, proj: none, source: Harvard Growth Lab, label: "Growth Lab 10-year growth projection"}
+  industrial_competitiveness: {pillar: F3, dir: 1, transform: log, proj: none, source: UNIDO CIP, label: "Competitive industrial performance"}
+  # --- F4 Freedom and rule of law
+  vdem_libdem:            {pillar: F4, dir: 1, transform: none, proj: trend, source: V-Dem v16, label: "Liberal democracy"}
+  wgi_rule_of_law:        {pillar: F4, dir: 1, transform: none, proj: none, group: rule_of_law, source: World Bank WGI, label: "Rule of law (WGI)"}
+  wjp_rule_of_law:        {pillar: F4, dir: 1, transform: none, proj: none, group: rule_of_law, source: World Justice Project, label: "Rule of law (WJP)"}
+  wgi_control_corruption: {pillar: F4, dir: 1, transform: none, proj: none, group: corruption, source: World Bank WGI, label: "Control of corruption (WGI)"}
+  vdem_corruption:        {pillar: F4, dir: -1, transform: none, proj: none, group: corruption, source: V-Dem v16, label: "Political corruption (V-Dem)"}
+  economic_freedom:       {pillar: F4, dir: 1, transform: none, proj: none, source: Fraser Institute, label: "Economic freedom"}
+  # --- F5 Wellbeing and fairness
+  life_evaluation:        {pillar: F5, dir: 1, transform: none, proj: trend, source: World Happiness Report, label: "Life evaluation (0-10)"}
+  income_inequality:      {pillar: F5, dir: -1, transform: none, proj: none, source: SWIID, label: "Income inequality (Gini, disposable income)"}
+  gender_inequality:      {pillar: F5, dir: -1, transform: none, proj: trend, source: UNDP HDR, label: "Gender Inequality Index"}
+  women_legal_rights:     {pillar: F5, dir: 1, transform: none, proj: none, source: World Bank WBL, label: "Women, Business and the Law index"}
+  # --- F6 Innovation and connectivity
+  innovation_index:       {pillar: F6, dir: 1, transform: none, proj: none, source: WIPO GII, label: "Global Innovation Index"}
+  ict_development:        {pillar: F6, dir: 1, transform: none, proj: none, source: ITU, label: "ICT Development Index"}
+  rd_spending:            {pillar: F6, dir: 1, transform: log1p, proj: none, source: UNESCO UIS via WDI, label: "R&D spending, % of GDP"}
+  papers_per_capita:      {pillar: F6, dir: 1, transform: log1p, proj: trend, source: OpenAlex, label: "Scientific papers per million people"}
+  # --- F7 Environment and liveability
+  environmental_performance: {pillar: F7, dir: 1, transform: none, proj: none, source: Yale EPI, label: "Environmental Performance Index"}
+  pm25:                   {pillar: F7, dir: -1, transform: log, proj: trend, source: World Bank WDI, label: "PM2.5 air pollution exposure"}
+  low_carbon_electricity: {pillar: F7, dir: 1, transform: none, proj: trend, source: Our World in Data / Energy Institute, label: "Low-carbon share of electricity"}

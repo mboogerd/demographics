@@ -1,0 +1,578 @@
+{
+ "as_of": "2026-12-12",
+ "reference_year": 2025,
+ "horizon_year": 2050,
+ "licence": "CC BY-NC-SA 4.0",
+ "pillars": {
+  "S1": {
+   "score": "S",
+   "label": "Peace and security"
+  },
+  "S2": {
+   "score": "S",
+   "label": "Political stability"
+  },
+  "S3": {
+   "score": "S",
+   "label": "State capacity"
+  },
+  "S4": {
+   "score": "S",
+   "label": "Macro-fiscal resilience"
+  },
+  "S5": {
+   "score": "S",
+   "label": "Food",
+   "water and energy security": null
+  },
+  "S6": {
+   "score": "S",
+   "label": "Climate and hazard exposure"
+  },
+  "S7": {
+   "score": "S",
+   "label": "Demographic sustainability"
+  },
+  "F1": {
+   "score": "F",
+   "label": "Health and longevity"
+  },
+  "F2": {
+   "score": "F",
+   "label": "Knowledge and skills"
+  },
+  "F3": {
+   "score": "F",
+   "label": "Prosperity and growth potential"
+  },
+  "F4": {
+   "score": "F",
+   "label": "Freedom and rule of law"
+  },
+  "F5": {
+   "score": "F",
+   "label": "Wellbeing and fairness"
+  },
+  "F6": {
+   "score": "F",
+   "label": "Innovation and connectivity"
+  },
+  "F7": {
+   "score": "F",
+   "label": "Environment and liveability"
+  }
+ },
+ "indicators": {
+  "conflict_deaths": {
+   "pillar": "S1",
+   "label": "Deaths in organised violence per 100k (5-year mean)",
+   "source": "UCDP",
+   "dir": -1,
+   "proj": "none"
+  },
+  "views_forecast": {
+   "pillar": "S1",
+   "label": "Forecast conflict deaths per 100k, next 3 years",
+   "source": "ViEWS",
+   "dir": -1,
+   "proj": "official"
+  },
+  "gpi_neighbours": {
+   "pillar": "S1",
+   "label": "Relations with neighbouring countries",
+   "source": "Global Peace Index",
+   "dir": -1,
+   "proj": "none"
+  },
+  "wgi_political_stability": {
+   "pillar": "S2",
+   "label": "Political stability and absence of violence",
+   "source": "World Bank WGI",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "coups_15y": {
+   "pillar": "S2",
+   "label": "Coup attempts in the last 15 years",
+   "source": "Powell & Thyne",
+   "dir": -1,
+   "proj": "none"
+  },
+  "autocratisation_episode": {
+   "pillar": "S2",
+   "label": "Ongoing autocratisation episode",
+   "source": "V-Dem ERT",
+   "dir": -1,
+   "proj": "none"
+  },
+  "excluded_population": {
+   "pillar": "S2",
+   "label": "Population share in politically excluded ethnic groups",
+   "source": "ETH EPR",
+   "dir": -1,
+   "proj": "none"
+  },
+  "regime_consolidation": {
+   "pillar": "S2",
+   "label": "Regime consolidation (distance from the unstable middle)",
+   "source": "V-Dem",
+   "dir": 1,
+   "proj": "none"
+  },
+  "wgi_gov_effectiveness": {
+   "pillar": "S3",
+   "label": "Government effectiveness",
+   "source": "World Bank WGI",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "tax_revenue": {
+   "pillar": "S3",
+   "label": "Tax revenue, % of GDP",
+   "source": "World Bank WDI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "statistical_performance": {
+   "pillar": "S3",
+   "label": "Statistical performance",
+   "source": "World Bank SPI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "inform_lack_coping": {
+   "pillar": "S3",
+   "label": "Lack of coping capacity",
+   "source": "INFORM (EU JRC)",
+   "dir": -1,
+   "proj": "none"
+  },
+  "gov_debt": {
+   "pillar": "S4",
+   "label": "Government debt, % of GDP (2031 forecast as projection)",
+   "source": "IMF WEO",
+   "dir": -1,
+   "proj": "official"
+  },
+  "interest_pct_revenue": {
+   "pillar": "S4",
+   "label": "Interest payments, % of revenue",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "ext_debt_service": {
+   "pillar": "S4",
+   "label": "External debt service, % of exports",
+   "source": "World Bank IDS/WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "reserves_months": {
+   "pillar": "S4",
+   "label": "Reserves in months of imports",
+   "source": "World Bank WDI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "inflation_5y": {
+   "pillar": "S4",
+   "label": "Inflation, 5-year median",
+   "source": "IMF WEO",
+   "dir": -1,
+   "proj": "none"
+  },
+  "undernourishment": {
+   "pillar": "S5",
+   "label": "Prevalence of undernourishment",
+   "source": "FAO via WDI",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "severe_food_insecurity": {
+   "pillar": "S5",
+   "label": "Severe food insecurity",
+   "source": "FAOSTAT",
+   "dir": -1,
+   "proj": "none"
+  },
+  "cereal_import_dependency": {
+   "pillar": "S5",
+   "label": "Cereal import dependency",
+   "source": "FAOSTAT",
+   "dir": -1,
+   "proj": "none"
+  },
+  "water_stress": {
+   "pillar": "S5",
+   "label": "Baseline water stress (2050 business-as-usual as projection)",
+   "source": "WRI Aqueduct",
+   "dir": -1,
+   "proj": "official"
+  },
+  "energy_imports": {
+   "pillar": "S5",
+   "label": "Net energy imports, % of use",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "fossil_rents": {
+   "pillar": "S5",
+   "label": "Fossil fuel rents, % of GDP (transition risk)",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "none"
+  },
+  "ndgain_vulnerability": {
+   "pillar": "S6",
+   "label": "Climate vulnerability",
+   "source": "ND-GAIN",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "ndgain_readiness": {
+   "pillar": "S6",
+   "label": "Adaptation readiness",
+   "source": "ND-GAIN",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "inform_natural_hazard": {
+   "pillar": "S6",
+   "label": "Natural hazard exposure",
+   "source": "INFORM (EU JRC)",
+   "dir": -1,
+   "proj": "none"
+  },
+  "heat_2050": {
+   "pillar": "S6",
+   "label": "Mean temperature 2040-59 above 13 \u00b0C (SSP2-4.5)",
+   "source": "World Bank CCKP",
+   "dir": -1,
+   "proj": "official"
+  },
+  "old_age_dependency": {
+   "pillar": "S7",
+   "label": "Old-age dependency (65+ per 100 aged 15-64; 2050 as projection)",
+   "source": "UN WPP 2024",
+   "dir": -1,
+   "proj": "official"
+  },
+  "pop_change": {
+   "pillar": "S7",
+   "label": "Population growth outside -0.3 to 1.2 %/yr (2025-2050 as projection)",
+   "source": "UN WPP 2024",
+   "dir": -1,
+   "proj": "official"
+  },
+  "youth_bulge": {
+   "pillar": "S7",
+   "label": "Youth bulge (15-24 share of 15-64; 2035 as projection)",
+   "source": "UN WPP 2024",
+   "dir": -1,
+   "proj": "official"
+  },
+  "net_migration": {
+   "pillar": "S7",
+   "label": "Net emigration per 1,000 (10-year mean)",
+   "source": "UN WPP 2024",
+   "dir": 1,
+   "proj": "none"
+  },
+  "life_expectancy": {
+   "pillar": "F1",
+   "label": "Life expectancy (2050 as projection)",
+   "source": "UN WPP 2024",
+   "dir": 1,
+   "proj": "official"
+  },
+  "healthy_life_expectancy": {
+   "pillar": "F1",
+   "label": "Healthy life expectancy",
+   "source": "WHO GHO",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "under5_mortality": {
+   "pillar": "F1",
+   "label": "Under-5 mortality per 1,000",
+   "source": "UN IGME",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "uhc_coverage": {
+   "pillar": "F1",
+   "label": "Universal health coverage index",
+   "source": "WHO GHO",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "learning_outcomes": {
+   "pillar": "F2",
+   "label": "Harmonised learning outcomes",
+   "source": "World Bank HCI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "mean_years_schooling": {
+   "pillar": "F2",
+   "label": "Mean years of schooling (2050 SSP2 as projection)",
+   "source": "UNDP HDR / Wittgenstein Centre",
+   "dir": 1,
+   "proj": "official"
+  },
+  "human_capital_index": {
+   "pillar": "F2",
+   "label": "Human Capital Index",
+   "source": "World Bank HCI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "gdp_pc_ppp": {
+   "pillar": "F3",
+   "label": "GDP per capita, PPP",
+   "source": "World Bank WDI",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "imf_growth_forecast": {
+   "pillar": "F3",
+   "label": "Real GDP growth (trailing 5 years; 2026-31 forecast as projection)",
+   "source": "IMF WEO",
+   "dir": 1,
+   "proj": "official"
+  },
+  "economic_complexity": {
+   "pillar": "F3",
+   "label": "Economic Complexity Index",
+   "source": "Harvard Growth Lab",
+   "dir": 1,
+   "proj": "none"
+  },
+  "atlas_growth_projection": {
+   "pillar": "F3",
+   "label": "Growth Lab 10-year growth projection",
+   "source": "Harvard Growth Lab",
+   "dir": 1,
+   "proj": "none"
+  },
+  "industrial_competitiveness": {
+   "pillar": "F3",
+   "label": "Competitive industrial performance",
+   "source": "UNIDO CIP",
+   "dir": 1,
+   "proj": "none"
+  },
+  "vdem_libdem": {
+   "pillar": "F4",
+   "label": "Liberal democracy",
+   "source": "V-Dem v16",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "wgi_rule_of_law": {
+   "pillar": "F4",
+   "label": "Rule of law (WGI)",
+   "source": "World Bank WGI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "wjp_rule_of_law": {
+   "pillar": "F4",
+   "label": "Rule of law (WJP)",
+   "source": "World Justice Project",
+   "dir": 1,
+   "proj": "none"
+  },
+  "wgi_control_corruption": {
+   "pillar": "F4",
+   "label": "Control of corruption (WGI)",
+   "source": "World Bank WGI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "vdem_corruption": {
+   "pillar": "F4",
+   "label": "Political corruption (V-Dem)",
+   "source": "V-Dem v16",
+   "dir": -1,
+   "proj": "none"
+  },
+  "economic_freedom": {
+   "pillar": "F4",
+   "label": "Economic freedom",
+   "source": "Fraser Institute",
+   "dir": 1,
+   "proj": "none"
+  },
+  "life_evaluation": {
+   "pillar": "F5",
+   "label": "Life evaluation (0-10)",
+   "source": "World Happiness Report",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "income_inequality": {
+   "pillar": "F5",
+   "label": "Income inequality (Gini, disposable income)",
+   "source": "SWIID",
+   "dir": -1,
+   "proj": "none"
+  },
+  "gender_inequality": {
+   "pillar": "F5",
+   "label": "Gender Inequality Index",
+   "source": "UNDP HDR",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "women_legal_rights": {
+   "pillar": "F5",
+   "label": "Women, Business and the Law index",
+   "source": "World Bank WBL",
+   "dir": 1,
+   "proj": "none"
+  },
+  "innovation_index": {
+   "pillar": "F6",
+   "label": "Global Innovation Index",
+   "source": "WIPO GII",
+   "dir": 1,
+   "proj": "none"
+  },
+  "ict_development": {
+   "pillar": "F6",
+   "label": "ICT Development Index",
+   "source": "ITU",
+   "dir": 1,
+   "proj": "none"
+  },
+  "rd_spending": {
+   "pillar": "F6",
+   "label": "R&D spending, % of GDP",
+   "source": "UNESCO UIS via WDI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "papers_per_capita": {
+   "pillar": "F6",
+   "label": "Scientific papers per million people",
+   "source": "OpenAlex",
+   "dir": 1,
+   "proj": "trend"
+  },
+  "environmental_performance": {
+   "pillar": "F7",
+   "label": "Environmental Performance Index",
+   "source": "Yale EPI",
+   "dir": 1,
+   "proj": "none"
+  },
+  "pm25": {
+   "pillar": "F7",
+   "label": "PM2.5 air pollution exposure",
+   "source": "World Bank WDI",
+   "dir": -1,
+   "proj": "trend"
+  },
+  "low_carbon_electricity": {
+   "pillar": "F7",
+   "label": "Low-carbon share of electricity",
+   "source": "Our World in Data / Energy Institute",
+   "dir": 1,
+   "proj": "trend"
+  }
+ },
+ "weights": {
+  "S1": 1.1578622618846903,
+  "S2": 1.0872135489868462,
+  "S3": 1.1189007850879644,
+  "S4": 0.49529741398665156,
+  "S5": 1.026419446046305,
+  "S6": 1.176557086315543,
+  "S7": 0.9377494576919998,
+  "F1": 1.0,
+  "F2": 1.0,
+  "F3": 1.0,
+  "F4": 1.0,
+  "F5": 1.0,
+  "F6": 1.0,
+  "F7": 1.0
+ },
+ "params": {
+  "level_share": 0.6,
+  "p": -2.0,
+  "pillar_floor": 10,
+  "min_coverage": 0.6
+ },
+ "backtest": {
+  "origins": [
+   2000,
+   2005,
+   2010,
+   2015
+  ],
+  "window_years": 10,
+  "n_country_origins": 714,
+  "event_rate": 0.4173669467787115,
+  "auc": {
+   "S": 0.7805078729994838,
+   "past_events": 0.7582279297883325,
+   "log_gdp_pc": 0.700829152277318,
+   "FP": 0.7826697212183789
+  },
+  "auc_by_event": {
+   "conflict": 0.7857961978905883,
+   "coup": 0.7623812754409769,
+   "autocratisation": 0.590095756133492,
+   "banking_or_currency_crisis": 0.3428486997635934,
+   "high_inflation": 0.7129625933170984,
+   "life_exp_drop": 0.6649758200168209,
+   "income_collapse": 0.7437265917602995
+  },
+  "flourishing": {
+   "rho_F_vs_future_level": 0.9293391040936622,
+   "rho_persistence_vs_future_level": 0.9755144286453582,
+   "partial_rho_F_vs_change": 0.11418504768888399
+  },
+  "out_of_sample": {
+   "past_events": {
+    "auc": 0.7361859512132163,
+    "brier": 0.18142702390950052
+   },
+   "S": {
+    "auc": 0.7788784202374806,
+    "brier": 0.1893073082297799
+   },
+   "past_events+S": {
+    "auc": 0.8257292204439856,
+    "brier": 0.1688083817550521
+   },
+   "log_gdp+past_events": {
+    "auc": 0.7831823809213527,
+    "brier": 0.1808491665857232
+   },
+   "log_gdp+past_events+S": {
+    "auc": 0.8356682087704437,
+    "brier": 0.1651488647501382
+   }
+  }
+ },
+ "not_scored": [
+  "AND",
+  "ERI",
+  "FSM",
+  "LIE",
+  "MCO",
+  "MHL",
+  "NRU",
+  "PLW",
+  "PRK",
+  "SMR",
+  "TUV",
+  "TWN",
+  "VAT",
+  "XKX"
+ ]
+}

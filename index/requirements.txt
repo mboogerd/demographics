@@ -1,0 +1,11 @@
+pandas<3
+pyarrow
+numpy
+scipy
+scikit-learn
+pyyaml
+country_converter
+openpyxl
+xlrd
+pyreadstat
+pyreadr
