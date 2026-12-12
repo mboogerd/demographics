@@ -1,0 +1,21 @@
+# Classic (open-source, npm-based) Evidence. Evidence's new "Studio" CLI uses a
+# different syntax and a hosted service; this demo sticks to the local, no-login version.
+appearance:
+  default: light
+  switcher: true
+
+theme:
+  colorPalettes:
+    default:
+      light: ["#257de0", "#f47230", "#00b894"]
+      dark: ["#338ced", "#e76624", "#00a888"]
+  colorScales:
+    default:
+      light: ["#cce3fd", "#0e3d7e"]
+      dark: ["#cce3fd", "#0e3d7e"]
+
+plugins:
+  components:
+    "@evidence-dev/core-components": {}
+  datasources:
+    "@evidence-dev/duckdb": {}

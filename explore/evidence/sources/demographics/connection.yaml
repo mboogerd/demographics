@@ -1,0 +1,5 @@
+# Points at the DuckDB file written by explore/build/derive.py (path is relative to this folder).
+name: demographics
+type: duckdb
+options:
+  filename: ../../../../data/explore.duckdb
