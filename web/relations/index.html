@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country relations map</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: #ffffff; --missing: #dcdcdc;
+    --focus: #191919; --accent: #2370cd; --banner: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --border: #191919; --missing: #2e2e2e;
+      --focus: #efefef; --accent: #519ced; --banner: #3a3010;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--page); color: var(--ink); }
+  header { padding: 16px 20px 8px; }
+  h1 { font-size: 18px; margin: 0 0 2px; font-weight: 600; }
+  .sub { color: var(--ink-2); margin: 0; }
+  .banner { margin: 8px 20px 0; padding: 8px 12px; border-radius: 6px; background: var(--banner); display: none; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 10px 20px; }
+  .controls label { color: var(--ink-2); font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+  select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--axis);
+           background: var(--surface); color: var(--ink); min-width: 150px; }
+  .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; border: 0; padding: 4px 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; padding: 0 20px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border-radius: 10px; padding: 12px; }
+  #map { width: 100%; height: auto; display: block; }
+  #map path.country { stroke: var(--border); stroke-width: 0.5; cursor: pointer; }
+  #map path.country.focus { stroke: var(--focus); stroke-width: 1.6; }
+  #map path.sphere { fill: none; stroke: var(--grid); }
+  #status { color: var(--ink-2); font-size: 13px; min-height: 20px; margin-bottom: 6px; }
+  #status b { color: var(--ink); }
+  .legend { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 12px; margin-top: 8px; }
+  .legend canvas { width: 240px; height: 10px; border-radius: 2px; }
+  .legend .na { display: inline-block; width: 12px; height: 10px; background: var(--missing); border-radius: 2px; margin-left: 12px; }
+  #desc { color: var(--ink-2); font-size: 12px; margin-top: 4px; }
+  aside h2 { font-size: 14px; margin: 0 0 4px; }
+  aside h3 { font-size: 12px; color: var(--ink-2); font-weight: 500; margin: 12px 0 4px; }
+  aside ol { margin: 0; padding-left: 0; list-style: none; }
+  aside li { display: grid; grid-template-columns: 1fr 44px 60px; gap: 6px; align-items: center;
+             padding: 2px 4px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+  aside li:hover { background: var(--grid); }
+  aside li .v { text-align: right; font-variant-numeric: tabular-nums; }
+  aside li .bar { height: 8px; border-radius: 0 4px 4px 0; }
+  .hint { color: var(--ink-2); font-size: 12px; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink);
+         border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12px;
+         box-shadow: 0 4px 16px rgba(0,0,0,.12); display: none; max-width: 280px; z-index: 10; }
+  #tip .t { font-weight: 600; font-size: 13px; }
+  #tip table { border-collapse: collapse; margin-top: 4px; }
+  #tip td { padding: 0 8px 0 0; } #tip td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  #tip .note { margin-top: 4px; font-style: italic; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header>
+  <h1>How robust are relations between countries?</h1>
+  <p class="sub">Directed scores from 0 (hostile) through 0.5 (neutral or thin) to 1 (an unshakeable bond), one model query per target country.</p>
+</header>
+<div class="banner" id="banner"></div>
+<div class="controls">
+  <label>Run <select id="run"></select></label>
+  <label>Overview metric <select id="metric"></select></label>
+  <label>Score <select id="dim"></select></label>
+  <label>On hover, show
+    <span class="seg" id="dir">
+      <button data-dir="in" aria-pressed="true">How others see it</button>
+      <button data-dir="out" aria-pressed="false">How it sees others</button>
+    </span>
+  </label>
+</div>
+<main>
+  <div class="card">
+    <div id="status"></div>
+    <svg id="map" viewBox="0 0 960 500" role="img" aria-label="World map"></svg>
+    <div class="legend"><span id="lmin"></span><canvas id="lcanvas" width="240" height="10"></canvas><span id="lmax"></span><span class="na"></span><span>no data</span></div>
+    <div id="desc"></div>
+  </div>
+  <aside class="card" id="side"></aside>
+</main>
+<div id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="data/runs.js"></script>
+<script>
+const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
+const NAME_FIX = { "Kosovo": "XKX" };  // map features without an ISO numeric id
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+const MID = dark ? "#383838" : "#efefef";
+const RED = "#c93a3b", BLUE = dark ? "#519ced" : "#1b64be";
+const divergingInterp = d3.piecewise(d3.interpolateLab, [RED, MID, BLUE]);
+const seqBlue = d3.interpolateLab(dark ? "#1a3150" : "#cce3fd", dark ? "#9dc8f7" : "#0e3d7e");
+const seqWarm = d3.interpolateLab(dark ? "#3d2219" : "#fde3d4", dark ? "#f18a59" : "#9e2a1f");
+
+const state = { data: null, metric: "inbound", dim: "r", dir: "in", focus: null, pinned: false };
+let world, paths, idxByIso = {}, featureIso = new Map();
+
+const fmt = v => v == null ? "–" : (Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(0));
+
+function scaleFor(spec) {
+  const [a, b, c] = spec.domain;
+  if (spec.scale === "diverging") return d3.scaleDiverging([a, b, c], divergingInterp).clamp(true);
+  if (spec.scale === "sequential-log") return d3.scaleSequentialLog([a, c], seqBlue).clamp(true);
+  if (spec.scale === "sequential-log-warm") return d3.scaleSequentialLog([a, c], seqWarm).clamp(true);
+  return d3.scaleSequential([a, b ?? 1], seqBlue).clamp(true);
+}
+
+// ------------------------------------------------------------- data access
+const D = () => state.data;
+const cell = (dim, i, j) => { const v = D().matrix[dim][i][j]; return v == null ? null : v / 100; };
+function meanOf(dim, i, axis) {  // axis "in": column i, "out": row i
+  let s = 0, n = 0; const N = D().countries.length;
+  for (let k = 0; k < N; k++) { const v = axis === "in" ? cell(dim, k, i) : cell(dim, i, k); if (v != null) { s += v; n++; } }
+  return n ? s / n : null;
+}
+function overviewSpec() {
+  const m = D().metrics[state.metric];
+  if ((state.metric === "inbound" || state.metric === "outbound") && state.dim !== "r") {
+    const N = D().countries.length, axis = state.metric === "inbound" ? "in" : "out";
+    const values = d3.range(N).map(i => meanOf(state.dim, i, axis));
+    const dname = D().dimensions[state.dim];
+    const domain = state.dim === "e" ? [0, 0.6] : state.dim === "c" ? [0.2, 0.9] : [0.3, 0.5, 0.7];
+    return { ...m, values, domain, scale: (state.dim === "e" || state.dim === "c") ? "sequential" : "diverging",
+             unit: "mean " + dname, desc: m.desc.replace("robustness", dname) };
+  }
+  return m;
+}
+function focusValues() {
+  const N = D().countries.length, f = state.focus;
+  return d3.range(N).map(k => k === f ? null : (state.dir === "in" ? cell(state.dim, k, f) : cell(state.dim, f, k)));
+}
+function focusSpec() {
+  const d = state.dim;
+  return { domain: d === "e" || d === "c" ? [0, 1] : [0, 0.5, 1], scale: d === "e" || d === "c" ? "sequential" : "diverging" };
+}
+
+// ------------------------------------------------------------- render
+function render() {
+  const data = D(); if (!data || !paths) return;
+  const focused = state.focus != null;
+  const spec = focused ? focusSpec() : overviewSpec();
+  const values = focused ? focusValues() : spec.values;
+  const color = scaleFor(spec);
+  const missing = css("--missing");
+  paths.attr("fill", d => {
+    const i = idxByIso[featureIso.get(d)];
+    if (i == null) return missing;
+    if (focused && i === state.focus) return css("--focus");
+    const v = values[i]; return v == null ? missing : color(v);
+  }).classed("focus", d => focused && idxByIso[featureIso.get(d)] === state.focus);
+  if (focused) {
+    const fc = paths.filter(d => idxByIso[featureIso.get(d)] === state.focus); fc.raise();
+  }
+  drawLegend(color, spec);
+  const dname = data.dimensions[state.dim];
+  const st = document.getElementById("status");
+  if (focused) {
+    const name = data.countries[state.focus].name;
+    st.innerHTML = state.dir === "in"
+      ? `How other countries stand toward <b>${name}</b> · ${dname}${state.pinned ? " · pinned, click again or press Esc to release" : ""}`
+      : `How <b>${name}</b> stands toward other countries · ${dname}${state.pinned ? " · pinned, click again or press Esc to release" : ""}`;
+    document.getElementById("desc").textContent = "";
+  } else {
+    st.innerHTML = `<b>${spec.label}</b> · ${spec.unit}. Hover a country to see its relations, click to pin.`;
+    document.getElementById("desc").textContent = spec.desc;
+  }
+  renderSide(values, color, spec);
+}
+
+function drawLegend(color, spec) {
+  const cv = document.getElementById("lcanvas"), ctx = cv.getContext("2d");
+  const [a, , ] = spec.domain, c = spec.domain[spec.domain.length - 1];
+  const log = spec.scale.startsWith("sequential-log");
+  for (let x = 0; x < cv.width; x++) {
+    const t = x / (cv.width - 1);
+    const v = log ? a * Math.pow(c / a, t) : a + (c - a) * t;
+    ctx.fillStyle = color(v); ctx.fillRect(x, 0, 1, cv.height);
+  }
+  document.getElementById("lmin").textContent = fmt(a);
+  document.getElementById("lmax").textContent = fmt(c);
+}
+
+function renderSide(values, color, spec) {
+  const data = D(), side = document.getElementById("side");
+  const rows = data.countries.map((c, i) => ({ i, name: c.name, v: values[i] })).filter(r => r.v != null);
+  rows.sort((x, y) => y.v - x.v);
+  const lo = spec.domain[0], hi = spec.domain[spec.domain.length - 1];
+  const w = v => Math.max(2, Math.min(60, 60 * (v - lo) / (hi - lo)));
+  const li = r => `<li data-i="${r.i}"><span>${r.name}</span><span class="v">${fmt(r.v)}</span><span class="bar" style="width:${w(r.v)}px;background:${color(r.v)}"></span></li>`;
+  let head;
+  if (state.focus != null) {
+    const name = data.countries[state.focus].name;
+    head = `<h2>${name}</h2><p class="hint">${state.dir === "in" ? `Who stands closest to ${name}, and who is most opposed` : `Whom ${name} stands closest to, and most opposed to`} (${data.dimensions[state.dim]}).</p>`;
+  } else {
+    head = `<h2>${spec.label}</h2><p class="hint">Top and bottom 12. Click a name to pin it.</p>`;
+  }
+  side.innerHTML = head + `<h3>Highest</h3><ol>${rows.slice(0, 12).map(li).join("")}</ol>` +
+    `<h3>Lowest</h3><ol>${rows.slice(-12).reverse().map(li).join("")}</ol>`;
+  side.querySelectorAll("li").forEach(el => el.onclick = () => pin(+el.dataset.i));
+}
+
+// ------------------------------------------------------------- interaction
+const tip = document.getElementById("tip");
+function showTip(ev, d) {
+  const data = D(), i = idxByIso[featureIso.get(d)];
+  const name = i != null ? data.countries[i].name : d.properties.name;
+  let html = `<div class="t">${name}</div>`;
+  if (i == null) html += `<div class="hint">Not in the survey</div>`;
+  else if (state.focus != null && i !== state.focus) {
+    const [a, b] = state.dir === "in" ? [i, state.focus] : [state.focus, i];
+    const A = data.countries[a], B = data.countries[b];
+    html = `<div class="t">${A.name} → ${B.name}</div><table>` +
+      Object.entries(data.dimensions).map(([k, lab]) =>
+        `<tr><td${k === state.dim ? ' style="font-weight:600"' : ""}>${lab}</td><td>${fmt(cell(k, a, b))}</td></tr>`).join("") + `</table>`;
+    const back = cell("r", b, a);
+    if (back != null) html += `<div class="hint">Reverse robustness (${B.name} → ${A.name}): ${fmt(back)}</div>`;
+    const note = data.notes[`${A.iso3}>${B.iso3}`]; if (note) html += `<div class="note">${note}</div>`;
+  } else if (state.focus == null) {
+    const spec = overviewSpec();
+    html += `<table><tr><td>${spec.label}</td><td>${fmt(spec.values[i])}</td></tr>` +
+      `<tr><td>Others → it (robustness)</td><td>${fmt(meanOf("r", i, "in"))}</td></tr>` +
+      `<tr><td>It → others (robustness)</td><td>${fmt(meanOf("r", i, "out"))}</td></tr></table>`;
+  }
+  tip.innerHTML = html; tip.style.display = "block";
+  const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+  const y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function pin(i) {
+  if (state.pinned && state.focus === i) { state.pinned = false; state.focus = null; }
+  else { state.pinned = true; state.focus = i; }
+  render();
+}
+
+function setupMap() {
+  const svg = d3.select("#map");
+  const proj = d3.geoEqualEarth().fitExtent([[6, 6], [954, 494]], { type: "Sphere" });
+  const path = d3.geoPath(proj);
+  svg.append("path").attr("class", "sphere").attr("d", path({ type: "Sphere" }));
+  const feats = topojson.feature(world, world.objects.countries).features
+    .filter(f => f.properties.name !== "Antarctica");
+  const numToIso = {}; D().countries.forEach(c => { if (c.num) numToIso[c.num] = c.iso3; });
+  feats.forEach(f => featureIso.set(f, numToIso[f.id] || NAME_FIX[f.properties.name]));
+  paths = svg.append("g").selectAll("path").data(feats).join("path").attr("class", "country").attr("d", path)
+    .on("mouseenter", (ev, d) => {
+      const i = idxByIso[featureIso.get(d)];
+      if (!state.pinned && i != null && state.focus !== i) { state.focus = i; render(); }
+      showTip(ev, d);
+    })
+    .on("mousemove", showTip)
+    .on("mouseleave", () => { tip.style.display = "none"; })
+    .on("click", (ev, d) => { const i = idxByIso[featureIso.get(d)]; if (i != null) pin(i); ev.stopPropagation(); });
+  svg.on("mouseleave", () => { if (!state.pinned && state.focus != null) { state.focus = null; render(); } });
+  svg.on("click", () => { if (state.pinned) { state.pinned = false; state.focus = null; render(); } });
+}
+
+// ------------------------------------------------------------- loading
+function loadRun(run) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = `data/${run}.js?${Date.now()}`;
+    s.onload = () => res(window.RELATIONS_DATA); s.onerror = rej; document.head.appendChild(s);
+  });
+}
+async function selectRun(run) {
+  state.data = await loadRun(run);
+  idxByIso = {}; D().countries.forEach((c, i) => idxByIso[c.iso3] = i);
+  const meta = D().meta || {};
+  const banner = document.getElementById("banner");
+  if (meta.demo) { banner.style.display = "block"; banner.textContent = "Synthetic demo data: generated from a crude bloc model to test the map. These numbers are not model output and mean nothing."; }
+  else { banner.style.display = meta.n_targets < D().countries.length ? "block" : "none";
+         banner.textContent = `Partial run: ${meta.n_targets} of ${D().countries.length} target countries answered (model ${meta.model}, effort ${meta.effort}). Countries not yet queried show no inbound data.`; }
+  const msel = document.getElementById("metric");
+  msel.innerHTML = Object.entries(D().metrics).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
+  msel.value = state.metric in D().metrics ? state.metric : "inbound";
+  const dsel = document.getElementById("dim");
+  dsel.innerHTML = Object.entries(D().dimensions).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  dsel.value = state.dim;
+  if (!paths) setupMap();
+  render();
+}
+
+document.getElementById("metric").onchange = e => { state.metric = e.target.value; render(); };
+document.getElementById("dim").onchange = e => { state.dim = e.target.value; render(); };
+document.querySelectorAll("#dir button").forEach(b => b.onclick = () => {
+  state.dir = b.dataset.dir;
+  document.querySelectorAll("#dir button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { state.pinned = false; state.focus = null; render(); }
+  if (e.key === "t" && state.focus != null) document.querySelector(`#dir button[data-dir="${state.dir === "in" ? "out" : "in"}"]`).click();
+});
+
+(async () => {
+  const runs = window.RELATIONS_RUNS || ["demo"];
+  const rsel = document.getElementById("run");
+  rsel.innerHTML = runs.map(r => `<option>${r}</option>`).join("");
+  const want = new URLSearchParams(location.search).get("run");
+  rsel.value = runs.includes(want) ? want : runs[0];
+  rsel.onchange = () => selectRun(rsel.value);
+  world = await d3.json(WORLD_URL);
+  await selectRun(rsel.value);
+})();
+</script>
+</body>
+</html>
